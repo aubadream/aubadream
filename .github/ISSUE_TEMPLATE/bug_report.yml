@@ -1,0 +1,49 @@
+name: Bug report
+description: Something in Aubadream does not work as it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Never paste a token, a password or the content of `AUBADREAM_TOKEN`.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where does it happen?
+      options:
+        - CLI (aubadream)
+        - Server or MCP endpoint
+        - Python package (import aubadream)
+        - Render
+        - Voice (aubadream-voice)
+        - Music or sound
+        - Installation
+        - Website
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, what you got.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: The exact commands or prompts, in order.
+      render: shell
+  - type: textarea
+    id: output
+    attributes:
+      label: Output or error
+      description: The command's output, the JSON error, or a log excerpt.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Versions
+      description: "`aubadream version`, your OS, and your agent (for example Claude Code 2.1)."
+      placeholder: aubadream 0.x, Windows 11, Claude Code 2.1

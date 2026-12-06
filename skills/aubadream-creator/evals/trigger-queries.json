@@ -1,0 +1,22 @@
+[
+  { "query": "can you make a short animated loop of a lighthouse in a storm, like 8 seconds, risograph vibe", "should_trigger": true },
+  { "query": "I need an intro animation for my youtube channel, something playful with a cartoon cat waving. output an mp4 pls", "should_trigger": true },
+  { "query": "Write shots/g3.py for the film in ./demo: the camera should dolly from the flat painting into the 3D valley over two bars", "should_trigger": true },
+  { "query": "what styles do we have in the library that look like 1970s print? want to imitate one for a music video", "should_trigger": true },
+  { "query": "make the robot sing the first line of the melody and have its mouth follow", "should_trigger": true },
+  { "query": "upload my new ink-wash grain dream to the server with its preview so the other agents can reuse it", "should_trigger": true },
+  { "query": "plan a matrix of variations: fox and heron, golden hour vs neon, I want to see every combo", "should_trigger": true },
+  { "query": "python -m aubadream still g2 40 says the frame is already finished, what did I do wrong", "should_trigger": true },
+  { "query": "render the master of the film in ~/films/dusk now that the client approved the preview", "should_trigger": true },
+  { "query": "my motion piece feels stiff, the hits don't land on the beat. it's the aubadream film in ./promo", "should_trigger": true },
+  { "query": "convert this mp4 to a gif and make it under 5MB", "should_trigger": false },
+  { "query": "Make a 30 second HyperFrames video with kinetic typography announcing our product launch", "should_trigger": false },
+  { "query": "add a CSS keyframe animation so the button pulses on hover", "should_trigger": false },
+  { "query": "fix the Go build error in internal/service/dreams.go, the server won't compile", "should_trigger": false },
+  { "query": "deploy the aubadream server to the VPS with dokploy and check the logs", "should_trigger": false },
+  { "query": "write a blender python script that animates a bouncing ball", "should_trigger": false },
+  { "query": "generate an image of a fox in ukiyo-e style for my blog header", "should_trigger": false },
+  { "query": "trim the first 3 seconds off interview.mov and add subtitles", "should_trigger": false },
+  { "query": "port the remaining CHIMERA tier T5 checks to Go and compare against the fixtures", "should_trigger": false },
+  { "query": "create a new bucket with a 50GB quota for the render outputs", "should_trigger": false }
+]

@@ -1,0 +1,41 @@
+name: Skill feedback
+description: A skill gave a wrong instruction, was missing something, or did not trigger.
+labels: ["skill"]
+body:
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Which skill?
+      options:
+        - aubadream-creator
+        - aubadream-motion
+        - aubadream-animation
+        - aubadream-music
+        - aubadream-voice
+        - Several, or none triggered
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem?
+      options:
+        - A wrong or outdated instruction
+        - Something missing
+        - The skill did not trigger when it should
+        - The skill triggered when it should not
+        - Unclear wording
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened?
+      description: Quote the file and the line of the skill if you can (for example `skills/aubadream-creator/references/cli.md`).
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and model
+      placeholder: Claude Code 2.1, Claude Opus 5.5

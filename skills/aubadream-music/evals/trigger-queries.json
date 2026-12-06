@@ -1,0 +1,23 @@
+[
+  { "query": "compose a 15 second soundtrack for this animation, something hopeful with a build at the end", "should_trigger": true },
+  { "query": "i need a little jingle for our app, 3 notes people remember, wav please", "should_trigger": true },
+  { "query": "the transitions in my film at ./promo are silent, add whooshes and a boom when the title lands", "should_trigger": true },
+  { "query": "make me a lofi-ish drum beat loop, 8 bars, that repeats without a click", "should_trigger": true },
+  { "query": "my wav from the synth script is way quieter than other youtube videos and sometimes crackles. fix the mix", "should_trigger": true },
+  { "query": "the music drowns the narrator in scene 2, duck it properly", "should_trigger": true },
+  { "query": "write the theme as a midi file with piano, bass and drums, in D minor, tense", "should_trigger": true },
+  { "query": "forest ambience with a few birds, 20s, no music", "should_trigger": true },
+  { "query": "it needs to sound like something when the buttons pop in on this ui demo", "should_trigger": true },
+  { "query": "the intro song feels like the same bar over and over, make it go somewhere and actually end", "should_trigger": true },
+  { "query": "check that our audio meets EBU R128 before we send the spot to the broadcaster", "should_trigger": true },
+  { "query": "make the fox say 'good morning' in a bright child voice", "should_trigger": false },
+  { "query": "have the robot sing the first verse, give me the vowels and notes", "should_trigger": false },
+  { "query": "animate the character walking to the beat in shot g3", "should_trigger": false },
+  { "query": "design a kinetic typography title with letters bouncing in, 40 frames", "should_trigger": false },
+  { "query": "publish this music dream to the aubadream library with its preview and animation", "should_trigger": false },
+  { "query": "transcribe interview.mp3 to text and make subtitles", "should_trigger": false },
+  { "query": "add a play button for this mp3 in our React page", "should_trigger": false },
+  { "query": "fix the bug in internal/midi where the key signature is written twice", "should_trigger": false },
+  { "query": "convert all the flac files in D:/albums to 320k mp3", "should_trigger": false },
+  { "query": "recommend some songs like Debussy's Clair de lune for studying", "should_trigger": false }
+]

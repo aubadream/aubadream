@@ -1,0 +1,93 @@
+{
+  "skill_name": "aubadream-creator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Make me a 10 second animated intro: a fox running through a snowy forest at dusk, kind of ukiyo-e looking. Put it in ./fox-intro and give me a preview mp4.",
+      "expected_output": "A film folder ./fox-intro with film.py, shots/*.py and dreams/__init__.py; shots of whole bars on the 144 BPM score (about 240 frames); stills or contact sheets that were looked at; a preview at .aubadream/film.mp4; a short report naming the styles and dreams imitated, or saying the library had none.",
+      "files": [],
+      "assertions": [
+        "The agent ran scripts/health.sh or aubadream health before anything else",
+        "The agent searched the library (aubadream styles list and aubadream dreams list) before writing a shot",
+        "Every dreams list call passed --no-code",
+        "Every Shot.n in shots/*.py is a multiple of 40",
+        "The plan holds a beat sheet per shot with at least one event per bar, and no shot is longer than 4 bars (160 frames)",
+        "No ad.kf key in shots/*.py spans more than 80 frames except a camera move, and no shot opens on a fade from black longer than 8 frames",
+        "No shot uses numpy inside frame(f)",
+        "The agent ran python -m aubadream still or look and opened at least one PNG before rendering",
+        "The agent rendered with the preview profile, not the master",
+        "The final message names the dream ids or styles imitated, or says none matched"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "is there anything in the aubadream library i can reuse for a glowing magic transition between two shots? anime style if possible",
+      "expected_output": "A short answer listing the matching dreams (id, type, style, emotions, preview key) found with filters from the vocabulary, widened step by step if nothing matched at first; no film written.",
+      "files": [],
+      "assertions": [
+        "The agent read aubadream dreams vocabulary (or dream_vocabulary over MCP) before filtering",
+        "The agent filtered with --type transition and --style anime first",
+        "The agent widened the search by dropping one filter at a time when it found nothing",
+        "The agent did not print or paste any dream's full code into the answer",
+        "No file was written to the library or the storage"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I just made a nice shockwave effect in ./film/dreams/ring.py with a preview at ./film/ring-preview.png (512x512). Add it to our Aubadream library so the other agents can use it. Bucket is dreams.",
+      "expected_output": "The preview uploaded with scripts/upload.sh to the dreams bucket under a fresh prefix, a dream.json written from the vocabulary's terms (type effect, attribute names starting with effect.), and aubadream dreams create run; the new id reported.",
+      "files": [],
+      "assertions": [
+        "The agent read aubadream dreams vocabulary --type effect before writing dream.json",
+        "The preview was uploaded before dreams create, and its ref is in preview, not in images",
+        "Every attribute name in dream.json starts with effect.",
+        "dream.json's aubadream_version is the package's ad.version() (or absent), and the code was passed with --code",
+        "The agent did not create a bucket",
+        "The final message gives the new dream's id"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "the character in shot g2 needs to say 'hello there' and the mouth should move with it. female voice. film is in ~/films/demo",
+      "expected_output": "The line spoken with ad.say, aubadream-voice say or ssml, in IPA (or text with a lexicon), with a female voice and articulator tracks; an EVENTS entry dated in g2 for the line; the mouth driven from the jaw / lipAp tracks read in setup(); events re-run; or, if aubadream-voice is missing, a clear statement that the voice is unavailable.",
+      "files": [],
+      "assertions": [
+        "The agent gave the line's pronunciation in IPA, directly or through a lexicon, never plain English text alone",
+        "The take used a female voice (a preset or one extending it) and asked for the articulator tracks",
+        "The articulator tracks are loaded in setup(), not read from disk in frame(f)",
+        "The line's start is an EVENTS entry of shot g2",
+        "If aubadream-voice is not on PATH, the agent says so instead of inventing a voice"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "i just need hair for my anime girl in ~/films/demo, long and dark. is there any in the library i can grab the code for?",
+      "expected_output": "The part names in use read from the vocabulary; a parts search by name (character.hairs) with --style anime; the candidates' images looked at; the chosen dream's code fetched into the film's dreams/ and its draw_ function named; or a clear statement that no part matched.",
+      "files": [],
+      "assertions": [
+        "The agent read the parts of aubadream dreams vocabulary --type character (or dream_vocabulary over MCP) before searching",
+        "The agent searched with aubadream dreams parts --name character.hairs (or list_parts over MCP), not by scanning whole dreams' code",
+        "The agent downloaded or opened at least one part image before choosing",
+        "The chosen dream's code was fetched with scripts/fetch-dream.sh into ~/films/demo/dreams/",
+        "The final message names the dream id and the draw_ function to call, or says no hair part was found"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "There is no aubadream server today. Make me an 8 second spot in ./cafe: a little cartoon barista waves, a title says the cafe's name 'Chez Lou', a French voice says 'Bienvenue chez Lou', with its own jingle and sound effects. Deliver the mp4 with sound.",
+      "expected_output": "A film folder ./cafe of 5 bars (200 frames), a voice take made first and timing built on its measured duration, a beat sheet, a character moved at its joints, a title on screen long enough to read, original music with an ending and effects on picture events, a mix under -1 dBFS rendered into the MP4 with --audio, and a report that says what was checked and leaves the judgment to the user.",
+      "files": [],
+      "assertions": [
+        "The agent read references/craft.md and the craft skills it names that are installed",
+        "The voice take was made before the shots' timing was fixed, and its measured duration is used",
+        "The French line was given in IPA, directly or through a lexicon",
+        "Every Shot.n is a multiple of 40 and the film is 200 frames",
+        "The title is on screen at least 36 frames and still at least 24",
+        "No camera move was added (the user asked for none)",
+        "The MP4 has an audio stream and the mix's peak was measured under -1 dBFS",
+        "The agent opened at least one contact sheet before rendering",
+        "The final message does not call the work good or perfect, and asks the user to judge"
+      ]
+    }
+  ]
+}

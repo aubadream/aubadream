@@ -1,0 +1,23 @@
+[
+  { "query": "my character's walk looks like ice skating, the feet slide all over. the film is in ./promo", "should_trigger": true },
+  { "query": "can you make the fox trot across the snow and flick its tail? aubadream shot, 4 bars", "should_trigger": true },
+  { "query": "she needs to look surprised then slowly smile, eyes first. right now her face never changes", "should_trigger": true },
+  { "query": "animate a heron taking off from the pond, wings should feel heavy", "should_trigger": true },
+  { "query": "add lip sync to the old man in g3 so his mouth matches out/line.json", "should_trigger": true },
+  { "query": "the jump feels floaty, there's no weight when he lands", "should_trigger": true },
+  { "query": "I want that anime impact moment: the sword hits, white flash, speed lines, 1-2 frames", "should_trigger": true },
+  { "query": "campfire in the corner of the shot, with smoke, hand drawn look at 24fps", "should_trigger": true },
+  { "query": "how many frames should a blink last? mine look like she's falling asleep", "should_trigger": true },
+  { "query": "the mascot's wave is stiff, like a robot. make it feel alive", "should_trigger": true },
+  { "query": "make the koi swim in a loop, 2 bars, in my pond film", "should_trigger": true },
+  { "query": "ponytail should drag behind when she turns around, right now it's glued to her head", "should_trigger": true },
+  { "query": "kinetic typography for our launch: the headline slams in word by word", "should_trigger": false },
+  { "query": "plan the camera move: dolly from the flat painting into the 3D valley over two bars, and the cut to the next shot", "should_trigger": false },
+  { "query": "write the soundtrack for the chase, 144 bpm, taiko and shamisen, as MIDI", "should_trigger": false },
+  { "query": "make a deep, tired grandfather voice and have him sing the first verse", "should_trigger": false },
+  { "query": "design a UI transition for an iOS app screen opening, in the interface style", "should_trigger": false },
+  { "query": "upload the new ink-wash dream to the aubadream library with its preview", "should_trigger": false },
+  { "query": "add a CSS keyframe so the save button bounces on hover in apps/admin", "should_trigger": false },
+  { "query": "render the master of the dusk film now that the client approved the preview", "should_trigger": false },
+  { "query": "fix the Go build error in internal/service/dreams.go", "should_trigger": false }
+]

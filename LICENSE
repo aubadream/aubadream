@@ -1,0 +1,37 @@
+Aubadream Skills License
+
+Copyright (c) 2026 Aubadream. All rights reserved.
+
+This license covers every file in this repository (the "Software"): the
+agent skills, the installation scripts and the issue templates.
+
+1. Permission. You may download, copy to your own machines, install and use
+   the Software, free of charge, for the sole purpose of using Aubadream
+   (https://aubadream.com). You may let an AI agent read the Software and run
+   its scripts on your behalf for that purpose. Aubadream itself (the
+   server, the library, the command line, the Python package) is not part of
+   the Software and is governed by its own terms and plans.
+
+2. Restrictions. Without written permission from Aubadream, you may not:
+   a. modify the Software, or create works derived from it;
+   b. sell, sublicense, publish or redistribute the Software or any part of
+      it, in source or any other form, other than an unmodified copy kept
+      for your own use or for your own team's use of Aubadream;
+   c. use the Software, or text taken from it, to train or fine-tune a
+      machine-learning model;
+   d. use the Software to build or operate a service that competes with
+      Aubadream.
+
+3. Feedback. Anything you submit to this repository (issues, comments) may
+   be used by Aubadream freely, without obligation to you, and you confirm
+   you have the right to submit it.
+
+4. Ownership. Aubadream keeps all rights, title and interest in the
+   Software. No right is granted except as stated above.
+
+5. No warranty. The Software is provided "as is", without warranty of any
+   kind, express or implied. Aubadream is not liable for any claim, damage
+   or loss arising from the Software or its use.
+
+6. Termination. This license ends automatically if you break any of its
+   terms. You must then delete every copy of the Software.

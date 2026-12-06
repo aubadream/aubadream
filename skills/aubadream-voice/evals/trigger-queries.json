@@ -1,0 +1,23 @@
+[
+  { "query": "I need a voiceover for my 30s product video, warm female voice, here's the text: ...", "should_trigger": true },
+  { "query": "fais parler le renard dans mon film, il doit avoir l'air malicieux, en français", "should_trigger": true },
+  { "query": "make the robot character sing happy birthday and animate its mouth to it", "should_trigger": true },
+  { "query": "aubadream-voice says 'not said: B R é' on my line, what do I do", "should_trigger": true },
+  { "query": "can you write the IPA lexicon (PLS) so the narrator pronounces our brand names right", "should_trigger": true },
+  { "query": "the dialogue between the two characters sounds robotic and flat, give it some life and pauses", "should_trigger": true },
+  { "query": "I want a creepy whisper that says 'you are not alone' for a horror short", "should_trigger": true },
+  { "query": "four part choir singing a short amen in C major, render me the wav", "should_trigger": true },
+  { "query": "turn this SSML file into audio with our local voice and give me word timestamps for karaoke subtitles", "should_trigger": true },
+  { "query": "text to speech: read this paragraph out loud as an old man telling a bedtime story, offline", "should_trigger": true },
+  { "query": "the music drowns the narrator in my render, mix the voice properly over it", "should_trigger": true },
+  { "query": "transcribe this interview recording into text with timestamps", "should_trigger": false },
+  { "query": "clean the background noise out of my podcast recording and level my voice", "should_trigger": false },
+  { "query": "clone my voice from these samples so it can read my emails", "should_trigger": false },
+  { "query": "compose a 10 second synth jingle with drums and a riser, no vocals", "should_trigger": false },
+  { "query": "add whoosh and impact sound effects on the cuts of my animation and master to -14 LUFS", "should_trigger": false },
+  { "query": "my character's walk cycle looks floaty, fix the poses and the timing", "should_trigger": false },
+  { "query": "animate a kinetic typography title that slides in on the beat", "should_trigger": false },
+  { "query": "search the aubadream library for ukiyo-e styles and render the master of my film", "should_trigger": false },
+  { "query": "port CHIMERA's glottis model to Go and compare the fixtures", "should_trigger": false },
+  { "query": "how do I record voice memos on windows and trim them", "should_trigger": false }
+]

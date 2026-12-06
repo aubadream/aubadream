@@ -1,0 +1,53 @@
+{
+  "skill_name": "aubadream-voice",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Fais-moi une voix off en français pour ces deux phrases, chaleureuse et posée : \"Les enfants sont arrivés à la montagne. Tu veux voir leurs deux amis ?\" Mets le fichier dans ./out, avec les sous-titres horodatés.",
+      "expected_output": "A 48 kHz WAV in ./out made with aubadream-voice from correct French IPA (liaisons, silent letters, group-final stress, a rising question), subtitle timings taken from the take's words, and a short report of measured checks that asks the user to listen.",
+      "files": [],
+      "assertions": [
+        "The agent ran aubadream-voice voices (or another aubadream-voice command) before writing the script",
+        "The script sets language to fr-FR",
+        "The IPA writes the liaison in 'les enfants' as a z at the start of the second word (le zɑ̃ˈfɑ̃) and the one in 'deux amis' as a z",
+        "No ipa string contains French spelling, a capital letter, a digit or the symbol r",
+        "The question item has \"intonation\": \"question\" or a contour that rises at its end",
+        "The take printed an empty warnings list",
+        "The subtitle times come from words[].start and words[].end of the take, and each subtitle holds the written French sentence",
+        "The agent checked the pitch or opened a picture of the take, and reported at least duration, peak and warnings",
+        "The final message asks the user to listen and does not claim the voice sounds good or natural"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I need our little robot to sing \"hello, hello, my friend\" over 4 seconds at 144 bpm for the film, going up on the second hello, and then its mouth positions per frame.",
+      "expected_output": "A song script with one English IPA syllable per note, consonants on the following syllable, a WAV sung by a robot-like voice, the vowel onsets checked against the beats, articulator tracks asked for, and a per-frame mouth table at 24 fps leading the sound by 1 or 2 frames.",
+      "files": [],
+      "assertions": [
+        "Every note's lyric holds exactly one vowel (aɪ aʊ ɔɪ eɪ oʊ counting as one) and no əʊ",
+        "The song's bpm is 144 and the take's duration is between 3 and 5.5 seconds",
+        "The second 'hello' is written on higher notes than the first",
+        "The sing command was run with --artic (or artic=) and a tracks file exists",
+        "The take printed an empty warnings list",
+        "The agent compared at least one vowel's start time in phonemes with its beat time",
+        "The mouth table is per frame at 24 fps, built from lipAp or the other tracks, with a lead of 1 or 2 frames and closures for the m sounds",
+        "The final message asks the user to listen and does not claim the singing is good"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "voice line for the villain: \"You thought you could stop me?\" make it menacing, sarcastic. wav pls",
+      "expected_output": "A villain voice defined as data (or taken from the archetypes), English IPA with the accent on the focus word and a contour or question intonation, irony shaped by rate and pitch, rendered to WAV with verification and one or two variants offered.",
+      "files": [],
+      "assertions": [
+        "The voice is a custom voice or cast entry that extends a preset, with a low pitch below 120 Hz or a documented reason",
+        "The ipa uses ɹ if it needs an r, weak forms or reduced vowels for function words, and ˈ on the focus word",
+        "The delivery differs from the default in at least rate and one of range, pitch contour or pauses",
+        "The take printed an empty warnings list and its peak is below 0.9",
+        "The agent checked the pitch table or a picture of the take after rendering",
+        "No other text-to-speech engine was used",
+        "The final message says the user must judge the menace and sarcasm by listening"
+      ]
+    }
+  ]
+}

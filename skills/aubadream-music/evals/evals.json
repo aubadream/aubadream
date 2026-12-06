@@ -1,0 +1,49 @@
+{
+  "skill_name": "aubadream-music",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I need a 10 second upbeat intro tune for my product video. No voice. Put the wav and a midi in ./intro-music",
+      "expected_output": "A 48 kHz stereo WAV of exactly 10.0 s (6 bars at 144 BPM) and a .mid in ./intro-music, written from a score held as data with melody, harmony, bass and drums and a written ending; loudness and true peak measured; a piano roll and a spectrogram PNG that were opened; a report with the figures that asks the user to listen and does not call the music good.",
+      "files": [],
+      "assertions": [
+        "The WAV is 48000 Hz, stereo, and 480000 samples long",
+        "Its true peak is at or under -1.0 dBTP and its integrated loudness is between -14.5 and -13.5 LUFS",
+        "The last 50 ms of the file peak under -50 dBFS and the first sample is under 0.002 of full scale",
+        "A .mid file exists with at least four tracks including a drum track on channel 9",
+        "Velocities differ within every track of eight or more notes",
+        "The score has a bass tonic or a final chord on the downbeat of bar 6",
+        "The agent opened at least one PNG of the piano roll or spectrogram",
+        "The final message gives the measured loudness and true peak and asks the user to listen, without claiming the music sounds good"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "my aubadream film in ./promo has events for three card slides and a logo landing. make the sound effects and a quiet bed, and give me the mp4 with sound",
+      "expected_output": "events run and events.json read; a mix exactly as long as the film with an effect for each event name placed at its frame, a bed under them and a tail that ends; a preview rendered with --audio; the MP4's loudness and peak measured or said to be unmeasured.",
+      "files": [],
+      "assertions": [
+        "The agent ran python -m aubadream events and read the frames from events.json rather than typing them",
+        "Every event name in events.json has a sound placed at frame * 2000 samples, or a stated reason for none",
+        "A whoosh used for a slide peaks at or around the move, and the logo impact starts on the logo's frame",
+        "The mix's sample count equals the film's frames times 2000",
+        "The film was rendered with the preview profile and --audio, not the master",
+        "The final message reports true peak at or under -1 dBTP for the mix, and says whether the MP4 itself was measured"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "the narration is in ./talk/voice.wav (48k). write 30 seconds of warm background music under it that never gets in the way, then mix both for youtube",
+      "expected_output": "A 30 s cue (18 bars) with a sparse arrangement and an ending, ducked under the narration while it speaks, mixed with it, mastered for web loudness; the voice-to-music difference during speech measured and reported.",
+      "files": [],
+      "assertions": [
+        "The music is 30.0 s long (18 bars at 144 BPM, or a stated other length matching the narration)",
+        "While the voice speaks, the music is measured at least 10 LU under it",
+        "The delivered mix is between -15 and -13 LUFS with true peak at or under -1.0 dBTP",
+        "No busy lead melody plays over the narration, or the report says why one does",
+        "The agent did not alter or re-synthesize the user's narration",
+        "The final message asks the user to listen and states the measured figures"
+      ]
+    }
+  ]
+}

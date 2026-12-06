@@ -1,0 +1,22 @@
+[
+  { "query": "make me a 15 second intro for my cooking channel, title slams in, something warm", "should_trigger": true },
+  { "query": "my animated title card looks really generic and AI-ish, how do I fix it? it's in ./deck-intro/shots/open.py", "should_trigger": true },
+  { "query": "write the beat sheet for a 30s product teaser about our new bike lock before any code", "should_trigger": true },
+  { "query": "what easing and how many frames should these cards use when they come in? the aubadream film feels floaty", "should_trigger": true },
+  { "query": "turn these quarterly numbers into a short animated chart for the all hands video", "should_trigger": true },
+  { "query": "need kinetic typography for the line 'stop waiting start building', 24fps, bold", "should_trigger": true },
+  { "query": "which transition should I use between the morning shot and the night shot, and how long", "should_trigger": true },
+  { "query": "pick me a color palette and fonts for a calm explainer video about sleep", "should_trigger": true },
+  { "query": "can you check the frames of my film for readability and flashing? I can't tell if the strobe part is safe", "should_trigger": true },
+  { "query": "direct a 60 second short about a lighthouse keeper: shots, framing, where to cut", "should_trigger": true },
+  { "query": "make the fox character walk across the clearing with proper weight and a head bob", "should_trigger": false },
+  { "query": "compose a 20 second synth cue with a riser into the logo hit", "should_trigger": false },
+  { "query": "have a warm female narrator read this script and give me the phoneme timings", "should_trigger": false },
+  { "query": "upload my new grain dream to the aubadream server with its preview", "should_trigger": false },
+  { "query": "python -m aubadream render fails with a vulkan encoder error, help", "should_trigger": false },
+  { "query": "add a CSS hover transition to the pricing cards on our website", "should_trigger": false },
+  { "query": "trim interview.mp4 to the first 40 seconds and burn in the subtitles file", "should_trigger": false },
+  { "query": "design a static A3 poster for the school fair as a PDF", "should_trigger": false },
+  { "query": "plot these signups as a PNG chart with matplotlib for the report", "should_trigger": false },
+  { "query": "fix the Go build error in internal/service/dreams.go", "should_trigger": false }
+]

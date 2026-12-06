@@ -1,0 +1,51 @@
+{
+  "skill_name": "aubadream-motion",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I need a 10 second promo for my note taking app. Words: 'Ideas don't wait' and the name 'Margin'. 1920x1080, make it punchy. Put the film in ./margin-promo",
+      "expected_output": "A beat sheet in frames for 6 bars (240 frames) with hook, build, payoff and end card; a film folder with film.py and shots of whole bars; one palette and one type family; kinetic titles that enter in 6 to 14 frames and read still for 24 or more; a still camera; looked-at stills and contact sheets; a preview; a report that asks the user to judge.",
+      "files": [],
+      "assertions": [
+        "A beat sheet with frame numbers exists before or in the shot docstrings, with at least one event per bar",
+        "The film's total length is 240 frames and every Shot.n is a multiple of 40",
+        "Every word of text sits inside x 96..1824 and y 54..1026 on a full size still",
+        "No text on screen is set under 40 px",
+        "Each title's letters or words finish entering within 14 frames and stay unmoved for at least 24 frames",
+        "No camera move, slow zoom or drift of the whole picture was added",
+        "At least one entrance overshoots or settles, and none of the others does it the same way",
+        "The agent opened at least one contact sheet and one full size still before rendering",
+        "The final message does not declare the film good or polished and asks the user to judge it"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "this title card I made looks super AI generated: purple gradient, everything centered, text fades in slowly over 3 seconds with a slow zoom. it's shots/card.py in ./talk-intro. make it look like a designer did it",
+      "expected_output": "The shot redesigned with a deliberate palette and grid, a clear hierarchy of sizes, an entrance of 6 to 14 frames with an eased reveal, no slow zoom, the shot shortened to the bars its text needs, contrast measured, before and after stills shown.",
+      "files": [],
+      "assertions": [
+        "The slow zoom of the whole card is removed",
+        "The text entrance lasts at most 14 frames and the words then hold still for at least 24",
+        "The purple gradient is replaced by a palette written as named hex values",
+        "The title and the supporting text differ in size by at least 1.5 times",
+        "A contrast ratio of the title against its ground is computed and is at least 4.5",
+        "The shot is not longer than its text needs (1 bar for up to 4 words, 2 bars for 5 to 12)",
+        "Before and after stills were rendered and opened"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "6 second bumper showing our signups went 18k, 27k, 41k, 76k from 2022 to 2025, end on our name 'Orlo'. energetic, with impact flashes on every bar please",
+      "expected_output": "A 6 second film (144 frames on a score such as 120 BPM, 12 frames a beat) with a bar chart from a zero baseline growing in stages, the 2025 bar highlighted, an end card, and flashes kept within three in any second, with the limit explained to the user.",
+      "files": [],
+      "assertions": [
+        "The film lasts 144 frames at 24 fps",
+        "The bars start at a zero baseline and use the four numbers given, none invented",
+        "The axis and labels are present before or as the data grows, and only one bar is accented",
+        "No window of 24 frames holds more than three flashes, shown by a flash check or by at most one impact() a second",
+        "The final message states what was done about flashing safety",
+        "No camera move was added without being asked"
+      ]
+    }
+  ]
+}

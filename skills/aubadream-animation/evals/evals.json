@@ -1,0 +1,52 @@
+{
+  "skill_name": "aubadream-animation",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "In ./film I need a 2-bar shot of a character who notices something off to the right, is surprised, then waves at it. Use the kit's mannequin rig if you have no character. Show me stills and a preview.",
+      "expected_output": "shots/<name>.py of n = 80 with an exposure sheet in the docstring: eyes or brows react first, the head follows, an anticipation before the arm moves, an overshoot and settle, a blink, loose parts following; looked at with stills and every-frame strips; a preview rendered; the weakest points named without claiming the animation is good.",
+      "files": [],
+      "assertions": [
+        "The shot module's docstring holds a frame-numbered exposure sheet before the code",
+        "Shot.n is 80 and an action (a new pose, face or gesture) lands in each of the two bars",
+        "Eyes or brows change at least 2 frames before the head or arm starts the reaction",
+        "An anticipation move in the opposite direction precedes the main arm move",
+        "The main arm move passes its target and settles back (an overshoot key or ease)",
+        "The eyes blink or change at least once, and the loose bones are driven by rig.act, rig.alive, rig.walk or keys read late",
+        "No rig bone is scaled or stretched, and no rig part is posed as a flat plate",
+        "The camera (anchor of the whole scene) stays still unless the prompt asked for it",
+        "The agent opened at least one still and one look strip with consecutive frames before rendering",
+        "The final message does not call the animation good and names at least one weakness"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My walk in shots/street.py looks like she's skating and floating. Fix it. She should walk from the left edge to the middle at a normal pace.",
+      "expected_output": "The walk keyed on the library's contact, down, passing and up poses (about 12 frames a step) and moved with rig.walk, the planted foot not sliding; verified with python -m aubadream.anatomy motion on heel and toe tracks; head bob and arm swing present.",
+      "files": [],
+      "assertions": [
+        "The shot moves the character with rig.walk (or computes the anchor from the planted foot), not with a constant guessed speed",
+        "A step lasts between 10 and 16 frames",
+        "The cycle's last key repeats its first and its keys include contact, down, passing and up for both feet",
+        "python -m aubadream.anatomy motion was run on per-frame heel and toe coordinates with y up and its output reported",
+        "The ease passed to rig.walk is linear (the poses hold the spacing)",
+        "A look strip with consecutive frames of at least one step was opened"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Make the punch at frame 40 in my anime fight shot hit HARD. The character is a rig, the camera must not move.",
+      "expected_output": "Anticipation before the punch, a fast acceleration with doubles or speed lines on 1 to 2 frames, 1 to 3 impact frames and a short flash at the contact, an effect leaving the contact (dust, ring or debris), recoil, overshoot and settle on the rig; the camera left still.",
+      "files": [],
+      "assertions": [
+        "At least 4 frames of anticipation move opposite to the punch before it",
+        "The fast part of the punch lasts at most 4 frames",
+        "Impact frames last 1 to 3 frames and only one ad.finish call is made per frame",
+        "No bone of the rig is scaled or stretched to smear: ghosts or speed lines are used",
+        "A contact reaction follows: recoil of the target or the arm with an overshoot and a settle",
+        "No Camera shake or camera move is added; shake, if used, offsets objects",
+        "Frames around frame 40 were looked at one by one before the report"
+      ]
+    }
+  ]
+}
