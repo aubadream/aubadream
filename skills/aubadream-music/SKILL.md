@@ -2,7 +2,7 @@
 name: aubadream-music
 description: Use this skill when the user wants music or sound effects composed, synthesized, mixed or checked - a soundtrack, score, jingle, theme, sting, intro tune, beat, drum loop, ambience, whoosh, riser, impact, UI click, sound design synced to a film or animation, music under a voice-over, a MIDI file, or loudness (LUFS) fixes for such audio - even if they never name Aubadream. Teaches theory, melody, rhythm, form, synthesis with the aubadream.audio package, mixing, delivery loudness and verification without ears. Not for speech or singing voices (aubadream-voice), drawing or character animation (aubadream-animation), motion design and titles (aubadream-motion), or Aubadream's library, film code and CLI (aubadream-creator).
 license: Proprietary. Free to use with Aubadream, see LICENSE at github.com/Aubadream/Aubadream
-compatibility: Python 3.14+ with the aubadream package (its aubadream.audio synthesizer and meters) and the aubadream CLI for MIDI (AUBADREAM_CLI). A GPU only to render a film. FFmpeg optional, to cross-check loudness and the MP4.
+compatibility: Python 3.12+ with the aubadream package (its aubadream.audio synthesizer and meters) and the aubadream CLI for MIDI (AUBADREAM_CLI). A GPU only to render a film. FFmpeg optional, to cross-check loudness and the MP4.
 metadata:
   version: "0.2.1"
 ---

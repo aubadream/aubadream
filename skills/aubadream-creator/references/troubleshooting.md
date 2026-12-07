@@ -50,8 +50,9 @@
 | warning `rig: <view> <bone> asked to turn ..., past its range` | `turned` or `aimed` beyond the joint: it is held at the end | ask less; `rig.clamped(pose)` lists the held joints |
 | warning `smear: the trail (...) is cut at the edge` | a sprite smaller than the screen | `smear(..., grow=True)` ([kit.md](kit.md)) |
 | `aubadream.Error` | a library call failed (server down, unknown id) | the message is the server's answer |
-| the GL context fails to open | no OpenGL 3.3 | Linux uses EGL (headless) unless `AUBADREAM_GL` names another backend: install the EGL and GL libraries; without a GPU, Mesa llvmpipe works (slower) |
-| `BrokenPipeError` or `OSError: [Errno 22]` while rendering | the encoder process died: no Vulkan Video, or too little memory for x265 on several shots at once | `--profile master --jobs 1` |
+| `no OpenGL here` | no system OpenGL 3.3 and no bundled one | on Linux, install the wheel from PyPI (it carries llvmpipe); a source install needs `libegl1 libgl1 libegl-mesa0` |
+| `the encoder failed (exit ...)` | read the encoder's message above it; often too little memory for x265 on several shots at once | `--profile master --jobs 1` |
+| warning `numpy was imported before aubadream on a CPU with SME` (arm64) | wrong matrix products: the 3D world can vanish | `import aubadream` before numpy, or set `OPENBLAS_CORETYPE=ARMV8` |
 | `no encoder: put aubadream-render or ffmpeg on PATH` | neither is found | set `AUBADREAM_RENDER` or `AUBADREAM_FFMPEG`, or install FFmpeg |
 | `frame_ms` above 1 in `render.json` | heavy Python per frame | precompute in setup (`ad.store`, `ad.bake`), fewer `settle` steps |
 

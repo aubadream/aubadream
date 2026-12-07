@@ -2,7 +2,7 @@
 name: aubadream-animation
 description: Use this skill when animating characters, creatures, objects or drawn effects frame by frame - walk, run, idle, jump, throw or turn; acting, gestures, eyes, blinks, lip sync; quadruped, bird or fish motion; hair and cloth follow-through, weight, squash and stretch; smears, impact frames, speed lines, dust, splash, fire, smoke; anime limited animation; or when a movement looks stiff, floaty, sliding, slow, broken or fake. Applies to Aubadream shots and rigs and to any 24 fps animation, even if the user only says "make her wave" or "the walk looks off". Teaches timing and spacing in frames, posing, recipes, and how to verify motion you cannot see. Load aubadream-creator too for the film folder and kit API. Not for motion design, typography, camera or editing (aubadream-motion), music or sound design (aubadream-music), or voice synthesis (aubadream-voice).
 license: Proprietary. Free to use with Aubadream, see LICENSE at github.com/Aubadream/Aubadream
-compatibility: Needs the aubadream Python package (Python 3.14+, OpenGL 3.3); lip sync needs aubadream-voice. Used with the aubadream-creator skill.
+compatibility: Needs the aubadream Python package (Python 3.12+, OpenGL 3.3); lip sync needs aubadream-voice. Used with the aubadream-creator skill.
 metadata:
   version: "0.8.0"
 ---

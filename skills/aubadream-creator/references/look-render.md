@@ -59,12 +59,14 @@ MKV, cut at the video's end). `--jobs` is how many shots encode at once.
 
 | Variable | Default | What |
 |---|---|---|
-| `AUBADREAM_CLI` | `~/.local/bin/aubadream`, else on PATH | MIDI and the click track |
-| `AUBADREAM_VOICE` | `~/.local/bin/aubadream-voice`, else on PATH | the voices |
+| `AUBADREAM_CLI` | beside the venv's Python (Linux wheel), `~/.local/bin`, else on PATH | MIDI and the click track |
+| `AUBADREAM_VOICE` | the same places, for `aubadream-voice` | the voices |
 | `AUBADREAM_RENDER` | `aubadream-render` on PATH | the encoder binary (static FFmpeg) |
-| `AUBADREAM_FFMPEG` | `ffmpeg` on PATH | the fallback encoder when `aubadream-render` is absent |
-| `AUBADREAM_GL` | EGL on Linux, the platform default elsewhere | the OpenGL backend of moderngl |
+| `AUBADREAM_FFMPEG` | `ffmpeg` on PATH, else imageio-ffmpeg's (Linux) | the fallback encoder when `aubadream-render` is absent |
+| `AUBADREAM_GL` | EGL on Linux (else the wheel's llvmpipe), the platform default elsewhere | the OpenGL backend of moderngl; `mesa`: the wheel's llvmpipe |
 
 Speed, as measured on an RTX 4060: a frame costs about 2 ms on the GPU;
 previews encode near 90 frames a second, masters near 20. Without a GPU,
 Mesa llvmpipe draws a frame in 20 to 60 ms.
+A preview whose Vulkan encoder does not run is encoded with libx265, and
+`render.json` names the encoder used.

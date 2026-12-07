@@ -73,8 +73,7 @@ wavfile.write("mix.wav", SR, (np.clip(final, -1, 1) * 32767).astype(np.int16))
 Then `python -m aubadream render --audio mix.wav` (AAC in the MP4, cut at
 the video's end: a sound longer than the film is lost, so check that
 each take ends before it) and `python -m aubadream.audio mix.wav` for its
-figures. If the preview encoder fails on this machine, `--profile
-master`. Writing the music and the effects: the `aubadream-music` skill.
+figures. Writing the music and the effects: the `aubadream-music` skill.
 
 ## The quality bar, before showing it
 

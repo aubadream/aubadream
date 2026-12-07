@@ -2,7 +2,7 @@
 name: aubadream-voice
 description: Use this skill when the user wants a synthetic voice made, written or fixed with aubadream-voice - voice-over, narration, TTS, dialogue lines, a character, robot, creature or announcer voice, a whisper, emotion or intonation in speech, singing, a choir or harmonies, French or English pronunciation in IPA, PLS lexicons, SSML, lip sync or mouth shapes from speech, subtitles timed to words, or mixing speech over music - even if they never say Aubadream or IPA. Teaches phonetics, prosody, singing and how to verify a take without hearing it. Not for transcribing speech, recording, cloning or editing a real person's voice, instrumental music and sound effects (aubadream-music), character animation (aubadream-animation), titles and motion design (aubadream-motion), or the library, films and CLI in general (aubadream-creator).
 license: Proprietary. Free to use with Aubadream, see LICENSE at github.com/Aubadream/Aubadream
-compatibility: Needs the aubadream-voice binary on PATH (or AUBADREAM_VOICE). Python snippets need Python 3.14+ with the aubadream package (numpy, scipy, opencv). FFmpeg optional, for pictures of a take. No server and no GPU to make a voice.
+compatibility: Needs the aubadream-voice binary on PATH (or AUBADREAM_VOICE). Python snippets need Python 3.12+ with the aubadream package (numpy, scipy, opencv). FFmpeg optional, for pictures of a take. No server and no GPU to make a voice.
 metadata:
   version: "0.5.0"
 ---

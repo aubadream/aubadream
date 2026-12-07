@@ -2,7 +2,7 @@
 name: aubadream-motion
 description: Use this skill when planning, directing, making or judging motion design or a short film - story shape and beat sheets for 6 to 60 seconds, composition and safe areas, on screen typography, colour palettes, easing and durations in frames, staggers, kinetic titles, shapes and reveals, animated charts, transitions, camera and editing grammar, depth, finish, flashing safety, and checking frames without watching video. Use it whenever someone asks for an intro, title card, explainer, promo, ad, countdown or motion graphic, or says a film looks flat, generic, slow, amateur or AI made, even if they never say motion design or Aubadream. For the CLI, library, film API and rendering use aubadream-creator; for characters and drawn animation aubadream-animation; for music and sound design aubadream-music; for speech and singing aubadream-voice. Not for web CSS animations or cutting existing footage.
 license: Proprietary. Free to use with Aubadream, see LICENSE at github.com/Aubadream/Aubadream
-compatibility: Films need Python 3.14+ with the aubadream package and OpenGL 3.3, set up as in aubadream-creator. Text recipes use fonts verified on Windows 11, with a fallback for other systems.
+compatibility: Films need Python 3.12+ with the aubadream package and OpenGL 3.3, set up as in aubadream-creator. Text recipes use fonts verified on Windows 11, with a fallback for other systems.
 metadata:
   version: "0.3.0"
 ---

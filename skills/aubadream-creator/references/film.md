@@ -1,18 +1,18 @@
 # The film folder and the Shot contract
 
 A film is a folder, in a venv where the `aubadream` package is installed
-(pure Python, 3.14+; it pins numpy, scipy, opencv, pycairo, numba and
-moderngl). Run every command from that folder.
+(3.12+; it pins numpy, scipy, opencv, pycairo, numba and moderngl). Run
+every command from that folder.
 
-The package is not on a public index. Where Aubadream was installed, its
-wheel is in `~/.aubadream/python/`: `python -m pip install
-~/.aubadream/python/aubadream-*.whl` in the film's venv (Python 3.14+).
-After an `aubadream update`, a venv keeps its old package until you run
-that again with `--upgrade`.
-Else install it from a copy of the Aubadream repository: `python -m pip
-install <repo>/python`. If you have neither, or `python -c "import
-aubadream"` fails, ask the user where the package or the venv is; do not
-write a film without it.
+Where Aubadream was installed, its wheel is in `~/.aubadream/python/`:
+`python -m pip install ~/.aubadream/python/aubadream-*.whl` in the film's
+venv. After an `aubadream update`, a venv keeps its old package until you
+run that again with `--upgrade`. Else `python -m pip install aubadream`
+(PyPI): on Linux x86-64 and ARM64 that alone is complete (cairo, a software
+OpenGL, FFmpeg, and `aubadream` and `aubadream-voice` in the venv's `bin`);
+install no system package for it. If `python -c "import aubadream"` still
+fails, ask the user where the package or the venv is; do not write a film
+without it.
 `ad.version()` is its version, the `aubadream_version` a dream runs with.
 
 The package documents itself, a working shot included: read it before
