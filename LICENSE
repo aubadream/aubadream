@@ -2,9 +2,9 @@ Aubadream Public Repository License
 
 Copyright (c) 2026 Aubadream. All rights reserved, except as stated below.
 
-0. Two licenses
+0. Which license applies
 
-This repository holds two kinds of files.
+This repository holds three kinds of files.
 
 a. render/ is free software under the GNU General Public License, version 3
    (render/COPYING). Nothing in the rest of this license restricts what the
@@ -20,16 +20,22 @@ a. render/ is free software under the GNU General Public License, version 3
    as a separate process: publishing it does not make the rest of Aubadream
    open source.
 
-b. Every other file of this repository (the "Software": the agent skills,
+b. LICENSE-SOFTWARE is the license of Aubadream's command line, voice and
+   Python package, and THIRD_PARTY_NOTICES.txt holds the licenses of the
+   third-party material they include. Both files may be copied and
+   redistributed unmodified.
+
+c. Every other file of this repository (the "Software": the agent skills,
    the installation scripts, the issue templates and the documentation) is
    under the terms below.
 
 1. Permission. You may download, copy to your own machines, install and use
    the Software, free of charge, for the sole purpose of using Aubadream
    (https://aubadream.com). You may let an AI agent read the Software and run
-   its scripts on your behalf for that purpose. Aubadream itself (the
-   server, the library, the command line, the voice, the Python package) is
-   not part of the Software and is governed by its own terms and plans.
+   its scripts on your behalf for that purpose. Aubadream itself is not
+   part of the Software: the command line, the voice and the Python package
+   are under LICENSE-SOFTWARE; the server and the library are governed by
+   their own terms and plans.
 
 2. Restrictions. Without written permission from Aubadream, you may not:
    a. modify the Software, or create works derived from it;

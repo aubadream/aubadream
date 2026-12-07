@@ -100,7 +100,12 @@ The skills drive Aubadream's programs, so install those too. More in
 - **`render/`** is under the [GNU GPL v3](render/COPYING): the render worker
   includes the x264 and x265 encoders, which are GPL, so it can only be
   distributed with its source.
-- **Everything else** is free to use with Aubadream; no modification or
-  redistribution.
+- **The command line, the voice and the Python package** are free to use,
+  commercially too; what you make with them is yours. No modification; copies
+  may be redistributed only unmodified. Terms:
+  [LICENSE-SOFTWARE](LICENSE-SOFTWARE); the third-party software they include:
+  [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
+- **Everything else here** (skills, scripts, documentation) is free to use
+  with Aubadream; no modification or redistribution.
 
 The exact terms are in [LICENSE](LICENSE).

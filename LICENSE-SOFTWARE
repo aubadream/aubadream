@@ -1,0 +1,89 @@
+Aubadream Software License
+
+Copyright (c) 2026 Aubadream. All rights reserved, except as stated below.
+
+0. What this license covers
+
+The "Software" is:
+   a. the Aubadream command line (the program "aubadream");
+   b. the Aubadream voice (the program "aubadream-voice");
+   c. the Python package "aubadream";
+in every form Aubadream publishes them, source or compiled, including the
+files that hold them (the "Distribution Files": programs, wheels, archives).
+
+It does not cover:
+   a. aubadream-render, which is free software under the GNU General Public
+      License, version 3;
+   b. third-party components, which stay under their own licenses, listed in
+      THIRD_PARTY_NOTICES.txt. Nothing here restricts the rights those licenses
+      give you;
+   c. the files of the public repository (github.com/Aubadream/Aubadream),
+      which have their own license;
+   d. the Aubadream server and library, which are governed by their own terms
+      and plans. This license grants no access to them.
+
+1. Use. You may download, install, copy and run the Software, free of charge,
+   for the purpose of making your own work with Aubadream
+   (https://aubadream.com), for yourself or for your organization, including
+   commercially. You may do so on your own machines and on machines you rent
+   or are given to use, such as virtual machines, containers and the cloud
+   environments of AI agents. You may let an AI agent install, read and run
+   the Software on your behalf for that purpose.
+
+2. Your programs. You may write programs, films and scripts that import or
+   call the Software through the interfaces it offers. Doing so does not make
+   them part of the Software or a work derived from it; they remain yours.
+
+3. Your output. Aubadream claims no right in what you make with the Software:
+   films, images, sounds, music, voices, MIDI files. You may use, publish and
+   sell it. Material you take from the Aubadream library is subject to the
+   library's own terms.
+
+4. Unmodified redistribution. Anyone, including package indexes (such as the
+   Python Package Index and the Python Software Foundation that runs it),
+   their users, and the operators of mirrors, proxies and caches, may copy and
+   redistribute the Distribution Files, provided that:
+   a. each file is exactly as Aubadream published it, with this license and
+      the third-party notices it carries;
+   b. no fee is charged for the Software itself;
+   c. it is not presented as coming from, or endorsed by, anyone but
+      Aubadream.
+   Copies made automatically by installing, caching or compiling the Software
+   to run it (such as Python bytecode) are permitted. A person who receives a
+   copy may use it only under this license.
+
+5. Restrictions. Without written permission from Aubadream, you may not:
+   a. modify the Software, or create works derived from it;
+   b. sell, rent, sublicense or redistribute the Software or any part of it,
+      other than as section 4 allows;
+   c. decompile or disassemble its compiled programs, except where the law
+      permits it despite this restriction;
+   d. remove or alter its copyright, license or third-party notices;
+   e. use the Software, or code or text taken from it, to train or fine-tune a
+      machine-learning model;
+   f. use the Software to build or operate a service that competes with
+      Aubadream.
+
+6. Feedback. Anything you send Aubadream about the Software may be used by
+   Aubadream freely, without obligation to you, and you confirm you have the
+   right to send it.
+
+7. Ownership. The Software is licensed, not sold. Aubadream keeps all rights,
+   title and interest in it. No right is granted except as stated above.
+
+8. No warranty. The Software is provided "as is", without warranty of any
+   kind, express or implied, including merchantability, fitness for a
+   particular purpose and non-infringement.
+
+9. Limitation of liability. To the extent the law allows, Aubadream is not
+   liable for any claim, damage or loss arising from the Software or its use.
+
+10. Termination. This license ends automatically if you break any of its
+    terms. You must then stop using the Software and delete every copy you
+    hold. Sections 3, 7, 8 and 9 survive.
+
+11. Applicable law. This license is governed by the laws of Quebec and the
+    federal laws of Canada that apply there, without regard to conflict of law
+    rules, and the courts of Quebec have jurisdiction. Nothing in this license
+    removes a right that the law gives you and that cannot be waived, such as
+    under consumer protection law.
