@@ -7,6 +7,8 @@ moderngl). Run every command from that folder.
 The package is not on a public index. Where Aubadream was installed, its
 wheel is in `~/.aubadream/python/`: `python -m pip install
 ~/.aubadream/python/aubadream-*.whl` in the film's venv (Python 3.14+).
+After an `aubadream update`, a venv keeps its old package until you run
+that again with `--upgrade`.
 Else install it from a copy of the Aubadream repository: `python -m pip
 install <repo>/python`. If you have neither, or `python -c "import
 aubadream"` fails, ask the user where the package or the venv is; do not

@@ -1,16 +1,35 @@
-Aubadream Skills License
+Aubadream Public Repository License
 
-Copyright (c) 2026 Aubadream. All rights reserved.
+Copyright (c) 2026 Aubadream. All rights reserved, except as stated below.
 
-This license covers every file in this repository (the "Software"): the
-agent skills, the installation scripts and the issue templates.
+0. Two licenses
+
+This repository holds two kinds of files.
+
+a. render/ is free software under the GNU General Public License, version 3
+   (render/COPYING). Nothing in the rest of this license restricts what the
+   GPL gives you for render/ or for the aubadream-render program built from
+   it.
+
+   Why render/ is open source: it is Aubadream's render worker,
+   aubadream-render. It links FFmpeg statically, with the x264 and x265
+   encoders, which are published under the GPL. A program that includes them
+   may only be distributed under the GPL, together with its source code.
+   Since Aubadream gives this program to its users, this folder is that
+   source code. It is a program of its own, which the rest of Aubadream runs
+   as a separate process: publishing it does not make the rest of Aubadream
+   open source.
+
+b. Every other file of this repository (the "Software": the agent skills,
+   the installation scripts, the issue templates and the documentation) is
+   under the terms below.
 
 1. Permission. You may download, copy to your own machines, install and use
    the Software, free of charge, for the sole purpose of using Aubadream
    (https://aubadream.com). You may let an AI agent read the Software and run
    its scripts on your behalf for that purpose. Aubadream itself (the
-   server, the library, the command line, the Python package) is not part of
-   the Software and is governed by its own terms and plans.
+   server, the library, the command line, the voice, the Python package) is
+   not part of the Software and is governed by its own terms and plans.
 
 2. Restrictions. Without written permission from Aubadream, you may not:
    a. modify the Software, or create works derived from it;

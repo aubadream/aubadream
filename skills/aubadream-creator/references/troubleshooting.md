@@ -4,7 +4,7 @@
 
 | Error | Cause | Fix |
 |---|---|---|
-| `aubadream: command not found` | the CLI is not installed | ask the user where it is; set PATH |
+| `aubadream: command not found` | not installed, or not on PATH | set PATH to `~/.local/bin`; else ask the user to install it (README of github.com/Aubadream/Aubadream) |
 | `dial tcp ...: connect` refused / no such host | no server at `AUBADREAM_SERVER` | `aubadream version` shows the URL used; ask the user for the right one |
 | `health` says `"degraded"` | the database or the storage is down: the field names the error | tell the user; library reads may fail, storage surely does |
 | `401 ... unauthorized`, `this machine is not signed in`, `invalid_grant` | no sign-in, or a device revoked, expired or bound to another MAC | ask the user to run `aubadream login` (or set `AUBADREAM_TOKEN`); never type secrets |

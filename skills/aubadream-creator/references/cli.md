@@ -31,6 +31,14 @@ free; previews and posters are free). Retrieve only what you will use.
 Creating, changing or deleting, missing arts and the rest of the storage
 need an **admin** (`library:write`, `storage:admin` in `me.scopes`).
 
+## Installing and updating
+
+`aubadream update` installs the latest official release (binaries, wheel,
+skills; no sign-in) and prints `{"installed", "version", "upToDate",
+"changes", "notes"}`; `--check` only reports. **Updating is the user's
+call**: run `--check`, tell them, and update only when they ask (it
+replaces these skills too).
+
 ## Styles (the visual library)
 
 | Command | Prints |
