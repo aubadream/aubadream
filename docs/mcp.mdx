@@ -1,0 +1,46 @@
+# MCP
+
+> Read this page on [aubadream.com](https://aubadream.com/resources/documentation/mcp).
+
+The library over the [Model Context Protocol](https://modelcontextprotocol.io),
+by Streamable HTTP:
+
+```text
+https://api.aubadream.com/mcp
+```
+
+## Authenticate
+
+Send an [API token](sign-in.mdx#api-tokens) as a bearer token, in your MCP
+client's headers:
+
+```text
+Authorization: Bearer aub_pat_...
+```
+
+Clients that expect to register and sign in by themselves are not supported
+yet.
+
+## Claude Code
+
+With the token in `AUBADREAM_TOKEN`:
+
+```sh
+claude mcp add --transport http aubadream https://api.aubadream.com/mcp --header "Authorization: Bearer $AUBADREAM_TOKEN"
+```
+
+## Tools
+
+| Tool | What |
+|---|---|
+| `list_styles` | the visual styles |
+| `expand_matrix` | cross axes of facets into combinations |
+| `dream_vocabulary` | the words dreams are classified with |
+| `list_dreams` | find dreams |
+| `get_dream` | retrieve one dream (counts one retrieval) |
+| `list_parts` | find parts across the library |
+| `animation_vocabulary` | animation families, types and timings |
+| `list_animations` | find animations |
+| `animation` | retrieve one animation (counts one retrieval) |
+
+For anything else, use the [CLI](cli.mdx).

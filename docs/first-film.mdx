@@ -1,0 +1,82 @@
+# Your first film
+
+> Read this page on [aubadream.com](https://aubadream.com/resources/documentation/first-film).
+
+A film is a folder of Python files. This one needs nothing from the library: a
+sun rises for two bars. [Install the package](install.mdx#the-python-package)
+in a virtual environment first.
+
+## The folder
+
+```text
+hello/
+  film.py
+  shots/
+    __init__.py      (empty)
+    hello.py
+```
+
+`film.py` puts the shots in order:
+
+```python
+import aubadream as ad
+
+FILM = ad.film("hello")
+```
+
+## The shot
+
+`shots/hello.py`:
+
+```python
+"""A sun rises over a dawn sky: two bars, 80 frames."""
+
+import aubadream as ad
+from aubadream.comp import glow, over
+from aubadream.keys import smooth
+from aubadream.paint import gradient
+
+
+class Shot:
+    n = 2 * ad.BAR  # whole bars: 80 frames
+    finish = dict(bloom=0.3, vig=0.2)
+    EVENTS: list[ad.Event] = [(10, "bell", {"size": 0.8})]
+
+    def setup(self) -> None:  # painted once, then sent to the GPU
+        self.sky = ad.cache("sky", lambda: gradient([(0, "#1d2a4a"), (0.6, "#e86a4a"), (1, "#ffc98a")]))
+
+    def frame(self, f: int) -> ad.Screen:  # pure in f
+        y = ad.kf(f, [(0, 1180.0), (60, 620.0)], ease=smooth)
+        return glow(over(self.sky), 960, y, 420, "#ffd27a")
+```
+
+## Look, then render
+
+In the film's folder, with its virtual environment active:
+
+```sh
+python -m aubadream info
+python -m aubadream look hello
+python -m aubadream render --profile master
+```
+
+`info` checks the clock and the shots, `look` writes a sheet of frames to open
+and judge, `render` writes `.aubadream/film.mp4`. `--audio mix.wav` lays a
+soundtrack under it.
+
+## Four rules
+
+- **The score is the clock**: 144 BPM at 24 frames a second, a beat is 10
+  frames, a bar 40. A shot lasts whole bars.
+- **`frame(f)` is pure**: it depends on `f` alone, so frames are drawn in any
+  order.
+- **Paint in `setup()`**: per frame, only the GPU works.
+- **Sound is made apart**: declare `EVENTS`, then
+  `python -m aubadream events` dates them for your sound.
+
+The package documents itself:
+
+```sh
+python -m pydoc aubadream
+python -m pydoc aubadream.shot
+```

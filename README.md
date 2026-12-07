@@ -6,6 +6,8 @@ generated upstream, imitation as the system. Website: <https://aubadream.com>.
 This repository is the public door of Aubadream. It holds:
 
 - **`install.sh`** and **`install.ps1`**: the install scripts.
+- **`docs/`**: [the documentation](docs/README.md), also at
+  <https://aubadream.com/resources/documentation>.
 - **`skills/`**: the agent skills (the [agentskills.io](https://agentskills.io) format)
   that teach an AI agent to make films with Aubadream.
 - **`render/`**: the source of the render worker, free software under the

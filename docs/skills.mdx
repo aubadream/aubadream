@@ -1,0 +1,26 @@
+# Agent skills
+
+> Read this page on [aubadream.com](https://aubadream.com/resources/documentation/skills).
+
+The skills use the [agentskills.io](https://agentskills.io) format. The
+[installer](install.mdx) puts them in `~/.claude/skills`; for another agent,
+point `AUBADREAM_SKILLS_DIR` at its skills folder.
+
+| Skill | For |
+|---|---|
+| [aubadream-creator](https://github.com/Aubadream/Aubadream/tree/main/skills/aubadream-creator) | a film end to end: the library, the film in Python, directing, look, render |
+| [aubadream-motion](https://github.com/Aubadream/Aubadream/tree/main/skills/aubadream-motion) | motion design and film craft: story, composition, type, colour, easing, editing |
+| [aubadream-animation](https://github.com/Aubadream/Aubadream/tree/main/skills/aubadream-animation) | characters, creatures, objects and drawn effects |
+| [aubadream-music](https://github.com/Aubadream/Aubadream/tree/main/skills/aubadream-music) | composing, synthesizing and mixing music and sound effects |
+| [aubadream-voice](https://github.com/Aubadream/Aubadream/tree/main/skills/aubadream-voice) | synthetic voices, narration and songs |
+
+Each `SKILL.md` states what it needs in its `compatibility` field.
+
+## Ask for a video
+
+Say what you want to see; the agent loads the skill from your words:
+
+> Make a 15 second video of a fox crossing a snowy forest at dusk.
+
+It will search the library, plan the film bar by bar, write it, look at its
+own frames and show you a render before the final one.

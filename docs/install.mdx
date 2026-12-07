@@ -1,0 +1,62 @@
+# Install
+
+> Read this page on [aubadream.com](https://aubadream.com/resources/documentation/install).
+
+No account is needed to install. Every file is checked against its release's
+SHA-256.
+
+## Linux and macOS
+
+x86-64 and ARM64:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Aubadream/Aubadream/main/install.sh | sh
+```
+
+## Windows
+
+x86-64, in PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/Aubadream/Aubadream/main/install.ps1 | iex
+```
+
+## What is installed
+
+| What | Where | Variable to move it |
+|---|---|---|
+| `aubadream`, `aubadream-voice`, on Windows also `aubadream-render` | `~/.local/bin` | `AUBADREAM_BIN_DIR` |
+| the Python package's wheel | `~/.aubadream/python` | `AUBADREAM_HOME` |
+| the agent skills | `~/.claude/skills` | `AUBADREAM_SKILLS_DIR` |
+
+On Windows the script also adds `~/.local/bin` to your `PATH`. On Linux and
+macOS, add it yourself if it is not there, and install FFmpeg to render films.
+
+## The Python package
+
+The package needs Python 3.14 or newer and OpenGL 3.3. It is not on a public
+index: install its wheel in the virtual environment of your film.
+
+```sh
+python -m venv .venv
+.venv/bin/python -m pip install ~/.aubadream/python/aubadream-*.whl
+```
+
+On Windows, in PowerShell:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python -m pip install (Get-Item ~\.aubadream\python\aubadream-*.whl)
+```
+
+## Update
+
+```sh
+aubadream update --check
+aubadream update
+```
+
+The first says what would change, the second installs the latest release.
+`--version 0.1.0` installs a given one, `--no-skills` leaves your skills alone.
+A virtual environment keeps its old package: install the new wheel again with
+`--upgrade`.

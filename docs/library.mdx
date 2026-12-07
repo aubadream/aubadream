@@ -1,0 +1,52 @@
+# The library
+
+> Read this page on [aubadream.com](https://aubadream.com/resources/documentation/library).
+
+A **dream** is one classified unit: a character, a transition, a grain, a
+sound... with the Python code that produces it. Imitate one instead of
+starting from nothing. You need to be [signed in](sign-in.mdx).
+
+## Search
+
+```sh
+aubadream dreams vocabulary --type weather
+aubadream dreams list --type weather --no-code --limit 10
+aubadream dreams parts --name character.hairs
+```
+
+The first lists the words a dream is classified with, the second finds dreams,
+the third finds one part across the whole library. Filters combine: `--type`,
+`--style`, `--dimension` (`2d`, `2.5d`, `3d`), `--category`, `--emotion` and
+more (`aubadream dreams list --help`).
+
+## Bring one into a film
+
+```sh
+aubadream dreams get <id> --code-out dreams/rain.py
+```
+
+Add an empty `dreams/__init__.py`, then use it from a shot:
+
+```python
+from dreams import rain
+```
+
+Read the module to see what it offers. Each `get` counts as one retrieval, so
+retrieve what you will use.
+
+## Rigged characters
+
+A dream with a `rig` is a puppet: pose it with `ad.Rig` and its pose library.
+
+```sh
+python -m pydoc aubadream.rig
+```
+
+## Animations
+
+An animation is a dream set in motion, with its video:
+
+```sh
+aubadream animations vocabulary
+aubadream animations list
+```

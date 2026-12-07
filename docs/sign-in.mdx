@@ -1,0 +1,48 @@
+# Sign in
+
+> Read this page on [aubadream.com](https://aubadream.com/resources/documentation/sign-in).
+
+<Note>
+Registration on aubadream.com is closed for now: accounts come from its
+administrator.
+</Note>
+
+## Sign a machine in
+
+```sh
+aubadream login --server https://api.aubadream.com
+```
+
+The command asks how:
+
+| Way | Flag | How it goes |
+|---|---|---|
+| Web browser | `--web` | a page opens; approve it |
+| Nine-character code | `--code` | type the code on [aubadream.com/device](https://aubadream.com/device) from any device |
+| Authentication token | `--with-token` | make one on your [account page](https://aubadream.com/account), paste it |
+
+The sign-in is kept in `~/.aubadream/auth.json` and works from that machine
+only. An account keeps three devices.
+
+```sh
+aubadream auth status
+aubadream devices list
+aubadream logout
+```
+
+## API tokens
+
+For scripts, the REST API and [MCP](mcp.mdx), make an API token on your
+[account page](https://aubadream.com/account). The CLI and the Python package
+use it when `AUBADREAM_TOKEN` is set.
+
+<Note>
+A token is a password. Set it yourself in your environment or your client's
+settings; never paste it into a conversation with an agent.
+</Note>
+
+## What counts against your plan
+
+Searching is free, and so are previews and posters. Retrieving a dream or an
+animation, or downloading one of their files, counts one retrieval. See
+[pricing](https://aubadream.com/pricing).

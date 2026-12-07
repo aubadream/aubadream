@@ -1,0 +1,50 @@
+# CLI
+
+> Read this page on [aubadream.com](https://aubadream.com/resources/documentation/cli).
+
+Commands print JSON, so an agent can read them. `--help` on any command shows
+its flags and an example. An error is one line on stderr, and the exit code
+is 1.
+
+## Connection
+
+| Command | What |
+|---|---|
+| `aubadream login` | sign this machine in ([how](sign-in.mdx)) |
+| `aubadream logout` | revoke and forget this machine's device |
+| `aubadream auth status` | who is signed in, the plan and what is left of it |
+| `aubadream health` | the server's health and version |
+| `aubadream version` | this CLI's version and the server it talks to |
+| `aubadream update` | install the latest release ([how](install.mdx#update)) |
+
+The server is `AUBADREAM_SERVER`, else the one last signed in to.
+
+## Library
+
+| Command | What |
+|---|---|
+| `aubadream dreams list` | find dreams |
+| `aubadream dreams get <id>` | retrieve one, with its code |
+| `aubadream dreams parts` | find parts across the library |
+| `aubadream dreams vocabulary` | the words dreams are classified with |
+| `aubadream animations list` | find animations |
+| `aubadream styles list` | the visual styles |
+
+More in [the library](library.mdx).
+
+## Music
+
+MIDI is written on your machine, without a sign-in.
+
+```sh
+aubadream midi click --bpm 144 --bars 12 -o click.mid
+aubadream midi instruments
+aubadream midi write song.json -o song.mid
+```
+
+## Account
+
+| Command | What |
+|---|---|
+| `aubadream devices list` | the account's devices, three at most |
+| `aubadream tokens list` | the account's API tokens |
