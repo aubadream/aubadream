@@ -1,0 +1,16 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Make a film",
+      "description": "Start here: the library, the film in Python, directing, look and render.",
+      "skills": ["aubadream-creator"]
+    },
+    {
+      "title": "Crafts",
+      "description": "Motion design, animation, music and voice, taught with numbers and checks.",
+      "skills": ["aubadream-motion", "aubadream-animation", "aubadream-music", "aubadream-voice"]
+    }
+  ]
+}

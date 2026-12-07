@@ -1,6 +1,6 @@
 # The aubadream CLI
 
-Every command but `midi` and `update` asks `https://api.aubadream.com`:
+Every command but `midi`, `update` and `skills` asks `https://api.aubadream.com`:
 there is no server to choose. It prints
 indented JSON on stdout. `--help` on any command prints its flags and an
 example. Errors: one line on stderr, `Error: <METHOD> <path>: <status>:
@@ -8,7 +8,7 @@ example. Errors: one line on stderr, `Error: <METHOD> <path>: <status>:
 
 ## Connection and sign-in
 
-Every command but `version`, `health` and `midi` needs a sign-in: the
+Every command but `version`, `health`, `midi`, `update` and `skills` needs a sign-in: the
 `AUBADREAM_TOKEN` API token when set, else this machine's `aubadream login`
 (kept in `~/.aubadream/auth.json`). **Signing in is the user's**: never ask
 for or type a password or a token. When not signed in, ask them to run
@@ -31,11 +31,8 @@ need an **admin** (`library:write`, `storage:admin` in `me.scopes`).
 
 ## Installing and updating
 
-`aubadream update` installs the latest official release (binaries, wheel,
-skills; no sign-in) and prints `{"installed", "version", "upToDate",
-"changes", "notes"}`; `--check` only reports. **Updating is the user's
-call**: run `--check`, tell them, and update only when they ask (it
-replaces these skills too).
+`aubadream update` and `aubadream skills install|update`:
+[install.md](install.md). **The user's call**: only when they ask.
 
 ## Styles (the visual library)
 

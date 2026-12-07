@@ -2,9 +2,10 @@
 
 > Read this page on [aubadream.com](https://aubadream.com/resources/documentation/skills).
 
-The skills use the [agentskills.io](https://agentskills.io) format. The
-[installer](install.mdx) puts them in `~/.claude/skills`; for another agent,
-point `AUBADREAM_SKILLS_DIR` at its skills folder.
+The skills teach an agent to make films with Aubadream. They use the
+[agentskills.io](https://agentskills.io) format and live in
+[`skills/`](https://github.com/Aubadream/Aubadream/tree/main/skills) of the
+public repository.
 
 | Skill | For |
 |---|---|
@@ -14,7 +15,75 @@ point `AUBADREAM_SKILLS_DIR` at its skills folder.
 | [aubadream-music](https://github.com/Aubadream/Aubadream/tree/main/skills/aubadream-music) | composing, synthesizing and mixing music and sound effects |
 | [aubadream-voice](https://github.com/Aubadream/Aubadream/tree/main/skills/aubadream-voice) | synthetic voices, narration and songs |
 
-Each `SKILL.md` states what it needs in its `compatibility` field.
+Each `SKILL.md` states what it needs in its `compatibility` field. The skills
+drive the programs, so [install Aubadream](install.mdx) too.
+
+## Install
+
+The [installer](install.mdx) already puts the skills in `~/.claude/skills`, for
+Claude Code. To put them elsewhere, use one of the two ways below.
+
+## With the aubadream command
+
+Claude Code reads its own `.claude/skills` folder. Agents that follow the
+`.agents/` convention read `.agents/skills`. Say which one with `--agent`. The
+skills go in the current directory:
+
+```sh
+aubadream skills install --agent claude-code
+aubadream skills install --agent agents
+```
+
+With `--global` (or `-g`) they go in your home folder, for every project:
+`~/.claude/skills` or `~/.agents/skills`.
+
+```sh
+aubadream skills install --agent claude-code --global
+aubadream skills install --agent agents --global
+```
+
+No sign-in is needed. The skills come from the latest release, checked against
+its SHA-256. Installing again replaces the skills of the same names, so keep
+your own changes in a skill of another name.
+
+## With npx skills
+
+[`npx skills`](https://github.com/vercel-labs/skills), a tool by Vercel that
+needs Node.js, reads them from the public repository and knows the folders of
+many more agents. It asks which skills and agents you want:
+
+```sh
+npx skills add Aubadream/Aubadream
+```
+
+All of them for one agent, here or with `-g` for every project:
+
+```sh
+npx skills add Aubadream/Aubadream --skill '*' -a claude-code
+npx skills add Aubadream/Aubadream --skill '*' -a codex -g
+```
+
+## Update
+
+```sh
+aubadream skills update
+aubadream skills update --agent agents
+aubadream skills update --global
+```
+
+It updates the skills already installed in the current directory, or in your
+home folder with `--global`. Without `--agent` it updates both `.claude/skills`
+and `.agents/skills` where they have them. It installs nothing new: use
+`install` for that.
+
+Skills added with `npx skills` are updated with `npx skills update`.
+`aubadream update`, which updates the programs, also refreshes the skills of
+`~/.claude/skills`.
+
+<Note>
+In a project, `aubadream skills` records what it installed in
+`.aubadream-skills.json`, next to the skills. Keep it with them.
+</Note>
 
 ## Ask for a video
 

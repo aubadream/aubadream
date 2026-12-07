@@ -9,7 +9,8 @@ This repository is the public door of Aubadream. It holds:
 - **`docs/`**: [the documentation](docs/README.md), also at
   <https://aubadream.com/resources/documentation>.
 - **`skills/`**: the agent skills (the [agentskills.io](https://agentskills.io) format)
-  that teach an AI agent to make films with Aubadream.
+  that teach an AI agent to make films with Aubadream
+  ([install them](#install-the-skills)).
 - **`render/`**: the source of the render worker, free software under the
   GPL ([why](#license)).
 - **Issues**: bug reports, requests and skill feedback. Please use the
@@ -67,6 +68,32 @@ aubadream update --check    # only say what would change
 | [`aubadream-voice`](skills/aubadream-voice) | writing and fixing synthetic voices, narration and songs |
 
 Each skill's `SKILL.md` states its requirements in its `compatibility` field.
+
+### Install the skills
+
+The install scripts above already put them in `~/.claude/skills`. For another
+agent or a single project, use the `aubadream` command. Claude Code reads
+`.claude/skills`; agents that follow the `.agents/` convention read
+`.agents/skills`:
+
+```sh
+aubadream skills install --agent claude-code     # ./.claude/skills
+aubadream skills install --agent agents          # ./.agents/skills
+aubadream skills install --agent agents --global # ~/.agents/skills
+aubadream skills update                          # what is installed here
+aubadream skills update --global                 # what is in your home folder
+```
+
+Or with [`npx skills`](https://github.com/vercel-labs/skills) (Node.js), which
+knows many more agents:
+
+```sh
+npx skills add Aubadream/Aubadream
+npx skills update
+```
+
+The skills drive Aubadream's programs, so install those too. More in
+[the documentation](docs/skills.mdx).
 
 ## License
 

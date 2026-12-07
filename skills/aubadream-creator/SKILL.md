@@ -4,7 +4,7 @@ description: Make animated videos with Aubadream - find classified visual styles
 license: Proprietary. Free to use with Aubadream, see LICENSE at github.com/Aubadream/Aubadream
 compatibility: Needs the aubadream CLI on PATH, access to https://api.aubadream.com (MCP at /mcp) and a sign-in (aubadream login, or AUBADREAM_TOKEN). Films need Python 3.14+ with the aubadream package and OpenGL 3.3 (a GPU, or Mesa llvmpipe).
 metadata:
-  version: "0.20.0"
+  version: "0.21.0"
 ---
 
 # Aubadream creator
@@ -68,6 +68,7 @@ Open full-size stills and check each line:
 |---|---|
 | [references/craft.md](references/craft.md) | **always.** any whole film: craft skills to load, order of work, the mix, the quality bar |
 | [references/cli.md](references/cli.md) | before any `aubadream` command: commands, flags, JSON answers, errors; animations and gaps: [cli-records.md](references/cli-records.md) |
+| [references/install.md](references/install.md) | the user asks to update Aubadream or to install or update these skills |
 | [references/library-gotchas.md](references/library-gotchas.md) | before any library, CLI or storage call: what goes wrong |
 | [references/mcp.md](references/mcp.md) | the agent has the MCP server connected instead of the CLI |
 | [references/library.md](references/library.md) | searching styles and dreams, choosing what to imitate; using a fetched dream: [library-reading.md](references/library-reading.md) |
