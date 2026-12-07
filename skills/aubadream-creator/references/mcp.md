@@ -1,6 +1,7 @@
 # The MCP tools
 
-The server exposes MCP at `<server>/mcp` (Streamable HTTP). It needs a
+The server exposes MCP at `https://api.aubadream.com/mcp` (Streamable
+HTTP). It needs a
 bearer token: an API token from the website's account page, set in the MCP
 client's headers by the user (`Authorization: Bearer aub_pat_...`; never
 ask them to paste it to you). A member's rights are the CLI's: searches

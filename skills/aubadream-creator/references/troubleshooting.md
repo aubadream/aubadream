@@ -5,7 +5,7 @@
 | Error | Cause | Fix |
 |---|---|---|
 | `aubadream: command not found` | not installed, or not on PATH | set PATH to `~/.local/bin`; else ask the user to install it (README of github.com/Aubadream/Aubadream) |
-| `dial tcp ...: connect` refused / no such host | no server at `AUBADREAM_SERVER` | `aubadream version` shows the URL used; ask the user for the right one |
+| `dial tcp ...: connect` refused / no such host | no network, or the server is down | tell the user; `aubadream version` shows the URL used |
 | `health` says `"degraded"` | the database or the storage is down: the field names the error | tell the user; library reads may fail, storage surely does |
 | `401 ... unauthorized`, `this machine is not signed in`, `invalid_grant` | no sign-in, or a device revoked, expired or bound to another MAC | ask the user to run `aubadream login` (or set `AUBADREAM_TOKEN`); never type secrets |
 | `402 ... retrievals are used up` | the plan's month of retrievals is spent | stop retrieving; tell the user (`aubadream auth status`) |
@@ -14,7 +14,7 @@
 | `the account already has its active devices` | 3 devices are active | the user revokes one (website account page, or `aubadream devices revoke <id>`) |
 | `422 ... unknown style "x" (known: ...)` | a closed value not in the list | pick from the list in the message, or from `dreams vocabulary` |
 | `422 ... expected length >= 32 (path.id)` | not a dream id | ids are 32 hex characters, from `dreams list` |
-| `404` on a dream | deleted, or another server | `dreams list` on the right server |
+| `404` on a dream | deleted | find another with `dreams list` |
 | `409` on `dreams update` | a newer version was saved since `--base` | `dreams get <id>`, merge, update with that version as base |
 | `unknown facet kind "x"` | not one of the 8 facet kinds | [facets.md](facets.md) |
 | an attribute name refused | it does not start with the dream's own type | `effect.color`, not `color` or `character.color` on an effect |

@@ -1,7 +1,7 @@
 # The aubadream CLI
 
-Every command but `midi` asks the server named by `AUBADREAM_SERVER` (else
-the one last signed in to, else `http://127.0.0.1:8080`) and prints
+Every command but `midi` and `update` asks `https://api.aubadream.com`:
+there is no server to choose. It prints
 indented JSON on stdout. `--help` on any command prints its flags and an
 example. Errors: one line on stderr, `Error: <METHOD> <path>: <status>:
 <reason>`, exit 1.
@@ -12,10 +12,8 @@ Every command but `version`, `health` and `midi` needs a sign-in: the
 `AUBADREAM_TOKEN` API token when set, else this machine's `aubadream login`
 (kept in `~/.aubadream/auth.json`). **Signing in is the user's**: never ask
 for or type a password or a token. When not signed in, ask them to run
-`aubadream login` in their terminal (or to set `AUBADREAM_TOKEN`). The
-hosted server is `https://api.aubadream.com`
-(`aubadream login --server https://api.aubadream.com`); registration there
-is closed for now: an account comes from its admin.
+`aubadream login` in their terminal (or to set `AUBADREAM_TOKEN`).
+Registration is closed for now: an account comes from the admin.
 
 | Command | Prints |
 |---|---|

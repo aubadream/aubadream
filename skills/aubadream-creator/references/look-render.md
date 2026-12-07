@@ -59,7 +59,6 @@ MKV, cut at the video's end). `--jobs` is how many shots encode at once.
 
 | Variable | Default | What |
 |---|---|---|
-| `AUBADREAM_SERVER` | `http://127.0.0.1:8080` | the server, for the library |
 | `AUBADREAM_CLI` | `~/.local/bin/aubadream`, else on PATH | MIDI and the click track |
 | `AUBADREAM_VOICE` | `~/.local/bin/aubadream-voice`, else on PATH | the voices |
 | `AUBADREAM_RENDER` | `aubadream-render` on PATH | the encoder binary (static FFmpeg) |

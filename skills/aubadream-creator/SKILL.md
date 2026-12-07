@@ -2,9 +2,9 @@
 name: aubadream-creator
 description: Make animated videos with Aubadream - find classified visual styles and dreams on the Aubadream server to imitate, direct a whole film (beat sheet, voice, music, effects, mix), write it in Python with the aubadream package (shots on the score, frame(f) on the GPU), look at frames, render, and publish new dreams back to the library. Use whenever the user wants an animation, a video, a short film, a motion piece, an animated shot or loop, a style to copy, or mentions Aubadream, dreams, styles or the aubadream CLI, even if they never say "Aubadream". For the craft itself also load aubadream-motion, aubadream-animation, aubadream-music or aubadream-voice.
 license: Proprietary. Free to use with Aubadream, see LICENSE at github.com/Aubadream/Aubadream
-compatibility: Needs the aubadream CLI on PATH, an Aubadream server (AUBADREAM_SERVER; MCP at <server>/mcp) and a sign-in (aubadream login, or AUBADREAM_TOKEN). Films need Python 3.14+ with the aubadream package and OpenGL 3.3 (a GPU, or Mesa llvmpipe).
+compatibility: Needs the aubadream CLI on PATH, access to https://api.aubadream.com (MCP at /mcp) and a sign-in (aubadream login, or AUBADREAM_TOKEN). Films need Python 3.14+ with the aubadream package and OpenGL 3.3 (a GPU, or Mesa llvmpipe).
 metadata:
-  version: "0.19.0"
+  version: "0.20.0"
 ---
 
 # Aubadream creator
@@ -35,7 +35,7 @@ took from it.
 
 Copy this checklist and tick it as you go:
 
-- [ ] 1. Connect: `bash scripts/health.sh` (no server: ask for its URL; not signed in: ask the user to run `aubadream login`; when they say there is none, make the film from scratch and say so)
+- [ ] 1. Connect: `bash scripts/health.sh` (no answer: tell the user; not signed in: ask the user to run `aubadream login`; when they say there is none, make the film from scratch and say so)
 - [ ] 2. A whole film: read [references/craft.md](references/craft.md) now, before any code, and load the craft skills it names
 - [ ] 3. Pin the request down: subject, medium, palette, tone, light, framing, motion, era ([references/facets.md](references/facets.md))
 - [ ] 4. Find what to imitate: styles, then dreams ([references/library.md](references/library.md))

@@ -46,7 +46,7 @@ given version or to skip the skills, read the head of each script.
 Then sign in:
 
 ```sh
-aubadream login --server https://api.aubadream.com
+aubadream login
 ```
 
 ## Update

@@ -2,8 +2,7 @@
 # Usage: scripts/health.sh
 #
 # Prints the aubadream CLI's version and the server it talks to, the
-# server's health, then how this machine is signed in, as JSON. The server
-# comes from AUBADREAM_SERVER, else the one last signed in to.
+# server's health, then how this machine is signed in, as JSON.
 # Exit codes: 0 healthy and signed in, 1 no CLI or no server, 2 server
 # degraded, 3 not signed in or the sign-in no longer works.
 set -uo pipefail
@@ -17,7 +16,7 @@ if ! aubadream version; then
   exit 1
 fi
 if ! health=$(aubadream health); then
-  echo "Error: no Aubadream server answers at the URL above: ask the user for it, then export AUBADREAM_SERVER=<url>." >&2
+  echo "Error: the Aubadream server does not answer at the URL above: check the network and tell the user." >&2
   exit 1
 fi
 printf '%s\n' "$health"
