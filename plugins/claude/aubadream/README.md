@@ -22,7 +22,8 @@ In Claude Code:
 /plugin install aubadream --marketplace Aubadream/Aubadream
 ```
 
-In claude.ai and Cowork, add it from the plugins page.
+In claude.ai and Cowork, add it from the plugins page. Claude's chat loads
+the skills and the connector; the agents run in Cowork and Claude Code.
 
 ## Set up
 
@@ -47,9 +48,18 @@ In claude.ai and Cowork, add it from the plugins page.
 - The connector sends your searches and the ids you retrieve to
   `api.aubadream.com`, signed with your account. It does not receive your
   conversation.
-- The skills are instructions. Their three shell scripts call the
-  `aubadream` command only: check the sign-in, fetch a dream into your film
-  folder, upload a file when you publish one.
+- The skills are instructions. Where Claude has a shell and you installed
+  the programs, they have it run the `aubadream` and `aubadream-voice`
+  commands and your film's Python code, and write files in your film folder.
+- The three shell scripts of `aubadream-creator` call the `aubadream`
+  command only: check the sign-in, fetch a dream into your film folder,
+  upload files to the library.
+- The `aubadream` command talks to `api.aubadream.com`. It sends files and
+  entries there only when you publish to the library, which needs the rights
+  to do so.
+- Installing or updating is on request only: `aubadream update` and
+  `aubadream skills install` download Aubadream's releases, and
+  `pip install aubadream` the Python package from PyPI.
 - No hooks, no local server, no telemetry. Your films, voices and renders
   stay on your machine.
 
