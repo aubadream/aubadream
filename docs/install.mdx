@@ -26,7 +26,6 @@ irm https://raw.githubusercontent.com/Aubadream/Aubadream/main/install.ps1 | iex
 | What | Where | Variable to move it |
 |---|---|---|
 | `aubadream`, `aubadream-voice`, on Windows also `aubadream-render` | `~/.local/bin` | `AUBADREAM_BIN_DIR` |
-| the Python package's wheel | `~/.aubadream/python` | `AUBADREAM_HOME` |
 | the agent skills | `~/.claude/skills` | `AUBADREAM_SKILLS_DIR` |
 
 For other agents or a single project, see
@@ -38,32 +37,26 @@ films.
 
 ## The Python package
 
-The package needs Python 3.12 or newer. Install the wheel in the virtual
-environment of your film (on Linux, [pip alone](#linux-with-pip-alone) also
-does it).
+The package needs Python 3.12 or newer and is published on
+[PyPI](https://pypi.org/project/aubadream/) only. Install it in the virtual
+environment of your film:
 
 ```sh
 python -m venv .venv
-.venv/bin/python -m pip install ~/.aubadream/python/aubadream-*.whl
+.venv/bin/python -m pip install aubadream
 ```
 
 On Windows, in PowerShell:
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\python -m pip install (Get-Item ~\.aubadream\python\aubadream-*.whl)
+.venv\Scripts\python -m pip install aubadream
 ```
 
 ## Linux with pip alone
 
-The package is also on [PyPI](https://pypi.org/project/aubadream/). On x86-64
-and ARM64 Linux (glibc 2.28 or newer) with Python 3.12 to 3.15, this is a
-complete install, with no system package:
-
-```sh
-python -m venv .venv
-.venv/bin/python -m pip install aubadream
-```
+On x86-64 and ARM64 Linux (glibc 2.28 or newer) with Python 3.12 to 3.15,
+`pip install aubadream` is a complete install, with no system package.
 
 It carries cairo, a software OpenGL (a GPU's driver is used when there is
 one), FFmpeg, and the `aubadream` and `aubadream-voice` programs in
@@ -84,5 +77,5 @@ aubadream update
 
 The first says what would change, the second installs the latest release.
 `--version 0.1.0` installs a given one, `--no-skills` leaves your skills alone.
-A virtual environment keeps its old package: install the new wheel again with
-`--upgrade`, or run `pip install --upgrade aubadream` if it came from PyPI.
+A virtual environment keeps its old package: run `pip install --upgrade
+aubadream` in it.
