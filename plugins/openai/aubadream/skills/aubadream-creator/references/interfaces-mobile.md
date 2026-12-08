@@ -12,8 +12,8 @@ alone. Its code loads two kits, its children: `claude/interface-ios-27-icons/`
 (the base, the theme, 45 app icons in the four Home Screen styles, the
 glyphs) and `claude/interface-ios-27-wallpapers/` (the sheets traced from
 the Home Screen, the landscape silk). Save them next to `dream.py` as
-`ios_27_icons.py` and `ios_27_wallpapers.py`, or let the code fetch them
-by `KITS`.
+`ios_27_icons.py` and `ios_27_wallpapers.py`, each downloaded and read
+like the dream ([recipes.md](recipes.md)).
 
 ```python
 import dream as i
@@ -59,8 +59,9 @@ down, Material 3 Expressive with Material You colours made from one seed
 icons, the symbols), `claude/interface-android-17-wallpapers/` and
 `claude/interface-android-17-apps/` (the ten apps that draw their screens,
 loaded after the shell). Save them next to `dream.py` as
-`android_17_icons.py`, `android_17_wallpapers.py`, `android_17_apps.py`, or
-let the code fetch them by `KITS`.
+`android_17_icons.py`, `android_17_wallpapers.py`, `android_17_apps.py`,
+each downloaded and read
+like the dream ([recipes.md](recipes.md)).
 
 ```python
 import dream as a

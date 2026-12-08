@@ -1,16 +1,16 @@
 ---
 name: aubadream-voice
-description: Use this skill when the user wants a synthetic voice made, written or fixed with aubadream-voice - voice-over, narration, TTS, dialogue lines, a character, robot, creature or announcer voice, a whisper, emotion or intonation in speech, singing, a choir or harmonies, French or English pronunciation in IPA, PLS lexicons, SSML, lip sync or mouth shapes from speech, subtitles timed to words, or mixing speech over music - even if they never say Aubadream or IPA. Teaches phonetics, prosody, singing and how to verify a take without hearing it. Not for transcribing speech, recording, cloning or editing a real person's voice, instrumental music and sound effects (aubadream-music), character animation (aubadream-animation), titles and motion design (aubadream-motion), or the library, films and CLI in general (aubadream-creator).
+description: Use this skill when the user wants a synthetic voice written, made or fixed with aubadream-voice, a physical model of vocal folds and tract computed by code, no AI model - voice-over, narration, dialogue lines, a character, robot, creature or announcer voice, a whisper, emotion or intonation, singing, a choir or harmonies, French or English pronunciation in IPA, PLS lexicons, SSML, lip sync or mouth shapes from speech, subtitles timed to words, or mixing speech over music - even if they never say Aubadream or IPA. Teaches phonetics, prosody, singing and how to verify a take without hearing it. Not for transcribing speech, recording, cloning or editing a real person's voice, instrumental music and sound effects (aubadream-music), character animation (aubadream-animation), titles and motion design (aubadream-motion), or the library, films and CLI (aubadream-creator).
 license: Proprietary. Free to use with Aubadream, see LICENSE at github.com/Aubadream/Aubadream
 compatibility: Needs the aubadream-voice binary on PATH (or AUBADREAM_VOICE). Python snippets need Python 3.12+ with the aubadream package (numpy, scipy, opencv). FFmpeg optional, for pictures of a take. No server and no GPU to make a voice.
 metadata:
-  version: "0.5.0"
+  version: "0.5.1"
 ---
 
 # Aubadream voice
 
 `aubadream-voice` is a physical model of vocal folds and tract running on
-your machine. It says **IPA**: no engine reads spelling for you. You cannot
+your machine. You write every sound and its timing; no AI model speaks. It says **IPA**: no engine reads spelling for you. You cannot
 hear, so you write sounds, plan the timing, render, read the take, measure,
 open pictures, and the user listens. Never call a take good.
 
@@ -85,8 +85,8 @@ take = ad.say([ad.Say("həˈloʊ", text="Hello.")], "out/hi", voice="low", voice
 song = ad.sing([ad.Note("C4", 2, "la")], "out/la", bpm=144, voice="female")
 ```
 
-Every command, field and SSML element, and voices published in the library:
-the `aubadream-creator` skill (references/voice.md, voice-markup.md).
+Every command, field, SSML element and library voice: the
+`aubadream-creator` skill (references/voice.md, voice-markup.md).
 
 ## References: mandatory reading
 
@@ -117,8 +117,6 @@ the `aubadream-creator` skill (references/voice.md, voice-markup.md).
 
 ## Gotchas
 
-- The engine's traps (the dot, French accents, the silent limiter):
-  [references/traps.md](references/traps.md).
 - Spelling written as IPA is said letter by letter: `you`, `quick`,
   `chat`. In IPA `r` is a rolled r, `j` is the y of "yes", `y` is French
   "u", `c` and `q` are other stops. Not all of it can be warned.

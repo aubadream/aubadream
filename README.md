@@ -39,12 +39,13 @@ The scripts install, without an account:
 | What | Where |
 |---|---|
 | `aubadream`, `aubadream-voice`, and on Windows `aubadream-render` | `~/.local/bin` |
-| the Python package's wheel (Python 3.12+) | `~/.aubadream/python` |
 | the agent skills below | `~/.claude/skills` |
 
 Every file is checked against the release's SHA-256. On macOS, rendering a
 film needs FFmpeg on your `PATH`; on Linux the package brings what it needs,
-and `pip install aubadream` alone is a complete install. To choose other
+and `pip install aubadream` alone is a complete install. The Python package
+(Python 3.12+) is published on PyPI only: `pip install aubadream` in your
+film's virtual environment. To choose other
 folders, a given version or to skip the skills, read the head of each script.
 
 Then sign in:

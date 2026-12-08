@@ -32,7 +32,7 @@ the skills and the connector; the agents run in Cowork and Claude Code.
 2. Connect the connector when asked: your browser opens aubadream.com, you
    approve, and you can disconnect it on your account page.
 3. To draw, animate and render, install the programs on your machine
-   ([instructions](https://aubadream.com/resources/documentation)): the
+   ([instructions](https://aubadream.com/resources/documentation/install)): the
    `aubadream` command, `aubadream-voice` and the Python package (3.12+,
    OpenGL 3.3), then `aubadream login`. In Claude's chat, without them, you
    can search the library and plan films, not render them.
@@ -55,9 +55,10 @@ the skills and the connector; the agents run in Cowork and Claude Code.
 - The `aubadream` command talks to `api.aubadream.com`. It sends files and
   entries there only when you publish to the library, which needs the rights
   to do so.
-- Installing or updating is on request only: `aubadream update` and
-  `aubadream skills install` download Aubadream's releases, and
-  `pip install aubadream` the Python package from PyPI.
+- The plugin installs nothing: you install Aubadream's programs and Python
+  package yourself, from <https://aubadream.com/resources/documentation/install>.
+- A dream's code downloaded from the library is read by Claude and adapted
+  into your film's own code before anything runs it.
 - No hooks, no local server, no telemetry. Your films, voices and renders
   stay on your machine.
 

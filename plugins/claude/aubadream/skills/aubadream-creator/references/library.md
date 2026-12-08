@@ -24,9 +24,9 @@ The library has two kinds of examples. Search both, styles first.
 4. Compare the candidates on their classification (and their preview:
    `aubadream storage objects get <bucket> <key> --out preview.png`, then
    open the PNG). Keep the closest one per element of the film.
-5. Fetch the code of each kept dream into the film:
-   `aubadream dreams get <id> --code-out <film>/dreams/<name>.py`
-   ([recipes.md](recipes.md)).
+5. Download each kept dream into the film, then read it before anything
+   imports it: `aubadream dreams get '<id>' --code-out dreams/'<name>'.py`
+   from the film's folder ([recipes.md](recipes.md)).
 6. Adapt it, do not rewrite it: change its parameters, colours, timing.
    Note the dream's `id` and `version` in the shot's docstring and in the
    first line of the fetched module's docstring, so the film says what it
@@ -74,10 +74,10 @@ for how the library already moves one like it:
 2. `aubadream animations list --family cycle` or `--type walk-cycle`, or
    `--dream <id>` for one dream's animations. Each has a `brief` (the
    beats in frames, the eases, what leads and follows) and a `video`.
-3. Copy one: fetch its dream at its `dream.version`
-   (`--version`), save the animation's `code` as a shot in
-   `shots/`, and change its `import dream` to that module
-   (`from dreams import hero as dream`). Then adapt its keys.
+3. Start from one: download its dream at its `dream.version`
+   (`--version`, [recipes.md](recipes.md)), read the animation's `code`,
+   and write your shot in `shots/` from it, importing that module
+   (`from dreams import hero as dream`) and adapting its keys.
 
 When nothing matches, check what the library is known to lack:
 `aubadream missing-arts list --type effect --status open` (gaps the dream

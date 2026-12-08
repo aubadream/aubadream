@@ -11,7 +11,8 @@ loads two kits, its children: `claude/interface-ubuntu-26-icons/` (the
 base, the Yaru theme, 197 Adwaita symbolic icons `GLYPHS`, 78 Yaru icons
 `APP_ICONS`) and `claude/interface-ubuntu-26-wallpapers/` (the traced
 raccoon wallpapers). Save them next to `dream.py` as `ubuntu_26_icons.py`
-and `ubuntu_26_wallpapers.py`, or let the code fetch them by `KITS`.
+and `ubuntu_26_wallpapers.py`, each downloaded and read
+like the dream ([recipes.md](recipes.md)).
 
 ```python
 import dream as u
@@ -55,7 +56,8 @@ menu categories, Adwaita folders) and `claude/interface-fedora-xfce-45-wallpaper
 (`fedora-45`, the default cleaned from a screenshot; `xfce-mouse`; two
 classics; colours and gradients in xfdesktop's styles). Save them next to
 `dream.py` as `fedora_xfce_45_icons.py` and `fedora_xfce_45_wallpapers.py`,
-or let the code fetch them by `KITS`.
+each downloaded and read
+like the dream ([recipes.md](recipes.md)).
 
 ```python
 import dream as x

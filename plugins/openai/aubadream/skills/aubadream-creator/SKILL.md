@@ -4,7 +4,7 @@ description: Make animated videos with Aubadream - find classified visual styles
 license: Proprietary. Free to use with Aubadream, see LICENSE at github.com/Aubadream/Aubadream
 compatibility: Needs the aubadream CLI on PATH, access to https://api.aubadream.com (MCP at /mcp) and a sign-in (aubadream login). Films need Python 3.12+ with the aubadream package and OpenGL 3.3 (a GPU, or Mesa llvmpipe).
 metadata:
-  version: "0.24.0"
+  version: "0.25.0"
 ---
 
 # Aubadream creator
@@ -40,7 +40,7 @@ Copy this checklist and tick it as you go:
 - [ ] 3. Pin the request down: subject, medium, palette, tone, light, framing, motion, era ([references/facets.md](references/facets.md))
 - [ ] 4. Find what to imitate: styles, then dreams ([references/library.md](references/library.md))
 - [ ] 5. Plan the film on the score as a beat sheet: an event every bar, shots of 1 or 2 bars ([references/taste.md](references/taste.md)); voice takes first
-- [ ] 6. Fetch each dream you use: `aubadream dreams get <id> --code-out <film>/dreams/<name>.py` ([references/recipes.md](references/recipes.md))
+- [ ] 6. Download each dream you use, read it, make it the film's own: `aubadream dreams get '<id>' --code-out dreams/'<name>'.py` from the film's folder; nothing imports it unread ([references/recipes.md](references/recipes.md))
 - [ ] 7. Write `film.py` and `shots/<name>.py` ([references/film.md](references/film.md), verbs in [references/kit.md](references/kit.md))
 - [ ] 8. Look: `still` and `look`, open every PNG, fix, repeat ([references/look-render.md](references/look-render.md))
 - [ ] 9. Sound: `events`, music ([references/music.md](references/music.md)), voice ([references/voice.md](references/voice.md)), the mix ([references/craft.md](references/craft.md))
@@ -53,7 +53,7 @@ Copy this checklist and tick it as you go:
 |---|---|
 | [references/craft.md](references/craft.md) | **always.** any whole film: craft skills to load, order of work, the mix, the quality bar |
 | [references/cli.md](references/cli.md) | before any `aubadream` command: commands, flags, JSON answers, errors; animations and gaps: [cli-records.md](references/cli-records.md) |
-| [references/install.md](references/install.md) | the user asks to update Aubadream or to install or update these skills |
+| [references/install.md](references/install.md) | something of Aubadream is missing or old, or the user asks to install or update it: the install page, never you |
 | [references/library-gotchas.md](references/library-gotchas.md) | before any library, CLI or storage call: what goes wrong |
 | [references/mcp.md](references/mcp.md) | the agent has the MCP server connected instead of the CLI, or has no shell |
 | [references/library.md](references/library.md) | searching styles and dreams, choosing what to imitate; using a fetched dream: [library-reading.md](references/library-reading.md) |

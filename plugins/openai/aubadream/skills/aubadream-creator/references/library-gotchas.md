@@ -11,7 +11,7 @@
   animation first: `aubadream animations list --type walk-cycle`; its
   shot imports the dream and moves its parts ([library.md](library.md)).
 - `dreams list` returns each dream's code (up to 256 KiB): browse with
-  `--no-code` and a small `--limit`; `dreams get <id> --code-out <file>`.
+  `--no-code` and a small `--limit`; to use one: [recipes.md](recipes.md).
 - The classification lists (types, traits, styles, emotions...) are the
   server's and change: read `aubadream dreams vocabulary` in the session,
   never from memory. Dream styles (`anime`, `ukiyo-e`) are a closed list;

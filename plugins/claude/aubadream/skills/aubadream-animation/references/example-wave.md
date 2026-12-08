@@ -85,5 +85,6 @@ class Shot:
 - The weakness to say to the user: the face is small at this scale; a
   closer framing or a bigger character would carry the acting.
 
-Replace the mannequin by a library character (`from dreams import hero`):
+Replace the mannequin by a library character, downloaded, read and adapted
+first (aubadream-creator, `references/recipes.md`; `from dreams import hero`):
 the same keys, its drawings.

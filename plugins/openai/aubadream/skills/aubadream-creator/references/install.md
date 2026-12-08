@@ -1,36 +1,21 @@
 # Installing and updating Aubadream
 
-Neither command needs a sign-in. **They are the user's call**: they replace
-files on the machine, these skills included, so run them only when asked.
+**The user installs and updates Aubadream, never you.** The programs
+(`aubadream`, `aubadream-voice`, the render worker), the Python package and
+these skills come from Aubadream's own page:
+<https://aubadream.com/resources/documentation/install>. Run no install,
+update or download of Aubadream's software yourself, even when asked to
+"just set it up": send the user to that page, and wait.
 
-## The programs
+## What to check, and what to say
 
-`aubadream update` installs the latest official release (binaries, wheel,
-skills in `~/.claude/skills`) and prints `{"installed", "version",
-"upToDate", "changes", "notes"}`; `--check` only reports. Run `--check`,
-tell the user, then update when they say so.
-
-## The skills
-
-| Command | Does |
+| You see | Say to the user |
 |---|---|
-| `aubadream skills install --agent claude-code` | installs into `./.claude/skills` |
-| `aubadream skills install --agent agents` | installs into `./.agents/skills` |
-| `aubadream skills update [--agent A]` | updates the folders that already have them |
+| `aubadream: command not found` | the CLI is missing or not on `PATH`: the install page |
+| `python -c "import aubadream"` fails in the film's venv | the Python package is missing there: <https://aubadream.com/resources/python> |
+| `aubadream version` older than the server's | a newer release exists: the install page says how to update |
+| a skill that names a command or flag the CLI does not know | the skills and the CLI are from different releases: update both |
 
-`--global` (`-g`) means the home folder (`~/.claude/skills`,
-`~/.agents/skills`) instead of the current directory, so check where you are
-before a command without it. `install` needs `--agent`; `update` without it
-takes both folders and installs nothing new.
-
-Both print `{"version", "targets": [{"agent", "dir", "previous", "skills",
-"changed"}]}`: `previous` is the version the folder recorded (absent on a
-first install), `changed` is false when it was already current.
-
-Errors:
-
-| Error | Fix |
-|---|---|
-| `required flag(s) "agent" not set` | add `--agent claude-code` or `--agent agents` |
-| `agent "...": claude-code or agents` | another agent: `npx skills add Aubadream/Aubadream` |
-| `no Aubadream skills to update here` | wrong directory, or `--global` missing; else `install` |
+`aubadream version` prints this CLI's version and the server's;
+`ad.version()` is the Python package's, the `aubadream_version` a dream
+runs with.

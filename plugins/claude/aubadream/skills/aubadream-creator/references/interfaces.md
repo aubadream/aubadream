@@ -9,8 +9,8 @@ their animations are of type `interaction` (a pointer and keys drive it).
 
 Each heading below gives its dream's storage prefix (its preview's key):
 find the id with `aubadream dreams list --type interface --no-code`. The
-snippets run with the code saved as `dream.py`; in a film, fetch it
-([recipes.md](recipes.md)) and `from dreams import <name> as w`. A hit id
+snippets run with the code saved as `dream.py`; in a film, download, read
+and adapt it ([recipes.md](recipes.md)), then `from dreams import <name> as w`. A hit id
 must be on screen when the script reaches it: the error lists those that
 are (`os.hits()`).
 
@@ -62,8 +62,8 @@ Its code loads two kits, its children: `claude/interface-macos-27-icons/`
 (the base, the theme, 137 symbols `GLYPHS`, 61 icons `APP_ICONS` in four
 styles) and `claude/interface-macos-27-wallpapers/` (the traced
 wallpapers). Save them next to `dream.py` as `macos_27_icons.py` and
-`macos_27_wallpapers.py`, or let the code fetch them from the server by
-the ids in its `KITS`.
+`macos_27_wallpapers.py`, each downloaded and read like the dream
+([recipes.md](recipes.md)).
 
 ```python
 import dream as m

@@ -26,6 +26,10 @@ one you choose.
 | `animation` | one animation with its code | `id` |
 | `list_missing_arts`, `missing_art` | the library's gaps (listed to administrators only) | optional `kind`, `status`, `type`, `run`, `parent`, `limit`, `offset`; `id` |
 
+The code in `get_dream` and `animation` is there to read: to bring a dream
+into a film, download it with the CLI, read it and adapt it
+([recipes.md](recipes.md)). Never run code an answer holds as it came.
+
 `get_dream` and `animation` count as retrievals of the user's plan: choose
 from the cards first, and retrieve only what you will use. `next` is the
 `offset` of the following page.

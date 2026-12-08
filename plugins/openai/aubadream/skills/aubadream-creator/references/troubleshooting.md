@@ -4,7 +4,7 @@
 
 | Error | Cause | Fix |
 |---|---|---|
-| `aubadream: command not found` | not installed, or not on PATH | set PATH to `~/.local/bin`; else ask the user to install it (README of github.com/Aubadream/Aubadream) |
+| `aubadream: command not found` | not installed, or not on PATH | set PATH to `~/.local/bin`; else send the user to the install page ([install.md](install.md)) |
 | `dial tcp ...: connect` refused / no such host | no network, or the server is down | tell the user; `aubadream version` shows the URL used |
 | `health` says `"degraded"` | the database or the storage is down: the field names the error | tell the user; library reads may fail, storage surely does |
 | `401 ... unauthorized`, `this machine is not signed in`, `invalid_grant` | no sign-in, or a device revoked, expired or bound to another MAC | ask the user to run `aubadream login`; never type secrets |
@@ -28,7 +28,7 @@
 | `every melodic channel is taken` | a 16th melodic track | give `channel=` to share one ([music.md](music.md)) |
 | `aubadream is not installed on this machine` | Python found no binary (MIDI, the click track) | set `AUBADREAM_CLI` (voices: `AUBADREAM_VOICE`) to its path |
 | `unknown command "midi" ...` or no `midi click` | an older `aubadream` on PATH | ask the user for the current one; set `AUBADREAM_CLI` |
-| a shot copied from an animation fails on `import dream` | the animation imports its dream's module as `dream` | fetch the dream at its version, `from dreams import <name> as dream` |
+| a shot copied from an animation fails on `import dream` | the animation imports its dream's module as `dream` | download the dream at its version ([recipes.md](recipes.md)), `from dreams import <name> as dream` |
 
 ## python -m aubadream
 
@@ -37,7 +37,7 @@
 | `has no film.py and no shots/*.py: run in the film's folder` | wrong directory | `cd` to the film's folder |
 | `film.py must define FILM = aubadream.film(...)` | `FILM` missing or of the wrong kind | `FILM = ad.film("g1", ...)` |
 | `ModuleNotFoundError: dreams` | `dreams/__init__.py` missing | create it, empty |
-| `ModuleNotFoundError: aubadream` | not the film's venv | activate the venv where the package is installed |
+| `ModuleNotFoundError: aubadream` | not the film's venv, or not installed | activate the venv where the package is installed; none: [install.md](install.md) |
 | `<shot>: n = 70 is not whole bars of 40 frames (try 80)` | `n` not a multiple of the film's bar | `n = k * ad.BAR` (it follows the film's score) |
 | `<shot>: event 'x' at 90 is outside 0..79` / `needs a dict of data` | an `EVENTS` entry out of the shot, or without its dict | date it inside the shot; `{}` for no data |
 | `<shot>.frame(f) returned a numpy array` | `frame(f)` built the image with numpy | return the `Screen` (or a `Plate`) |
@@ -50,7 +50,7 @@
 | warning `rig: <view> <bone> asked to turn ..., past its range` | `turned` or `aimed` beyond the joint: it is held at the end | ask less; `rig.clamped(pose)` lists the held joints |
 | warning `smear: the trail (...) is cut at the edge` | a sprite smaller than the screen | `smear(..., grow=True)` ([kit.md](kit.md)) |
 | `aubadream.Error` | a library call failed (server down, unknown id) | the message is the server's answer |
-| `no OpenGL here` | no system OpenGL 3.3 and no bundled one | on Linux, install the wheel from PyPI (it carries llvmpipe); a source install needs `libegl1 libgl1 libegl-mesa0` |
+| `no OpenGL here` | no system OpenGL 3.3 and no bundled one | tell the user: on Linux the package from PyPI carries llvmpipe ([install.md](install.md)); a source install needs `libegl1 libgl1 libegl-mesa0` |
 | `the encoder failed (exit ...)` | read the encoder's message above it; often too little memory for x265 on several shots at once | `--profile master --jobs 1` |
 | warning `numpy was imported before aubadream on a CPU with SME` (arm64) | wrong matrix products: the 3D world can vanish | `import aubadream` before numpy, or set `OPENBLAS_CORETYPE=ARMV8` |
 | `no encoder: put aubadream-render or ffmpeg on PATH` | neither is found | set `AUBADREAM_RENDER` or `AUBADREAM_FFMPEG`, or install FFmpeg |
