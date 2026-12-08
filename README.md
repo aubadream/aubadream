@@ -58,6 +58,16 @@ aubadream update            # the latest release
 aubadream update --check    # only say what would change
 ```
 
+## Python and MCP
+
+- **The Python package** writes and renders films:
+  [how to install it](docs/install.mdx#the-python-package) and
+  [your first film](docs/first-film.mdx), or
+  <https://aubadream.com/resources/python>.
+- **MCP**: the library by Streamable HTTP, at
+  `https://api.aubadream.com/mcp`, for an agent without a command line:
+  [how to connect](docs/mcp.mdx), or <https://aubadream.com/resources/mcp>.
+
 ## The skills
 
 | Skill | For |

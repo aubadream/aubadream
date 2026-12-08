@@ -29,6 +29,46 @@ With the token in `AUBADREAM_TOKEN`:
 claude mcp add --transport http aubadream https://api.aubadream.com/mcp --header "Authorization: Bearer $AUBADREAM_TOKEN"
 ```
 
+To share it with a project, put this in `.mcp.json` at its root; everyone
+brings their own token:
+
+```json
+{
+  "mcpServers": {
+    "aubadream": {
+      "type": "http",
+      "url": "https://api.aubadream.com/mcp",
+      "headers": { "Authorization": "Bearer ${AUBADREAM_TOKEN}" }
+    }
+  }
+}
+```
+
+## Codex
+
+In `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.aubadream]
+url = "https://api.aubadream.com/mcp"
+bearer_token_env_var = "AUBADREAM_TOKEN"
+```
+
+## Cursor
+
+In `~/.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "aubadream": {
+      "url": "https://api.aubadream.com/mcp",
+      "headers": { "Authorization": "Bearer ${env:AUBADREAM_TOKEN}" }
+    }
+  }
+}
+```
+
 ## Tools
 
 | Tool | What |
@@ -42,5 +82,8 @@ claude mcp add --transport http aubadream https://api.aubadream.com/mcp --header
 | `animation_vocabulary` | animation families, types and timings |
 | `list_animations` | find animations |
 | `animation` | retrieve one animation (counts one retrieval) |
+
+The server also lists `list_missing_arts` and `missing_art`, what the library
+lacks: they are for Aubadream's administrators and refuse other accounts.
 
 For anything else, use the [CLI](cli.mdx).

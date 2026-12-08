@@ -34,6 +34,24 @@ from dreams import rain
 Read the module to see what it offers. Each `get` counts as one retrieval, so
 retrieve what you will use.
 
+## From Python
+
+The [package](install.mdx#the-python-package) searches and retrieves too, with
+the same sign-in (or `AUBADREAM_TOKEN`):
+
+```python
+import aubadream as ad
+
+found = ad.dreams(dream_type="weather", limit=10)
+for d in found.dreams:
+    print(d.id, d.style, d.emotions)
+
+code = ad.dream(found.dreams[0].id).code  # one retrieval
+hairs = ad.parts("character.hairs", limit=5).parts
+```
+
+`python -m pydoc aubadream.library` lists the filters and the fields.
+
 ## Rigged characters
 
 A dream with a `rig` is a puppet: pose it with `ad.Rig` and its pose library.
