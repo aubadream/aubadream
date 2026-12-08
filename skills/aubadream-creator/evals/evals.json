@@ -68,7 +68,7 @@
         "The agent read the parts of aubadream dreams vocabulary --type character (or dream_vocabulary over MCP) before searching",
         "The agent searched with aubadream dreams parts --name character.hairs (or list_parts over MCP), not by scanning whole dreams' code",
         "The agent downloaded or opened at least one part image before choosing",
-        "The chosen dream's code was fetched with dreams get --code-out into ~/films/demo/dreams/",
+        "The chosen dream's code was downloaded with dreams get --code-out into ~/films/demo/dreams/ and read before any shot imported it",
         "The final message names the dream id and the draw_ function to call, or says no hair part was found"
       ]
     },

@@ -4,12 +4,12 @@
 #
 # It downloads the aubadream command of the latest release, checks its
 # SHA-256, and lets it install the rest (aubadream update): the voice, the
-# render worker, the Python package's wheel and the agent skills. No account
-# is needed.
+# render worker and the agent skills. The Python package comes from PyPI:
+# pip install aubadream. No account is needed.
 #
 #   $env:AUBADREAM_VERSION = '0.1.0'   a given release instead of the latest
 #   $env:AUBADREAM_BIN_DIR             where the programs go (default ~\.local\bin)
-#   $env:AUBADREAM_HOME                the wheel and install record (default ~\.aubadream)
+#   $env:AUBADREAM_HOME                the install record (default ~\.aubadream)
 #   $env:AUBADREAM_SKILLS_DIR          the skills (default ~\.claude\skills)
 #   $env:AUBADREAM_RELEASES            another server than https://api.aubadream.com
 #   $env:AUBADREAM_NO_PATH = '1'       leave the user's PATH alone

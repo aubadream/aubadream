@@ -4,13 +4,14 @@
 #   curl -fsSL https://raw.githubusercontent.com/Aubadream/Aubadream/main/install.sh | sh
 #
 # It downloads the aubadream command of the latest release, checks its
-# SHA-256, and lets it install the rest (aubadream update): the voice, the
-# Python package's wheel and the agent skills. No account is needed.
+# SHA-256, and lets it install the rest (aubadream update): the voice and
+# the agent skills. The Python package comes from PyPI: pip install
+# aubadream. No account is needed.
 #
 # Arguments go to aubadream update:   ... | sh -s -- --no-skills
 #   AUBADREAM_VERSION=0.1.0   a given release instead of the latest
 #   AUBADREAM_BIN_DIR         where the programs go (default ~/.local/bin)
-#   AUBADREAM_HOME            the wheel and install record (default ~/.aubadream)
+#   AUBADREAM_HOME            the install record (default ~/.aubadream)
 #   AUBADREAM_SKILLS_DIR      the skills (default ~/.claude/skills)
 #   AUBADREAM_RELEASES        another server than https://api.aubadream.com
 set -eu

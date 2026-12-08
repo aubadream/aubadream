@@ -4,15 +4,10 @@ A film is a folder, in a venv where the `aubadream` package is installed
 (3.12+; it pins numpy, scipy, opencv, pycairo, numba and moderngl). Run
 every command from that folder.
 
-Where Aubadream was installed, its wheel is in `~/.aubadream/python/`:
-`python -m pip install ~/.aubadream/python/aubadream-*.whl` in the film's
-venv. After an `aubadream update`, a venv keeps its old package until you
-run that again with `--upgrade`. Else `python -m pip install aubadream`
-(PyPI): on Linux x86-64 and ARM64 that alone is complete (cairo, a software
-OpenGL, FFmpeg, and `aubadream` and `aubadream-voice` in the venv's `bin`);
-install no system package for it. If `python -c "import aubadream"` still
-fails, ask the user where the package or the venv is; do not write a film
-without it.
+The user installs the package, from PyPI ([install.md](install.md)). If
+`python -c "import aubadream"` fails, ask the user where the venv is, or
+send them to the install page; install nothing yourself, and do not write a
+film without it.
 `ad.version()` is its version, the `aubadream_version` a dream runs with.
 
 The package documents itself, a working shot included: read it before
@@ -30,7 +25,7 @@ python -m pydoc aubadream.shot     # the class Shot, field by field
 | `film.py` | `FILM = ad.film("g1", "g2", ...)`: the shots in order on the score (without it: every shot, sorted); `ad.transition(...)` between two names; also `width`, `height`, `fps`, `density`, `quality` ([video.md](video.md)) |
 | `shots/<name>.py` | one class named `Shot` each, no base class |
 | `dreams/__init__.py` | empty: makes `dreams` importable |
-| `dreams/<name>.py` | a library dream's code ([recipes.md](recipes.md)); shots `from dreams import <name>` |
+| `dreams/<name>.py` | a library dream, downloaded, read and adapted: the film's own code ([recipes.md](recipes.md)); shots `from dreams import <name>` |
 | `.aubadream/` | written by the package: cache, stills, sheets, renders, events. Never edit it |
 
 Shot names are file stems (`g1`, `intro`); the commands take them.

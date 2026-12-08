@@ -30,8 +30,8 @@ need an **admin** (`library:write`, `storage:admin` in `me.scopes`).
 
 ## Installing and updating
 
-`aubadream update` and `aubadream skills install|update`:
-[install.md](install.md). **The user's call**: only when they ask.
+The user's, from Aubadream's install page: [install.md](install.md). Never
+run an install or an update yourself.
 
 ## Styles (the visual library)
 
