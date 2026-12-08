@@ -17,12 +17,32 @@ a film.
 Durations: aubadream-creator `references/timing.md`. A transition made as
 an animation of its own is one bar: never two.
 
-## Where it lives
+## Between two live shots: the engine's transitions
 
-A shot cannot read another shot's frames. Put both paintings in a module
-at the film's root (say `art.py`) and let the **incoming** shot draw the
-old painting during its first frames. Share plates with the same cache key.
-Start the change so it **lands on the beat**; give it an `EVENTS` entry.
+2D or 3D, both shots keep moving. Name the transition between them in
+`film.py`:
+
+```python
+# film.py
+FILM = ad.film("a", ad.transition("Cube", 16), "b", "c")
+```
+
+It plays over the first 16 frames of `b` while `a` goes on (`a.frame(f)` is
+asked `f = n, n + 1, ...`: it must still draw, holding its last drawing).
+Length, bars and `EVENTS` do not change; give the incoming shot an event for
+its sound. Built in: `Fade`, `DirectionalWipe`, `Directional` (a push),
+`CircleOpen`, `CrossZoom`, `Swap`, `Cube`, `Doorway`; parameters by name
+(`ad.transition("DirectionalWipe", 12, direction=(1.0, 0.0))`), `ease=`
+(smooth by default). Any transition of gl-transitions that takes numbers
+only (not a texture), or your own written to its spec, as `glsl=` (`vec4 transition(vec2 uv)`, `getFromColor`,
+`getToColor`, `progress`, `ratio`).
+
+## Inside one shot
+
+For paintings of your own, put both in a module at the film's root (say
+`art.py`) and let the **incoming** shot draw the old one during its first
+frames. Share plates with the same cache key. Start the change so it
+**lands on the beat**; give it an `EVENTS` entry.
 
 In the snippets, `self.a`, `self.b` are full-frame plates; `tween` and
 `glide` come from the film's `tween.py` and `curves.py`, `smooth` and

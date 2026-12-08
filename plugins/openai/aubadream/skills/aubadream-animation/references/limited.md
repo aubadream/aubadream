@@ -19,7 +19,7 @@ smooth on ones (strobofactory.net "anime on threes"; ja.wikipedia
 | impact and cut | 1-3 impact frames, cut to the result |
 | focus lines, background streaks | the background becomes the speed |
 | symbols | a sweat drop, a vein mark, sparkles: appear in 2-4 f, hold |
-| pan on a still | only when the user wants a camera move; else move the elements |
+| pan on a still | to reveal or follow, eased, then settled (aubadream-motion, camera.md) |
 
 Even in a hold, something lives: a blink, a hair tip, a breath, drifting
 light. A hold beyond a bar with nothing moving is dead.

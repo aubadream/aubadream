@@ -42,7 +42,7 @@ SCORE = ad.Score(bpm=120, beat=12)  # still 24 fps; a bar is 48 frames
 FILM = ad.film("hook", "payoff", "end", score=SCORE)
 ```
 
-Shots of that film have `n = 48` (not `ad.BAR`). Standard durations for
+Shots of that film have `n = ad.BAR` (48 there). Standard durations for
 moves and text stay the same in frames.
 
 ## Inside each length

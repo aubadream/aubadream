@@ -39,7 +39,7 @@ Layers are:
 | `plate.at(x, y, scale=1)` | the plate with its top-left at (x, y) pixels: a cel, a sprite, a drawing of the exposure sheet |
 | `plate.pose(x, y, scale=1, sx=1, sy=1, angle=0, pivot=(.5, .5))` | the plate posed by its pivot (a fraction of the plate, `(.5, 1)` its bottom centre), which lands on (x, y): scaled, stretched by `sx`, `sy` (squash and stretch: `sx = 1 / sy`), turned `angle` degrees clockwise, all about the pivot; an arm about its shoulder, a ball squashing on its contact |
 | `ad.Rig(module, size, views)` | a rigged dream (a character...): `rig.draw(im, pose, x, y, scale, flip)` with poses from `rig.key` / `rig.pose` ([rigs.md](rigs.md)) |
-| `Shader(snippet, rect=None, defs="", **uniforms)` | a procedural layer: `snippet` is the GLSL body of `vec4 layer(vec2 p)`, `p` in pixels (y down), premultiplied RGBA out; `defs` is GLSL declared before it (functions, structs: a material sampled three times for its normal, a voronoi); `f` is always defined; uniforms are floats, ints, tuples (vec2 to vec4) and `"#hex"` colours (vec3); `hash(vec2)`, `hash3(vec3)`, `noise(vec3)` and `fbm(vec3)` are predefined |
+| `Shader(snippet, rect=None, defs="", **uniforms)` | a procedural layer: `snippet` is the GLSL body of `vec4 layer(vec2 p)`, `p` in pixels (y down), premultiplied RGBA out; `defs` is GLSL declared before it (functions, structs: a material sampled three times for its normal, a voronoi); `f` is always defined; uniforms are floats, ints, tuples (vec2 to vec4), `"#hex"` colours (vec3) and plates (`sampler2D`: `texture(t, vec2(u, 1.0 - v))`, u right, v down; in a loop or a ray march use `textureLod`); `hash(vec2)`, `hash3(vec3)`, `noise(vec3)` and `fbm(vec3)` are predefined |
 
 On a `Screen` directly: `im.layer(item, mode="over", k=1, soft=0)` (`soft`
 blurs by mip level: 1 is half resolution), `im.shadow(item, dx, dy,
@@ -64,6 +64,14 @@ target's plane keeps its size (a dolly zoom); `pitch` tips the camera
 down, degrees. `ad.rotation(yaw, pitch, roll)` turns a model's part.
 `cam.px(points)` gives world points' pixels; `cam.plane(x, y)` the world
 point under a pixel.
+
+A camera move is two framings and the frames between them (when and how:
+`aubadream-motion`, `references/camera.md`):
+`ad.Camera.look(eye, target, fov)`; `from aubadream.cam import path`, then
+`path(f, [(24, close), (72, wide)])` (eased, settles); `a.toward(b, t)`.
+
+Ray-marched 3D from distance functions, with its collision check:
+`from aubadream import sdf` ([3d.md](3d.md)).
 
 The knobs to drive with keys, for a shot that goes 2D -> 2.5D -> 3D:
 `lens` (flat to deep), the cards' `tilt`, the fields' `relief`, `shade`

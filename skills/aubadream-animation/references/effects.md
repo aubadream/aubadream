@@ -71,14 +71,14 @@ behind a runner: a few long thin shapes moving fast on ones.
 ## Shake and shockwave
 
 ```python
-dx, dy = shake(f, HIT, amp=18, decay=4)      # offsets: move the objects or the ground, not the camera by habit
+dx, dy = shake(f, HIT, amp=18, decay=4)      # offsets: move the objects or the ground
 im = add(im, shockwave(f, HIT, 600, 860))    # a ring of light, added: lost on a light ground
 # on a light ground, lay a dark ring over instead:
 # im = over(im, shockwave(f, HIT, 600, 860, color="#1b1512"))
 ```
 
-The camera stays still unless asked; shake the objects. If the user wants
-a camera kick, `shaken(cam, f, HIT)` (aubadream-motion owns the camera).
+Shake the objects by default. A heavy hit that moves the whole world may
+kick the camera: `shaken(cam, f, HIT)` (aubadream-motion owns the camera).
 
 ## Ghost trails
 

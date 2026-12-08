@@ -58,7 +58,7 @@ corrections the owner of Aubadream gave to earlier films.
 
 | You wrote | Do instead |
 |---|---|
-| the camera drifting or shaking "for energy" | camera still unless asked; events from the scene |
+| the camera drifting or shaking "for energy" | hold, or one move with a reason; events from the scene |
 | clouds or gusts racing | believable speeds: clouds barely drift |
 | trees as round blobs (they read as balls) | a trunk and a shaped canopy, or no trees |
 | human proportions from memory | `python -m aubadream.anatomy` |

@@ -4,7 +4,7 @@ description: Make animated videos with Aubadream - find classified visual styles
 license: Proprietary. Free to use with Aubadream, see LICENSE at github.com/Aubadream/Aubadream
 compatibility: Needs the aubadream CLI on PATH, access to https://api.aubadream.com (MCP at /mcp) and a sign-in (aubadream login). Films need Python 3.12+ with the aubadream package and OpenGL 3.3 (a GPU, or Mesa llvmpipe).
 metadata:
-  version: "0.23.0"
+  version: "0.24.0"
 ---
 
 # Aubadream creator
@@ -61,10 +61,12 @@ Copy this checklist and tick it as you go:
 | [references/taste.md](references/taste.md) | **always.** planning or judging any film or shot: time |
 | [references/timing.md](references/timing.md) | **always.** a transition, on-screen text, a stagger: length in frames |
 | [references/bar.md](references/bar.md) | **always.** before showing a film: the lines each still passes |
-| [references/film.md](references/film.md) | **always.** creating the film folder or a shot; the Shot contract |
+| [references/film.md](references/film.md) | **always.** creating the film folder or a shot; the Shot contract; transitions |
+| [references/3d.md](references/3d.md) | any 3D shot: solids, lights, camera; then [3d-check.md](references/3d-check.md): collisions, contacts |
 | [references/kit.md](references/kit.md) | **always.** writing `frame(f)`: world, camera, screen, compositing, effects |
 | [references/kit-setup.md](references/kit-setup.md) | **always.** writing `setup()`: plates, ink, paint, noise, keys, simulations |
 | [references/look-render.md](references/look-render.md) | **always.** still, look, events, info, render; profiles, env vars |
+| [references/video.md](references/video.md) | another size (vertical, square, 4K), frame rate, supersampling or encoding quality |
 | [references/voice.md](references/voice.md) | speech, song, custom voices, mouths; [voice-markup.md](references/voice-markup.md): JSON, SSML, PLS |
 | [references/music.md](references/music.md) | film music as MIDI; a `music` dream: [music-dreams.md](references/music-dreams.md) |
 | [references/dreams-publish.md](references/dreams-publish.md) | adding or updating a dream, uploading files |

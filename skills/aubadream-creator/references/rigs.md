@@ -11,7 +11,7 @@ pose sheet per view: look at them first.
 
 ## In a film
 
-1. Take its code: `bash scripts/fetch-dream.sh <dream> <film-dir> hero`
+1. Take its code, as `hero` ([recipes.md](recipes.md))
    (the module `dreams/hero.py`: `from dreams import hero`).
 2. In `setup()`: `self.hero = ad.Rig(hero, size=1100, views=["side"])`:
    every drawing of those views, once, on the GPU.

@@ -7,7 +7,7 @@ wrote (`info` prints JSON). Everything lands in `.aubadream/`.
 
 | Command | Writes |
 |---|---|
-| `python -m aubadream info` | JSON: `clock` (fps, bpm, beat, bar, frames, seconds) and `shots` (name, start, n, bars). Run it first: it loads and checks every shot |
+| `python -m aubadream info` | JSON: `clock` (fps, bpm, beat, bar, frames, seconds), `video` (width, height, density, quality) and `shots` (name, start, n, bars). Run it first: it loads and checks every shot |
 | `python -m aubadream still <shot> <f> [--scale .5] [-o file.png]` | one finished frame: `.aubadream/still/<shot>-<ffff>.png` |
 | `python -m aubadream look [<spec>...] [--columns 4] [--width 480] [-o file.png]` | a contact sheet, each frame labelled with the shot, its frame and the film's frame: `.aubadream/look/look-<stamp>.png` |
 
@@ -20,6 +20,14 @@ Open every PNG you write and judge it before the next change: the
 composition against the style you imitate, the read of the action, the
 cut with the shot before. For motion, a sheet of 8 to 16 frames of one
 shot shows the spacing; check the cuts on a sheet of every shot.
+
+## The 3D check
+
+`python -m aubadream check [<spec>...] [--step N]`: for shots that use
+`aubadream.sdf`, what passes through what, what floats, a camera inside a
+solid, frame by frame; exit 1 on a fault ([3d-check.md](3d-check.md)).
+`render` runs it first for such films (one frame in six, every frame for the
+master), and refuses the master while a fault remains.
 
 ## Events: the sound's contract
 
@@ -45,6 +53,9 @@ code never makes sound. Music: [music.md](music.md). A voice: [voice.md](voice.m
 | `intermediate` | libx265 veryfast, CRF 6, 4:4:4 | `.aubadream/shots/<shot>.intermediate.mkv` | near-lossless shots to assemble elsewhere |
 | `lossless` | FFV1, RGB | `.aubadream/shots/<shot>.lossless.mkv` | exact frames, to regrade |
 
+Size, frame rate, density and the `quality` that replaces the QP and CRF
+of `preview` and `master` come from `film.py`: [video.md](video.md).
+
 Both `preview` and `master` write `.aubadream/film.mp4`: give the master
 its own file (`-o .aubadream/master.mp4`) so the approved preview stays.
 If the preview fails to encode (no Vulkan Video on this GPU or in this
@@ -52,7 +63,7 @@ FFmpeg), render `--profile master`: libx265 runs on any CPU.
 
 `--audio` lays a mix under a preview or the master (AAC in MP4, FLAC in
 MKV, cut at the video's end). `--jobs` is how many shots encode at once.
-`.aubadream/render.json` reports the cost: frames, seconds, fps,
+`.aubadream/render.json` reports the cost: size, density, quality, frames, seconds, fps,
 `frame_ms` (Python per frame: keep it under 1), the GPU used, the output.
 
 ## Environment

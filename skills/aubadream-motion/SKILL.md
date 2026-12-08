@@ -4,7 +4,7 @@ description: Use this skill when planning, directing, making or judging motion d
 license: Proprietary. Free to use with Aubadream, see LICENSE at github.com/Aubadream/Aubadream
 compatibility: Films need Python 3.12+ with the aubadream package and OpenGL 3.3, set up as in aubadream-creator. Text recipes use fonts verified on Windows 11, with a fallback for other systems.
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Aubadream motion: design and direction
@@ -13,7 +13,7 @@ Assume you were never taught the codes a motion designer takes for
 granted. They are written here with numbers. Take each default unless the
 brief says otherwise, and say when you leave one.
 
-The clock: 1920 x 1080, 24 fps, 144 BPM: a beat is 10 frames, a bar 40
+The default clock (else: creator's video.md): 1920 x 1080, 24 fps, 144 BPM: a beat is 10 frames, a bar 40
 (1.67 s). A shot is whole bars.
 
 ## Load beside this skill
@@ -51,8 +51,8 @@ took from it.
 
 | Choice | Default |
 |---|---|
-| camera | still; events come from the scene |
-| between shots | hard cut on a bar |
+| camera | move to relate, follow or reveal; cut to change place; no drift |
+| between shots | hard cut on a bar, or `ad.transition` |
 | something new | every 1 to 2 s: an event a bar at least |
 | a move | 6 to 16 frames |
 | entrance / exit | `snap` 6 to 12 f / `ease_in` 4 to 8 f |
@@ -86,7 +86,8 @@ took from it.
 | [data-motion.md](references/data-motion.md) | a number, a bar, any chart |
 | [transitions.md](references/transitions.md) | anything other than a plain cut |
 | [editing.md](references/editing.md) | where to cut, match cuts, J and L cuts |
-| [camera.md](references/camera.md) | shot sizes, angles, continuity; before any camera move |
+| [camera.md](references/camera.md) | **always.** move, cut or hold; how to move; shot sizes, continuity |
+| [short-way.md](references/short-way.md) | **always.** the cheap way and the motion designer's way, 2D and 3D |
 | [parallax.md](references/parallax.md) | layers at depth, `ad.World`, believable speeds |
 | [depth-light.md](references/depth-light.md) | a scene looks flat or dead |
 | [finish.md](references/finish.md) | grain, vignette, bloom, texture |
@@ -108,8 +109,8 @@ took from it.
   garland or a branch leave the picture.
 - A sun, moon or lamp right behind a head merges with it: move it clear.
 - The time rule never stretches a transition or a title to fill bars.
-- The camera stays still unless the user asks for camera moves; a new
-  framing is a cut.
+- Two framings of one place are one camera move, not two cuts; a camera
+  never drifts without a reason.
 - Nothing moves words while they are read.
 - No round blob trees, no fast soft clouds, attached pieces centred;
   fidelity to the user's art means tracing it.

@@ -14,8 +14,10 @@ the same size and length.
 | opacity fade as the only motion | position, scale or a reveal with `snap`, 6 to 12 f; fade under it, 3 to 6 f |
 | purple gradient ground | a palette chosen from the subject ([palettes.md](palettes.md)), mostly flat |
 | 24 to 32 px text | title 140 to 220, nothing under 40 ([typography.md](typography.md)) |
-| a slow zoom on a static card | still camera; something in the scene changes every 1 to 2 s |
-| camera drifting or panning "for life" | still camera; the life is in the scene ([camera.md](camera.md)) |
+| a slow zoom on a static card | something in the scene changes every 1 to 2 s |
+| camera drifting or panning "for life" | hold, or one move with a reason ([camera.md](camera.md)) |
+| two framings of one room, cut | one camera move that relates them |
+| a swap, a flash or a pop where something should move | [short-way.md](short-way.md) |
 | fade to black between ideas | cut on the bar, or carry one object across |
 | a title given 2 bars, with a wave to fill them | entry 6 to 14 f, still 24+, one bar |
 | a transition over a second | 6 to 24 f for the change |

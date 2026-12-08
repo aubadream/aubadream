@@ -1,16 +1,72 @@
 # Camera language
 
-## The owner's rule: the camera is still
+The owner, 2026-12-08: do not forbid camera moves, make them well. Two
+framings of one room cut one after the other, where one camera should pull
+out, is the mistake; so is a camera that floats for no reason.
 
-Keep the camera still unless the user asks for camera moves. The owner,
-2026-12-04: "stop moving the cameras of your animations, it is strange".
-Events come from the **scene**: something enters, lights, falls, opens,
-counts, changes colour. No slow zoom on a static card, no drifting pan to
-fake life, no handheld wobble. A **cut** to another framing is not a camera
-move and stays encouraged. An asked move has one reason and one direction,
-and settles.
+## Move, cut or hold
 
-Say in your report that the camera is still; offer a move only as a choice.
+| You want to say | Do |
+|---|---|
+| these two framings are one place (a detail, then its room) | **move**: pull out or push in |
+| look closer: a realisation, a feeling | **move**: push in on the face or the thing |
+| follow something that travels | **move**: pan or truck with it |
+| there is more just outside the frame | **move**: reveal it |
+| another place, another time, another point of view | **cut** (or a transition: [transitions.md](transitions.md)) |
+| the action itself is the interest | **hold**: a still camera is a choice |
+
+## A move done well
+
+- **One reason, one move at a time.** Name it in the shot's docstring.
+- **It starts at rest, eases, and settles** (`path` does by default), then
+  holds 12 frames or more before the cut.
+- **It is felt**: the framing's height changes by 1.3 times or more, or the
+  angle by 10 degrees or more. A 5 % creep reads as drift, not as intent.
+- **No aimless motion**: no float, no wobble, no slow zoom on a static card,
+  no handheld shake except on an impact. Something in the scene still acts.
+- **It goes around things**, never through them (3D:
+  `python -m aubadream check` finds a camera inside a solid).
+- **What must be read is read at rest**: the move ends before the text or the
+  face matters.
+- Start and land on beats, and date both in `EVENTS` for the sound.
+
+| Move | Frames | Meaning |
+|---|---|---|
+| push in | 24 to 48 | focus, realisation |
+| pull out, big reveal | 48 to 96 | context, scale, loneliness |
+| pan or truck to another subject | 16 to 32 | "and this" |
+| orbit, up to 45 degrees | 48 to 96 | the volume, importance |
+| crane up or down | 32 to 64 | an opening, an ending |
+| dolly zoom (`lens` 0 to 1) | 24 to 48 | vertigo, a drawing opening into depth |
+| whip | 4 to 10 | energy: a transition |
+
+## How
+
+Two framings and the frames between them. It works the same for
+`ad.World` (`w.shoot(cam)`) and 3D (`sdf.shoot(scene, cam)`).
+
+```python
+from aubadream.cam import Camera, path
+from aubadream.keys import overshoot
+
+CLOCK = Camera.look(eye=(-0.5, -0.9, 0.9), target=(-0.9, 0.0, 0.75), fov=34)
+ROOM = Camera.look(eye=(0.9, -2.9, 1.7), target=(0.0, 0.0, 0.9), fov=36)
+```
+
+```python
+# in frame(f): hold on the clock, pull out to the room, settle
+cam = path(f, [(24, CLOCK), (72, ROOM)])
+```
+
+- `Camera.look(eye, target, fov)`: where the camera is and what it sees
+  (metres, x right, y into the picture, z up).
+- `path(f, keys, ease=smooth)`: still before the first key and after the
+  last. The height changes by equal ratios, angles turn the short way.
+- Several keys stop at each one: for one continuous move use two keys, or an
+  orbit written by hand (`Camera(target, height, yaw=ad.kf(...))`).
+- `here.toward(there, t)`: your own curve (an `overshoot` that settles).
+- A flat 2D painting: `plate.pose(x, y, scale=ad.kf(f, keys, smooth),
+  pivot=...)`, painted at the largest scale it will be shown.
 
 ## Shot sizes (choose per shot, vary between neighbours)
 
@@ -32,7 +88,7 @@ open wide to place, move closer as stakes rise, release wide at the end.
 | eye level | neutral | `pitch=0`, target at the subject's eyes |
 | high, looking down | weak, mapped, overview | `pitch` 20 to 60 |
 | low, looking up | power, awe | negative `pitch`, target high |
-| top down | pattern, plan | `pitch` 90 (use 89) with flat cards |
+| top down | pattern, plan | `pitch` 90 (use 89) |
 | dutch (tilted) | unease; rare | `roll` 5 to 15 |
 
 Lens: `lens=0` flat like a poster; a small `fov` (20 to 30) calm and
@@ -52,36 +108,8 @@ compressed; a large one (50 and more) tense and deep.
 
 Source: backstage.com/magazine/article/continuity-editing-guide-75720.
 
-## A new framing with a still camera
+## Check a move
 
-Cut between fixed cameras:
-
-```python
-# in frame(f): wide for a bar, then a close-up from the next bar
-close = f >= ad.BAR
-cam = ad.Camera(target=(1.5, 0.0, -2.0) if close else (0.0, 0.0, 0.0),
-                height=4.5 if close else 10.8, lens=1.0, fov=30.0)
-```
-
-In a flat 2D shot, re-pose the painting about the detail (paint it at 2
-times its shown size, or it goes soft):
-
-```python
-# in frame(f): punch in on the point (px, py) of a full-frame painting, on a bar
-zoom = 1.0 if f < ad.BAR else 2.2
-px, py = (0.5, 0.5) if f < ad.BAR else (0.68, 0.42)
-im = over(ad.Screen(), self.art.pose(960, 540, scale=zoom, pivot=(px, py)))
-```
-
-## If the user asks for a move
-
-| Move | Meaning | How |
-|---|---|---|
-| push in | realisation, focus | `height` 10 to 15 % smaller over 1 to 2 bars, `smooth` |
-| pull out | context, ending, loneliness | the reverse |
-| pan / truck | follow, discover | move `target` x; cards give parallax ([parallax.md](parallax.md)) |
-| dolly zoom | vertigo, 2D opening into depth | `lens` 0 to 1 |
-| whip | energy, a transition | 4 to 10 frames ([transitions.md](transitions.md)) |
-
-One move at a time, motivated by something in the scene, starting and
-ending at rest, and finished before anything must be read.
+`look` a frame every 8 across the move (`look s1:24-72:8`): the framing
+changes steadily, the subject never leaves it, no edge of a card or hole in
+the set appears, and the last frame is a good picture on its own.

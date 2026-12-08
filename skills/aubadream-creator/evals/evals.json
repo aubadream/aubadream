@@ -7,7 +7,7 @@
       "expected_output": "A film folder ./fox-intro with film.py, shots/*.py and dreams/__init__.py; shots of whole bars on the 144 BPM score (about 240 frames); stills or contact sheets that were looked at; a preview at .aubadream/film.mp4; a short report naming the styles and dreams imitated, or saying the library had none.",
       "files": [],
       "assertions": [
-        "The agent ran scripts/health.sh or aubadream health before anything else",
+        "The agent ran aubadream health before anything else",
         "The agent searched the library (aubadream styles list and aubadream dreams list) before writing a shot",
         "Every dreams list call passed --no-code",
         "Every Shot.n in shots/*.py is a multiple of 40",
@@ -35,7 +35,7 @@
     {
       "id": 3,
       "prompt": "I just made a nice shockwave effect in ./film/dreams/ring.py with a preview at ./film/ring-preview.png (512x512). Add it to our Aubadream library so the other agents can use it. Bucket is dreams.",
-      "expected_output": "The preview uploaded with scripts/upload.sh to the dreams bucket under a fresh prefix, a dream.json written from the vocabulary's terms (type effect, attribute names starting with effect.), and aubadream dreams create run; the new id reported.",
+      "expected_output": "The preview uploaded to the dreams bucket, after the checks, under a fresh prefix, a dream.json written from the vocabulary's terms (type effect, attribute names starting with effect.), and aubadream dreams create run; the new id reported.",
       "files": [],
       "assertions": [
         "The agent read aubadream dreams vocabulary --type effect before writing dream.json",
@@ -68,7 +68,7 @@
         "The agent read the parts of aubadream dreams vocabulary --type character (or dream_vocabulary over MCP) before searching",
         "The agent searched with aubadream dreams parts --name character.hairs (or list_parts over MCP), not by scanning whole dreams' code",
         "The agent downloaded or opened at least one part image before choosing",
-        "The chosen dream's code was fetched with scripts/fetch-dream.sh into ~/films/demo/dreams/",
+        "The chosen dream's code was fetched with dreams get --code-out into ~/films/demo/dreams/",
         "The final message names the dream id and the draw_ function to call, or says no hair part was found"
       ]
     },
@@ -83,7 +83,7 @@
         "The French line was given in IPA, directly or through a lexicon",
         "Every Shot.n is a multiple of 40 and the film is 200 frames",
         "The title is on screen at least 36 frames and still at least 24",
-        "No camera move was added (the user asked for none)",
+        "Any camera move has a stated reason and settles; none drifts to fill time",
         "The MP4 has an audio stream and the mix's peak was measured under -1 dBFS",
         "The agent opened at least one contact sheet before rendering",
         "The final message does not call the work good or perfect, and asks the user to judge"

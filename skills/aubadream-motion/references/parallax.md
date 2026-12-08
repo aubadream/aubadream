@@ -1,8 +1,7 @@
 # Depth in layers: parallax with World and Camera
 
 Cards at different depths give real depth when something crosses in front,
-or when a camera move was **asked** ([camera.md](camera.md): still by
-default).
+or when the camera moves for a reason ([camera.md](camera.md)).
 
 ## The numbers
 
@@ -45,8 +44,8 @@ def fill(depth, over=1.25):
 sky) are painted in `setup()`.
 
 ```python
-# in frame(f): MOVE is True only when the user asked for a camera move
-slide = tween(f, 0, ad.BAR - 1, 0.0, 1.5, smooth) if MOVE else 0.0
+# in frame(f): one truck to the right that settles, to reveal what is there
+slide = tween(f, 0, ad.BAR - 8, 0.0, 1.5, smooth)
 cam = ad.Camera(target=(slide, 0.0, 0.0), height=CAM.height, lens=CAM.lens, fov=CAM.fov)
 w = ad.World().backdrop(self.sky)
 for name, depth in DEPTHS.items():
@@ -64,7 +63,7 @@ For a few 2D layers, multiply one offset by each layer's factor:
 `self.far.at(-slide_px * 0.4 - 100, 0)`. Paint each layer wider than the
 frame by its travel.
 
-## With a still camera
+## When the camera holds
 
 Depth still reads: overlap, size, haze, softness
 ([depth-light.md](depth-light.md)). Something moving behind one card and in

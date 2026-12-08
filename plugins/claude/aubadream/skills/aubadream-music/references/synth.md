@@ -60,4 +60,5 @@ studio.produce(SONG, studio.Cue(bars=1, tonic="D"),
 `place` refuses a voice that would click (it does not start and end at
 zero): fix the envelope, never the guard.
 
-Another tempo: pass `Cue(bpm=, fps=)` as the film's `ad.SCORE`.
+Another tempo: call `ad.current()` in the film's folder first (`Cue` then
+takes the film's), or pass `Cue(bpm=, fps=)` as its `events.json` says.

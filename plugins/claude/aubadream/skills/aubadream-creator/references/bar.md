@@ -9,6 +9,6 @@ Open full-size stills and check each line:
 - Raised arms clear the head; joints overlap; no light merges with the
   head; no posts or bars framing the shot; no glow with a rim.
 - Something new every 1 to 2 s, the last bar too; a title reads still 24+
-  frames; the camera stays still unless asked.
+  frames; the camera moves only for a reason, and settles.
 - Sound made with `aubadream.audio`: -14 LUFS, true peak under -1 dBTP,
   silent first and last samples (`python -m aubadream.audio mix.wav`).

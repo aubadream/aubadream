@@ -22,7 +22,8 @@ Aim for 0: place by frame number, never by eye in seconds.
 
 `from aubadream.audio import sfx`: `whoosh(seconds, seed, peak)`,
 `riser(seconds, seed)`, `impact(seed)`, `click(seed)`, `pop()`,
-`ambience(seconds, seed, band, level)`; `sfx.FRAME` is 2000 samples.
+`ambience(seconds, seed, band, level)`; `sfx.FRAME` is 2000 samples at 24 fps
+(the film's frame rate once `ad.current()` ran).
 `whoosh` and `ambience` come back stereo (place them as they are, never
 `pan()` them); the others are mono.
 

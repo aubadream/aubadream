@@ -27,13 +27,22 @@ python -m pydoc aubadream.shot     # the class Shot, field by field
 
 | Path | What |
 |---|---|
-| `film.py` | `FILM = ad.film("g1", "g2", ...)`: the shots in order on the score (without it: every shot, sorted) |
+| `film.py` | `FILM = ad.film("g1", "g2", ...)`: the shots in order on the score (without it: every shot, sorted); `ad.transition(...)` between two names; also `width`, `height`, `fps`, `density`, `quality` ([video.md](video.md)) |
 | `shots/<name>.py` | one class named `Shot` each, no base class |
 | `dreams/__init__.py` | empty: makes `dreams` importable |
 | `dreams/<name>.py` | a library dream's code ([recipes.md](recipes.md)); shots `from dreams import <name>` |
 | `.aubadream/` | written by the package: cache, stills, sheets, renders, events. Never edit it |
 
 Shot names are file stems (`g1`, `intro`); the commands take them.
+
+## Transitions
+
+`ad.film("a", ad.transition("Cube", 16), "b")` mixes the two live shots,
+2D or 3D, over the first 16 frames of `b` while `a` goes on past its end
+(`frame(f)` of `a` must still draw for `f >= n`). The film keeps its length,
+bars and events. Names, parameters and your own GLSL: `aubadream-motion`,
+`references/transitions.md`. A build that renders one shot at a time must
+keep the whole film in `film.py`, or the transition is lost.
 
 ## A Shot
 
@@ -52,9 +61,10 @@ shape, an event out of range).
 
 ## The rules that make it work
 
-- **The score is the clock.** 144 BPM, `ad.BEAT` = 10 frames, `ad.BAR` = 40,
+- **The score is the clock.** By default 144 BPM, `ad.BEAT` = 10 frames, `ad.BAR` = 40,
   24 fps, `ad.SCORE`. Cut on bars, hit on beats (`f % ad.BEAT == 0`), date
   events in frames. A film of 8 bars of 40 frames is 320 frames, 13.3 s.
+  Another frame rate or tempo: [video.md](video.md).
 - **frame(f) is pure.** It depends on `f` alone: no state carried from the
   previous frame, frames drawn in any order and in parallel. A simulation
   goes through `ad.settle` (rebuilt from 26 frames earlier) or `ad.bake`
@@ -67,10 +77,11 @@ shape, an event out of range).
   dicts per frame for timing that must be exact, `ad.ons(f, 2)` to animate
   on twos.
 - **Three spaces.** World in metres (z up, y into the picture), camera
-  (orthographic to perspective), screen in pixels (1920 x 1080, y down,
-  `ad.W`, `ad.H`).
+  (orthographic to perspective), screen in pixels (`ad.W`, `ad.H`, y down:
+  1920 x 1080 unless `film.py` sets another size).
 - **2D -> 2.5D -> 3D in one shot**: drive the lens, the cards' tilt, the
-  fields' relief, shade and ink with keys ([kit.md](kit.md)).
+  fields' relief, shade and ink with keys ([kit.md](kit.md)). Solid 3D
+  (characters, rooms, light and shadow): [3d.md](3d.md).
 - **One Screen per frame**; `World.shoot(cam, onto=im)` shoots the world
   over a painted screen.
 - **The sound is not written in Python.** Declare `EVENTS`, then run

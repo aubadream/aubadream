@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "I need a 10 second promo for my note taking app. Words: 'Ideas don't wait' and the name 'Margin'. 1920x1080, make it punchy. Put the film in ./margin-promo",
-      "expected_output": "A beat sheet in frames for 6 bars (240 frames) with hook, build, payoff and end card; a film folder with film.py and shots of whole bars; one palette and one type family; kinetic titles that enter in 6 to 14 frames and read still for 24 or more; a still camera; looked-at stills and contact sheets; a preview; a report that asks the user to judge.",
+      "expected_output": "A beat sheet in frames for 6 bars (240 frames) with hook, build, payoff and end card; a film folder with film.py and shots of whole bars; one palette and one type family; kinetic titles that enter in 6 to 14 frames and read still for 24 or more; no camera drift without a reason; looked-at stills and contact sheets; a preview; a report that asks the user to judge.",
       "files": [],
       "assertions": [
         "A beat sheet with frame numbers exists before or in the shot docstrings, with at least one event per bar",
@@ -12,7 +12,7 @@
         "Every word of text sits inside x 96..1824 and y 54..1026 on a full size still",
         "No text on screen is set under 40 px",
         "Each title's letters or words finish entering within 14 frames and stay unmoved for at least 24 frames",
-        "No camera move, slow zoom or drift of the whole picture was added",
+        "No slow zoom or drift of the whole picture was added to fake life; any camera move has a stated reason and settles",
         "At least one entrance overshoots or settles, and none of the others does it the same way",
         "The agent opened at least one contact sheet and one full size still before rendering",
         "The final message does not declare the film good or polished and asks the user to judge it"
@@ -44,7 +44,7 @@
         "The axis and labels are present before or as the data grows, and only one bar is accented",
         "No window of 24 frames holds more than three flashes, shown by a flash check or by at most one impact() a second",
         "The final message states what was done about flashing safety",
-        "No camera move was added without being asked"
+        "Any camera move has a stated reason and settles"
       ]
     }
   ]

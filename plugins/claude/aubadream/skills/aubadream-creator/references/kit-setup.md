@@ -67,12 +67,12 @@ The same seed and `t` give the same field.
 | `ad.ons(f, k=2)` | the frame held k frames: animate on twos |
 | `ad.phase(f, period)` | 0..1 in a cycle (a walk, a flicker) |
 | `ad.SCORE` | `Score(bpm=144, beat=10, meter=4)`: `.bars(n)`, `.beats(n)` in frames, `.seconds(f)`, `.position(f)` (bar, beat, frame), `.on_beat(f)` |
-| `ad.BEAT`, `ad.BAR`, `ad.FPS`, `ad.W`, `ad.H` | 10, 40, 24, 1920, 1080 |
+| `ad.BEAT`, `ad.BAR`, `ad.FPS`, `ad.W`, `ad.H` | 10, 40, 24, 1920, 1080 unless `film.py` sets them ([video.md](video.md)) |
 
 A hand-set sheet for exact timing: `{59: .85, 60: .62, 61: .22}.get(f, 1.0)`.
 Another tempo: `ad.film(..., score=ad.Score(bpm=120, beat=12))`; fps =
-bpm x beat / 60 must be whole. Shots are then checked against that
-score's bar (`beat * meter` frames), not `ad.BAR`: `n = k * FILM.score.bar`.
+bpm x beat / 60 must be whole. `ad.BAR` and the rest follow that score:
+`n = k * ad.BAR`.
 
 ## Simulations, still pure in f (`aubadream.sim`, `aubadream.matter`)
 

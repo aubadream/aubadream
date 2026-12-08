@@ -74,11 +74,12 @@ The score's units: a beat is 10 frames (0.42 s), a bar 40 (1.67 s).
    Transitions and text have their own standard durations, in frames:
    [timing.md](timing.md). An event every bar never means filling a
    transition or a title to two bars.
-10. **The camera stays still** unless the user asks for camera moves
-    (the owner, 2026-12-04: "arrête de bouger les caméras, c'est
-    bizarre"). The events come from the scene (a gust, a ripple, a
-    gesture, a light); a new framing is a cut. An asked move has one
-    reason and one direction, and settles.
+10. **The camera moves for a reason** (relate two framings of one place,
+    follow, reveal), eased, then settles; a new place is a cut or a
+    transition. No drift to fake life: the events come from the scene (a
+    gust, a gesture, a light). How, in the skill `aubadream-motion`:
+    `references/camera.md`; and take the motion designer's way, never the
+    cheap one (its `references/short-way.md`).
 
 Speed is not chaos: one readable thing at a time, each event caused by
 the one before, the eye led from one to the next.

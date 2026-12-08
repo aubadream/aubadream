@@ -64,6 +64,28 @@ python -m aubadream render --profile master
 and judge, `render` writes `.aubadream/film.mp4`. `--audio mix.wav` lays a
 soundtrack under it.
 
+## 3D, camera moves and transitions
+
+A shot can be ray-marched 3D, described by distance functions:
+
+```python
+from aubadream import sdf
+from aubadream.cam import Camera, path
+```
+
+`sdf.shoot(scene, camera)` draws named solids with lights and shadows,
+`path` moves the camera between framings, and
+`ad.film("a", ad.transition("Cube", 16), "b")` mixes two shots. Before you
+show a 3D film, ask what a still cannot show:
+
+```sh
+python -m aubadream check
+```
+
+It reports, frame by frame, solids passing through each other, contacts that
+float and a camera inside a solid. `render --profile master` is refused while
+a fault remains. `python -m pydoc aubadream.sdf` has a complete frame.
+
 ## Four rules
 
 - **The score is the clock**: 144 BPM at 24 frames a second, a beat is 10

@@ -93,7 +93,7 @@ figures. Writing the music and the effects: the `aubadream-music` skill.
 - [ ] Every glow fades to nothing: no visible rim around a light, a moon
       or a vignette at full size.
 - [ ] Every frame is whole at full size: nothing broken, floating,
-      clipped or unreadable; the camera still unless asked.
+      clipped or unreadable; no camera drift without a reason.
 - [ ] Every designed picture change has its sound on the same frame.
 - [ ] The voice is never covered; no line is cut by the film's end.
 - [ ] The music has a beginning, a shape and an ending on the last bar.

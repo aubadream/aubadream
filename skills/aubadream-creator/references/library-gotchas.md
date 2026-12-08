@@ -18,5 +18,5 @@
   style facets (`medium=ink wash`) are free words: two different things.
 - Buckets, identities and keys are the operator's: never create, delete
   or re-quota them unasked. `storage objects put` to an unknown bucket
-  silently creates it: upload with `scripts/upload.sh`, which refuses.
+  silently creates it: check first, as [recipes.md](recipes.md) says.
   Deleting a dream deletes all its versions (its files stay).

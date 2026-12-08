@@ -30,7 +30,7 @@ curve and length, the sound's name for `EVENTS`.
 ## Worked: a 10 second film (6 bars, 240 frames)
 
 Brief: "a note app; viewer should remember: ideas do not wait". 16:9,
-palette "night signal" ([palettes.md](palettes.md)), still camera.
+palette "night signal" ([palettes.md](palettes.md)).
 
 ```text
 a_hook, 1 bar: one blinking cursor, huge, left third

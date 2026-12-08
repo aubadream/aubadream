@@ -6,7 +6,7 @@ arrive.
 ## Beat sheet
 
 ```text
-title, 1 bar (40 frames): three words, still camera
+title, 1 bar (40 frames): three words, the camera holds
   0    first letters already rising (frame 0 is not empty)      [whoosh]
   0-12 letters rise 90 px, one every 0.75 f, 7 f each, snap
   4-14 an accent rule grows from the left edge of the line

@@ -50,7 +50,7 @@ took from it.
 | ease between poses | `ad.smooth`; `ad.ease_out` into a stop; `ad.ease_in` into a hit or a fall |
 | lag of loose parts | 2 to 4 frames per link |
 | blink | 5 to 6 frames, every 3 to 5 s, uneven |
-| camera | still; events come from the scene. Move it only if the user asks |
+| camera | holds for the acting; a move needs a reason (aubadream-motion) |
 
 Bold but whole: push poses far, and never let a drawing break. Amplitude
 is not a number to reach: a limb off its joint, a swollen tunic or a blob

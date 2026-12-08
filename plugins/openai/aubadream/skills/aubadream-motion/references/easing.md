@@ -56,7 +56,7 @@ Value reached at 20 / 50 / 80 % of the time:
 | bar grows, line draws | `snap` | 10 to 16 |
 | counter rolls | `ease_out` | 12 to 24 |
 | ambient drift behind a hold | `linear` | the whole shot, slow |
-| camera move, only if asked | `smooth` | a bar or more |
+| camera move (camera.md) | `smooth` | 16 to 96 |
 
 Text has its own limits: entry 6 to 14 frames, still 24+
 (aubadream-creator, `references/timing.md`).

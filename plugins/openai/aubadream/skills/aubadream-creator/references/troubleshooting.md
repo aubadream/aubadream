@@ -38,7 +38,7 @@
 | `film.py must define FILM = aubadream.film(...)` | `FILM` missing or of the wrong kind | `FILM = ad.film("g1", ...)` |
 | `ModuleNotFoundError: dreams` | `dreams/__init__.py` missing | create it, empty |
 | `ModuleNotFoundError: aubadream` | not the film's venv | activate the venv where the package is installed |
-| `<shot>: n = 70 is not whole bars of 40 frames (try 80)` | `n` not a multiple of the film's bar (`ad.BAR` on the default score) | `n = k * ad.BAR`, or `k * score.bar` with `ad.film(..., score=...)` |
+| `<shot>: n = 70 is not whole bars of 40 frames (try 80)` | `n` not a multiple of the film's bar | `n = k * ad.BAR` (it follows the film's score) |
 | `<shot>: event 'x' at 90 is outside 0..79` / `needs a dict of data` | an `EVENTS` entry out of the shot, or without its dict | date it inside the shot; `{}` for no data |
 | `<shot>.frame(f) returned a numpy array` | `frame(f)` built the image with numpy | return the `Screen` (or a `Plate`) |
 | `<shot>: <verb> is a numpy pass over pixels, and frame(f) runs on the GPU only` | numpy painting per frame | move it to `setup()` and `ad.cache` it, or write it as a `Shader` |
