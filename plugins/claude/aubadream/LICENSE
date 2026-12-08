@@ -1,0 +1,62 @@
+Aubadream Public Repository License
+
+Copyright (c) 2026 Aubadream. All rights reserved, except as stated below.
+
+0. Which license applies
+
+This repository holds three kinds of files.
+
+a. render/ is free software under the GNU General Public License, version 3
+   (render/COPYING). Nothing in the rest of this license restricts what the
+   GPL gives you for render/ or for the aubadream-render program built from
+   it.
+
+   Why render/ is open source: it is Aubadream's render worker,
+   aubadream-render. It links FFmpeg statically, with the x264 and x265
+   encoders, which are published under the GPL. A program that includes them
+   may only be distributed under the GPL, together with its source code.
+   Since Aubadream gives this program to its users, this folder is that
+   source code. It is a program of its own, which the rest of Aubadream runs
+   as a separate process: publishing it does not make the rest of Aubadream
+   open source.
+
+b. LICENSE-SOFTWARE is the license of Aubadream's command line, voice and
+   Python package, and THIRD_PARTY_NOTICES.txt holds the licenses of the
+   third-party material they include. Both files may be copied and
+   redistributed unmodified.
+
+c. Every other file of this repository (the "Software": the agent skills,
+   the installation scripts, the issue templates and the documentation) is
+   under the terms below.
+
+1. Permission. You may download, copy to your own machines, install and use
+   the Software, free of charge, for the sole purpose of using Aubadream
+   (https://aubadream.com). You may let an AI agent read the Software and run
+   its scripts on your behalf for that purpose. Aubadream itself is not
+   part of the Software: the command line, the voice and the Python package
+   are under LICENSE-SOFTWARE; the server and the library are governed by
+   their own terms and plans.
+
+2. Restrictions. Without written permission from Aubadream, you may not:
+   a. modify the Software, or create works derived from it;
+   b. sell, sublicense, publish or redistribute the Software or any part of
+      it, in source or any other form, other than an unmodified copy kept
+      for your own use or for your own team's use of Aubadream;
+   c. use the Software, or text taken from it, to train or fine-tune a
+      machine-learning model;
+   d. use the Software to build or operate a service that competes with
+      Aubadream.
+
+3. Feedback. Anything you submit to this repository (issues, comments) may
+   be used by Aubadream freely, without obligation to you, and you confirm
+   you have the right to submit it.
+
+4. Ownership. Aubadream keeps all rights, title and interest in the
+   Software. No right is granted except as stated above.
+
+5. No warranty. The Software is provided "as is", without warranty of any
+   kind, express or implied. Aubadream is not liable for any claim, damage
+   or loss arising from the Software or its use.
+
+6. Termination. This license ends automatically if you break any of its
+   terms. You must then delete every copy of the Software.

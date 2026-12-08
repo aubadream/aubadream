@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "aubadream": {
+      "type": "http",
+      "url": "https://api.aubadream.com/mcp"
+    }
+  }
+}

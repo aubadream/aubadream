@@ -13,6 +13,8 @@ This repository is the public door of Aubadream. It holds:
   ([install them](#install-the-skills)).
 - **`render/`**: the source of the render worker, free software under the
   GPL ([why](#license)).
+- **`plugins/`**: the Claude plugin and the ChatGPT/Codex plugin
+  ([install them](#plugins)).
 - **Issues**: bug reports, requests and skill feedback. Please use the
   [issue forms](../../issues/new/choose).
 
@@ -57,6 +59,23 @@ aubadream login
 aubadream update            # the latest release
 aubadream update --check    # only say what would change
 ```
+
+## Plugins
+
+The library, the skills and three agents in one install. Claude Code:
+
+```text
+/plugin install aubadream --marketplace Aubadream/Aubadream
+```
+
+Codex:
+
+```sh
+codex plugin marketplace add Aubadream/Aubadream
+codex plugin add aubadream@aubadream
+```
+
+Their sources are in [`plugins/`](plugins).
 
 ## Python and MCP
 

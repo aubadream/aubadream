@@ -1,0 +1,26 @@
+{
+  "name": "aubadream",
+  "displayName": "Aubadream",
+  "version": "1.0.0",
+  "description": "Make animated videos by imitating a classified library: Aubadream's library over MCP, skills for film craft, animation, music and voice, and agents that search, direct and review.",
+  "author": {
+    "name": "Aubadream",
+    "email": "contact@aubadream.com",
+    "url": "https://aubadream.com"
+  },
+  "homepage": "https://aubadream.com/resources/documentation",
+  "repository": "https://github.com/Aubadream/Aubadream",
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://aubadream.com/resources/documentation",
+  "supportUrl": "https://aubadream.com/contact",
+  "privacyPolicyUrl": "https://aubadream.com/privacy",
+  "termsOfServiceUrl": "https://aubadream.com/terms",
+  "keywords": [
+    "animation",
+    "video",
+    "motion-design",
+    "film",
+    "music",
+    "voice"
+  ]
+}

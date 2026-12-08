@@ -1,0 +1,13 @@
+{
+  "name": "aubadream",
+  "description": "Aubadream's plugin for Claude: the library, the film-craft skills and the agents.",
+  "owner": { "name": "Aubadream", "email": "contact@aubadream.com" },
+  "plugins": [
+    {
+      "name": "aubadream",
+      "source": "./plugins/claude/aubadream",
+      "description": "Make animated videos by imitating a classified library.",
+      "category": "design"
+    }
+  ]
+}

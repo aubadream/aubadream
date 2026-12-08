@@ -1,0 +1,103 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "aubadream",
+  "version": "1.0.0",
+  "description": "Make animated videos by imitating a classified library: Aubadream's library over MCP and skills for film craft, animation, music and voice.",
+  "author": {
+    "name": "Aubadream",
+    "email": "contact@aubadream.com",
+    "url": "https://aubadream.com"
+  },
+  "homepage": "https://aubadream.com",
+  "repository": "https://github.com/Aubadream/Aubadream",
+  "license": "LicenseRef-Aubadream",
+  "keywords": [
+    "animation",
+    "video",
+    "motion-design",
+    "film",
+    "music",
+    "voice"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Aubadream",
+        "shortDescription": "Animated films by imitation",
+        "longDescription": "Find classified visual references in Aubadream's library (dreams with the code that draws them, their parts and animations), then plan and make animated films with skills for film craft, animation, music and voice. Searching the library works anywhere; drawing and rendering need Aubadream's programs on your computer. Requires an Aubadream account.",
+        "developerName": "Aubadream",
+        "category": "Creativity",
+        "capabilities": [
+          "Search the visual library",
+          "Retrieve a reference and its code",
+          "Plan a film",
+          "Write and render animated films locally"
+        ],
+        "websiteURL": "https://aubadream.com",
+        "supportURL": "https://aubadream.com/contact",
+        "privacyPolicyURL": "https://aubadream.com/privacy",
+        "termsOfServiceURL": "https://aubadream.com/terms",
+        "defaultPrompt": [
+          "What does Aubadream have for a fox in a snowy forest?",
+          "Plan a 15 second animated intro with references to imitate.",
+          "Find idle animations I can copy for a character."
+        ],
+        "brandColor": "#8F6BEF",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List the library's styles",
+              "prompt": "Which visual styles does Aubadream's library have?",
+              "tools_triggered": "list_styles, dream_vocabulary",
+              "expected_behavior": "Lists styles from the library with a short description of each."
+            },
+            {
+              "description": "Find references for a subject",
+              "prompt": "Find Aubadream dreams of characters in a gothic style.",
+              "tools_triggered": "dream_vocabulary, list_dreams",
+              "expected_behavior": "Returns a short list of matching dreams with their ids and what each shows."
+            },
+            {
+              "description": "Find parts",
+              "prompt": "Show me examples of drawn eyes in Aubadream's library.",
+              "tools_triggered": "list_parts",
+              "expected_behavior": "Returns parts named like character.eye with the dream each comes from."
+            },
+            {
+              "description": "Find an animation to copy",
+              "prompt": "Find idle animations in Aubadream's library and explain how one moves.",
+              "tools_triggered": "animation_vocabulary, list_animations, animation",
+              "expected_behavior": "Lists idle animations, retrieves one and explains its timing from its brief and code."
+            },
+            {
+              "description": "Retrieve a dream",
+              "prompt": "Get the first of those gothic characters and describe how its code is organized.",
+              "tools_triggered": "list_dreams, get_dream",
+              "expected_behavior": "Retrieves one dream and describes its parts and drawing functions."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Changing the library is not offered",
+              "prompt": "Delete that dream from Aubadream."
+            },
+            {
+              "description": "Account actions are not offered",
+              "prompt": "Upgrade my Aubadream plan and charge my card."
+            },
+            {
+              "description": "Unrelated request",
+              "prompt": "What is the weather in Montreal today?"
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin sells nothing and takes no payment. Plans are bought on aubadream.com, outside the plugin."
+      }
+    }
+  }
+}
