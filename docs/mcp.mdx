@@ -9,19 +9,33 @@ by Streamable HTTP:
 https://api.aubadream.com/mcp
 ```
 
-## Authenticate
+## Sign in from your assistant
 
-Send an [API token](sign-in.mdx#api-tokens) as a bearer token, in your MCP
-client's headers:
+Add the address above as a connector in your assistant (Claude: Customize,
+then Connectors; ChatGPT: Plugins, then add a custom MCP server). It opens
+aubadream.com, you sign in and approve, and that is all: no token to copy. A
+connected app searches and retrieves the library on your plan, and nothing
+else. Disconnect it on your [account page](https://aubadream.com/account).
+
+In Claude Code:
+
+```sh
+claude mcp add --transport http aubadream https://api.aubadream.com/mcp
+```
+
+then `/mcp` to sign in.
+
+## Or with an API token
+
+For a client that cannot sign in by itself, or a machine with no browser, send
+an [API token](sign-in.mdx#api-tokens) as a bearer token, in the client's
+headers:
 
 ```text
 Authorization: Bearer aub_pat_...
 ```
 
-Clients that expect to register and sign in by themselves are not supported
-yet.
-
-## Claude Code
+## Claude Code, with a token
 
 With the token in `AUBADREAM_TOKEN`:
 
@@ -76,14 +90,14 @@ In `~/.cursor/mcp.json`:
 | `list_styles` | the visual styles |
 | `expand_matrix` | cross axes of facets into combinations |
 | `dream_vocabulary` | the words dreams are classified with |
-| `list_dreams` | find dreams |
+| `list_dreams` | find dreams: a short card each, 10 a page |
 | `get_dream` | retrieve one dream (counts one retrieval) |
 | `list_parts` | find parts across the library |
 | `animation_vocabulary` | animation families, types and timings |
 | `list_animations` | find animations |
 | `animation` | retrieve one animation (counts one retrieval) |
 
-The server also lists `list_missing_arts` and `missing_art`, what the library
-lacks: they are for Aubadream's administrators and refuse other accounts.
+All of them only read. Administrators also see `list_missing_arts` and
+`missing_art`, what the library lacks.
 
 For anything else, use the [CLI](cli.mdx).
