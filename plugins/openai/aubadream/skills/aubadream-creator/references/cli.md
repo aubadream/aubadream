@@ -56,7 +56,7 @@ unknown kind is refused before any request (the error lists the kinds).
 | Command | What |
 |---|---|
 | `aubadream dreams vocabulary [--type T]` | every closed list a dream picks from, each term `{"id", "doc"}`: `types`, `traits`, `dimensions`, `styles`, `categories`, `emotions`, `density_levels`; and `attributes` and `parts` `[{"name", "suggested", "uses"}]` (narrowed to type T with `--type`). Over 150 KB in full: always pass `--type` |
-| `aubadream dreams list [filters] --no-code --limit 10` | `{"dreams": [...], "next": N}`; pass `next` as `--offset` for the next page (absent on the last) |
+| `aubadream dreams list [filters] --no-code --limit 10` | `{"dreams": [...], "next": N}`; give `next` as `--offset` for the next page (absent on the last) |
 | `aubadream dreams parts --name character.hairs [--type --trait --dimension --style --limit --offset] [--download dir]` | `{"parts": [{"dream", "version", "type", "trait", "dimension", "style", "preview", "name", "image", "function"}], "next": N}`, parts across the library; `--name` also finds the narrower names (`character.eye` finds `character.eye_left`); `--download` writes each image as `<dir>/<dream>-<part>.png` (stderr: `wrote ...`) |
 | `aubadream dreams get <id> [--version N] [--code-out file.py] [--voice-out cast.json]` | one dream (`--version 0` or none: the latest); `--code-out` writes its code to the file (stderr says `wrote <file> (<n> bytes)`) and prints `"code": ""`; `--voice-out`: its voice ([voice.md](voice.md)) |
 | `aubadream dreams versions <id>` | every version, the newest first, as a list |
@@ -70,7 +70,7 @@ List filters, all optional, all must match: `--type`, `--trait`,
 `--attribute` (a name like `character.pose`), `--part` (a part name like
 `character.hairs`, narrower names too), `--parent <id>` (its children),
 `--fork-of <id>` (its forks), `--limit` (1 to 200, 50 by
-default), `--offset`. Always pass `--no-code`: each code is up to 256 KiB.
+default), `--offset`. Always add `--no-code`: each code is up to 256 KiB.
 
 A dream's JSON: `id` (32 hex characters), `version`, `type`, `trait`,
 `dimension`, `style`, `categories` [..], `attributes` [{`name`, `value`}],
@@ -102,7 +102,7 @@ The server wraps SeaweedFS; nothing talks to it directly.
 |---|---|
 | `aubadream storage buckets list` | `{"buckets": [...]}` with quota and usage |
 | `aubadream storage buckets show <bucket>` | one bucket's quota and usage |
-| `aubadream storage objects list <bucket> [--prefix p/] [--recursive] [--limit N] [--after key]` | a page; pass the answer's `next` as `--after` |
+| `aubadream storage objects list <bucket> [--prefix p/] [--recursive] [--limit N] [--after key]` | a page; give the answer's `next` as `--after` |
 | `aubadream storage objects put <bucket> <key> <file or -> [--content-type t]` | uploads, replacing what is there; the type is guessed from the extension. A put to an unknown bucket **creates it**, without quota: check with `buckets show` first ([recipes.md](recipes.md)) |
 | `aubadream storage objects get <bucket> <key> --out <file>` | downloads (stdout without `--out`) |
 | `aubadream storage objects info <bucket> <key>` | size, type, date |
