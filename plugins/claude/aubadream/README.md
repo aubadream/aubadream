@@ -51,9 +51,7 @@ the skills and the connector; the agents run in Cowork and Claude Code.
 - The skills are instructions. Where Claude has a shell and you installed
   the programs, they have it run the `aubadream` and `aubadream-voice`
   commands and your film's Python code, and write files in your film folder.
-- The three shell scripts of `aubadream-creator` call the `aubadream`
-  command only: check the sign-in, fetch a dream into your film folder,
-  upload files to the library.
+- The plugin holds no script and no program of its own.
 - The `aubadream` command talks to `api.aubadream.com`. It sends files and
   entries there only when you publish to the library, which needs the rights
   to do so.

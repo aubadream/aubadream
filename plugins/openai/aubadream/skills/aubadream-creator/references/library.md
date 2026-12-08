@@ -25,7 +25,8 @@ The library has two kinds of examples. Search both, styles first.
    `aubadream storage objects get <bucket> <key> --out preview.png`, then
    open the PNG). Keep the closest one per element of the film.
 5. Fetch the code of each kept dream into the film:
-   `bash scripts/fetch-dream.sh <id> <film-dir> <name>`.
+   `aubadream dreams get <id> --code-out <film>/dreams/<name>.py`
+   ([recipes.md](recipes.md)).
 6. Adapt it, do not rewrite it: change its parameters, colours, timing.
    Note the dream's `id` and `version` in the shot's docstring and in the
    first line of the fetched module's docstring, so the film says what it
@@ -49,7 +50,7 @@ eyes, an outfit; a biome's snow), search the parts across the library:
    `eye_right` (not `eyes`: another word).
 3. Look at them: add `--download parts/` (writes `<dream>-<part>.png`
    each), open the PNGs, keep the closest.
-4. Take its code: `bash scripts/fetch-dream.sh <dream> <film-dir> <name>`,
+4. Take its dream's code into the film ([recipes.md](recipes.md)),
    then use only its `function` (`draw_hairs_back(size)`, an RGBA uint8
    array, straight alpha) and the helpers it calls. In `setup()`:
    `ad.cache("hairs", lambda: ad.piece(hair.draw_hairs_back(900)))`
@@ -73,8 +74,8 @@ for how the library already moves one like it:
 2. `aubadream animations list --family cycle` or `--type walk-cycle`, or
    `--dream <id>` for one dream's animations. Each has a `brief` (the
    beats in frames, the eases, what leads and follows) and a `video`.
-3. Copy one: fetch its dream at its `dream.version` with
-   `scripts/fetch-dream.sh`, save the animation's `code` as a shot in
+3. Copy one: fetch its dream at its `dream.version`
+   (`--version`), save the animation's `code` as a shot in
    `shots/`, and change its `import dream` to that module
    (`from dreams import hero as dream`). Then adapt its keys.
 

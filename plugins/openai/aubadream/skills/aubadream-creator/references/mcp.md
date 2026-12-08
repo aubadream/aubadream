@@ -5,9 +5,8 @@ HTTP). Use it when you have no shell or no `aubadream` CLI (a chat app, a
 plugin on its own); with the CLI, prefer the CLI.
 
 The client signs the user in: OAuth in the browser (a connector or a plugin
-does it when first used; the user approves on aubadream.com), or an API
-token the user puts in the client's headers
-(`Authorization: Bearer aub_pat_...`; never ask them to paste it to you).
+does it when first used; the user approves on aubadream.com). Never ask
+for a password or a token.
 A refusal that says to connect again means the user disconnected the app or
 its sign-in ended: ask them to reconnect it.
 

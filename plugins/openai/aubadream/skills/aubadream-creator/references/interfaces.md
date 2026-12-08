@@ -9,8 +9,8 @@ their animations are of type `interaction` (a pointer and keys drive it).
 
 Each heading below gives its dream's storage prefix (its preview's key):
 find the id with `aubadream dreams list --type interface --no-code`. The
-snippets run with the code saved as `dream.py`; in a film, fetch it with
-`scripts/fetch-dream.sh` and `from dreams import <name> as w`. A hit id
+snippets run with the code saved as `dream.py`; in a film, fetch it
+([recipes.md](recipes.md)) and `from dreams import <name> as w`. A hit id
 must be on screen when the script reaches it: the error lists those that
 are (`os.hits()`).
 

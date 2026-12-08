@@ -13,7 +13,7 @@ named, bounded numbers; its parts (`character.face_oval`,
 drawings: change any number, blend two presets, drive a number per frame.
 
 1. Find it: `aubadream dreams parts --name character.body` (its dream id),
-   then `bash scripts/fetch-dream.sh <id> <film-dir> body`. It reads each
+   then fetch it as `body` ([recipes.md](recipes.md)). It reads each
    child's code from the server on first use (or `<child>.py` next to it).
 2. A figure, front view, as polylines: `body.figure(face="oval",
    hair="bob-side-swept", cap="classic-six-panel", bottom="joggers",
@@ -44,7 +44,7 @@ and every joint is a GLSL uniform, so the figure is one aubadream Shader
 layer that poses and animates without recompiling, from any view.
 
 1. Find it: `aubadream dreams parts --name character.body_everyman`, then
-   `bash scripts/fetch-dream.sh <id> <film-dir> body3d` (self-contained).
+   fetch it as `body3d` ([recipes.md](recipes.md); self-contained).
 2. In `setup()`: `self.nodes = body3d.figure(**body3d.CAST["athlete"])`
    or slot by slot: `figure(head="head-06-heart", arm={"preset": "arm-03",
    "muscle": 1.4}, leg_l={"knee": 40})`; `body3d.joints(self.nodes)` lists

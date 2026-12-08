@@ -26,14 +26,13 @@ fox in another pose, another palette), which leaves the source untouched.
 3. Make a preview: a 512x512 PNG, JPEG or GIF of the dream at its best
    frame. Draw it from a `still` (opencv is in the film's venv to crop and
    resize), or ask the user for one. Any other size is refused.
-4. Upload the preview and the images:
-   `bash scripts/upload.sh dreams <prefix> preview.png 0001.png 0002.png`
-   prints the refs: the first (the preview) goes in `preview`, the
-   others in `images`; never the preview in both. Pick a fresh prefix
-   (`effects/beam-gold`); the script refuses a key that already exists,
-   so another dream's files are never overwritten. The bucket must
-   exist (`aubadream storage buckets list`); if none fits, ask the user:
-   buckets are the operator's.
+4. Upload the preview and the images to the `dreams` bucket, as
+   [recipes.md](recipes.md) says: its two checks, then one
+   `storage objects put` per file. The preview's ref goes in `preview`,
+   the others in `images`; never the preview in both. Pick a fresh prefix
+   (`effects/beam-gold`), so another dream's files are never overwritten.
+   The bucket must exist (`aubadream storage buckets list`); if none fits,
+   ask the user: buckets are the operator's.
 5. Write `dream.json` (the JSON of `aubadream dreams create --help`):
 
 | Key | Rule |

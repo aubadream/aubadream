@@ -8,18 +8,17 @@ example. Errors: one line on stderr, `Error: <METHOD> <path>: <status>:
 
 ## Connection and sign-in
 
-Every command but `version`, `health`, `midi`, `update` and `skills` needs a sign-in: the
-`AUBADREAM_TOKEN` API token when set, else this machine's `aubadream login`
-(kept in `~/.aubadream/auth.json`). **Signing in is the user's**: never ask
-for or type a password or a token. When not signed in, ask them to run
-`aubadream login` in their terminal (or to set `AUBADREAM_TOKEN`).
+Every command but `version`, `health`, `midi`, `update` and `skills` needs a sign-in:
+this machine's `aubadream login`. **Signing in is the user's**: never ask
+for or type a password. When not signed in, ask them to run
+`aubadream login` in their terminal.
 Registration is closed for now: an account comes from the admin.
 
 | Command | Prints |
 |---|---|
 | `aubadream version` | `{"version", "server"}`: this CLI and the URL it talks to |
 | `aubadream health` | `{"status": "ok" or "degraded", "version", "database", "storage", "registration": "open" or "closed"}`; `database` and `storage` hold the error when degraded, else `""` |
-| `aubadream auth status` | `{"server", "source" (AUBADREAM_TOKEN, the sign-ins file, or none), "me": {"account", "scopes", "usage": {"plan", "used", "limit", "remaining"}}}` |
+| `aubadream auth status` | `{"server", "source" (how this machine is signed in, or none), "me": {"account", "scopes", "usage": {"plan", "used", "limit", "remaining"}}}` |
 | `aubadream devices list` / `tokens list` | the account's devices (3 at most) and API tokens, with a device sign-in (not an API token); `revoke <id>` only when the user asks |
 
 What a **member** may do: search (lists and `versions` omit `code`),
@@ -104,7 +103,7 @@ The server wraps SeaweedFS; nothing talks to it directly.
 | `aubadream storage buckets list` | `{"buckets": [...]}` with quota and usage |
 | `aubadream storage buckets show <bucket>` | one bucket's quota and usage |
 | `aubadream storage objects list <bucket> [--prefix p/] [--recursive] [--limit N] [--after key]` | a page; pass the answer's `next` as `--after` |
-| `aubadream storage objects put <bucket> <key> <file or -> [--content-type t]` | uploads, replacing what is there; the type is guessed from the extension. A put to an unknown bucket **creates it**, without quota: check with `buckets show` first (`scripts/upload.sh` does) |
+| `aubadream storage objects put <bucket> <key> <file or -> [--content-type t]` | uploads, replacing what is there; the type is guessed from the extension. A put to an unknown bucket **creates it**, without quota: check with `buckets show` first ([recipes.md](recipes.md)) |
 | `aubadream storage objects get <bucket> <key> --out <file>` | downloads (stdout without `--out`) |
 | `aubadream storage objects info <bucket> <key>` | size, type, date |
 | `aubadream storage objects copy ...` / `delete ...` | server-side copy (`--move` deletes the source) / delete |

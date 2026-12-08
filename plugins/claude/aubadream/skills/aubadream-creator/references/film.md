@@ -30,7 +30,7 @@ python -m pydoc aubadream.shot     # the class Shot, field by field
 | `film.py` | `FILM = ad.film("g1", "g2", ...)`: the shots in order on the score (without it: every shot, sorted) |
 | `shots/<name>.py` | one class named `Shot` each, no base class |
 | `dreams/__init__.py` | empty: makes `dreams` importable |
-| `dreams/<name>.py` | a library dream's code (`scripts/fetch-dream.sh`); shots `from dreams import <name>` |
+| `dreams/<name>.py` | a library dream's code ([recipes.md](recipes.md)); shots `from dreams import <name>` |
 | `.aubadream/` | written by the package: cache, stills, sheets, renders, events. Never edit it |
 
 Shot names are file stems (`g1`, `intro`); the commands take them.

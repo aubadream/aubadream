@@ -7,7 +7,7 @@
 | `aubadream: command not found` | not installed, or not on PATH | set PATH to `~/.local/bin`; else ask the user to install it (README of github.com/Aubadream/Aubadream) |
 | `dial tcp ...: connect` refused / no such host | no network, or the server is down | tell the user; `aubadream version` shows the URL used |
 | `health` says `"degraded"` | the database or the storage is down: the field names the error | tell the user; library reads may fail, storage surely does |
-| `401 ... unauthorized`, `this machine is not signed in`, `invalid_grant` | no sign-in, or a device revoked, expired or bound to another MAC | ask the user to run `aubadream login` (or set `AUBADREAM_TOKEN`); never type secrets |
+| `401 ... unauthorized`, `this machine is not signed in`, `invalid_grant` | no sign-in, or a device revoked, expired or bound to another MAC | ask the user to run `aubadream login`; never type secrets |
 | `402 ... retrievals are used up` | the plan's month of retrievals is spent | stop retrieving; tell the user (`aubadream auth status`) |
 | `403 ... does not carry the scope ...` | a member's sign-in asked an admin's right (writing, storage, missing arts) | tell the user: that needs an admin account or token |
 | `404 ... no file of the library at ...` | a member may download only dreams' and animations' files | take the file's ref from the dream or animation |
@@ -19,7 +19,7 @@
 | `unknown facet kind "x"` | not one of the 8 facet kinds | [facets.md](facets.md) |
 | an attribute name refused | it does not start with the dream's own type | `effect.color`, not `color` or `character.color` on an effect |
 | preview refused | not 512x512, not PNG/JPEG/GIF, or not uploaded | resize, upload, then create |
-| image refused | the object is not in the storage | `scripts/upload.sh` first; check with `storage objects info` |
+| image refused | the object is not in the storage | upload it first ([recipes.md](recipes.md)); check with `storage objects info` |
 | huge output, truncated | `dreams list` without `--no-code` | add `--no-code --limit 10` |
 | `422 ... animation type x suits [...], not a y` | the type does not suit the dream's type | pick one whose `fits` holds it (`animations vocabulary`) |
 | `422 ... moved part x: not a part of dream ...` | `moves` names a part that version lacks | the part names of that very version (`dreams get <id> --version N`) |
