@@ -12,7 +12,7 @@ Every command but `version`, `health`, `midi`, `update` and `skills` needs a sig
 this machine's `aubadream login`. **Signing in is the user's**: never ask
 for or type a password. When not signed in, ask them to run
 `aubadream login` in their terminal.
-Registration is closed for now: an account comes from the admin.
+An account is made by the user at https://aubadream.com/start.
 
 | Command | Prints |
 |---|---|
