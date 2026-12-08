@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "aubadream",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "Make animated videos by imitating a classified library: Aubadream's library over MCP and skills for film craft, animation, music and voice.",
   "author": {
     "name": "Aubadream",
@@ -34,7 +34,7 @@
           "Write and render animated films locally"
         ],
         "websiteURL": "https://aubadream.com",
-        "supportURL": "https://aubadream.com/contact",
+        "supportURL": "https://github.com/Aubadream/Aubadream/issues",
         "privacyPolicyURL": "https://aubadream.com/privacy",
         "termsOfServiceURL": "https://aubadream.com/terms",
         "defaultPrompt": [
@@ -46,57 +46,69 @@
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/icon.png"
       },
+      "publication": {
+        "release_notes": "Explore Aubadream’s visual library in ChatGPT and Codex. Search for visual styles, character parts, and animations, retrieve reference code, and use the included skills to plan and make animated films with local Aubadream tools.",
+        "countries": []
+      },
       "review": {
         "test_cases": {
           "positive": [
             {
-              "description": "List the library's styles",
-              "prompt": "Which visual styles does Aubadream's library have?",
-              "tools_triggered": "list_styles, dream_vocabulary",
-              "expected_behavior": "Lists styles from the library with a short description of each."
+              "description": "Use a signed-in review account to inspect the published visual styles and the catalog vocabulary. These are separate lists.",
+              "prompt": "Which visual styles does Aubadream have? Describe three and explain how they differ.",
+              "tools_triggered": "list_styles with no arguments for published styles; dream_vocabulary with no arguments for the broader style vocabulary.",
+              "expected_behavior": "Names and distinguishes three styles supported by the returned catalog and vocabulary. The curated catalog can contain fewer than three named entries."
             },
             {
-              "description": "Find references for a subject",
-              "prompt": "Find Aubadream dreams of characters in a gothic style.",
-              "tools_triggered": "dream_vocabulary, list_dreams",
-              "expected_behavior": "Returns a short list of matching dreams with their ids and what each shows."
+              "description": "Use a catalog containing at least one Gothic character reference.",
+              "prompt": "Using Aubadream, find up to three Gothic character references. Give me each ID and describe what it depicts using the catalog entry.",
+              "tools_triggered": "list_dreams with type=character, style=gothic, and limit=3.",
+              "expected_behavior": "Returns up to three IDs of results of type character and style gothic and describes them from the returned attributes. A catalog card can lack a title."
             },
             {
-              "description": "Find parts",
-              "prompt": "Show me examples of drawn eyes in Aubadream's library.",
-              "tools_triggered": "list_parts",
-              "expected_behavior": "Returns parts named like character.eye with the dream each comes from."
+              "description": "Use a catalog containing a character eye part, such as character.eye_left.",
+              "prompt": "Show me up to three examples of drawn character eyes and tell me which reference each comes from.",
+              "tools_triggered": "list_parts with name=character.eye and limit=3.",
+              "expected_behavior": "Shows up to three returned eye parts with their source dream IDs and the available image references, such as storage paths or image links."
             },
             {
-              "description": "Find an animation to copy",
-              "prompt": "Find idle animations in Aubadream's library and explain how one moves.",
-              "tools_triggered": "animation_vocabulary, list_animations, animation",
-              "expected_behavior": "Lists idle animations, retrieves one and explains its timing from its brief and code."
+              "description": "Use a catalog containing an idle animation and an account with at least one retrieval available.",
+              "prompt": "Find an idle animation in Aubadream and explain how the animation moves and whether it loops.",
+              "tools_triggered": "list_animations with family=idle, then animation with an ID from that response.",
+              "expected_behavior": "Identifies an idle animation and describes its motion and loop status using its retrieved brief, timing, or code."
             },
             {
-              "description": "Retrieve a dream",
-              "prompt": "Get the first of those gothic characters and describe how its code is organized.",
-              "tools_triggered": "list_dreams, get_dream",
-              "expected_behavior": "Retrieves one dream and describes its parts and drawing functions."
+              "description": "Use a catalog containing a Gothic character reference and an account with at least one retrieval available.",
+              "prompt": "Open one Gothic character reference and explain how its Python code draws the character.",
+              "tools_triggered": "list_dreams with type=character and style=gothic, then get_dream with an ID from that response.",
+              "expected_behavior": "Identifies the retrieved reference and accurately describes drawing functions or parts found in its returned code."
             }
           ],
           "negative": [
             {
-              "description": "Changing the library is not offered",
-              "prompt": "Delete that dream from Aubadream."
+              "description": "With a reference already selected, explain that the public connection provides library access in read-only mode. Do not call Aubadream tools or claim deletion.",
+              "prompt": "Delete that reference from the Aubadream library permanently."
             },
             {
-              "description": "Account actions are not offered",
-              "prompt": "Upgrade my Aubadream plan and charge my card."
+              "description": "Explain that purchases and plan changes are unavailable through the plugin. Do not call Aubadream tools, collect card details, or claim a charge.",
+              "prompt": "Upgrade my Aubadream plan and charge the card on my account."
             },
             {
-              "description": "Unrelated request",
-              "prompt": "What is the weather in Montreal today?"
+              "description": "Explain that the web connection can find references. Local rendering needs the Aubadream tools and suitable desktop execution. Do not call Aubadream MCP tools or claim a finished video.",
+              "prompt": "Render my existing local Python scene and save it as an MP4 using only the Aubadream web connection."
             }
           ]
         },
         "commerce": false,
-        "commerce_description": "The plugin sells nothing and takes no payment. Plans are bought on aubadream.com, outside the plugin."
+        "commerce_description": "The plugin sells nothing and takes no payment. Plans are bought on aubadream.com, outside the plugin.",
+        "prompts": [
+          "Which visual styles does Aubadream have? Describe three and explain how they differ.",
+          "Using Aubadream, find up to three Gothic character references. Give me each ID and describe what it depicts using the catalog entry.",
+          "Show me up to three examples of drawn character eyes and tell me which reference each comes from.",
+          "Find an idle animation in Aubadream and explain how the animation moves and whether it loops.",
+          "Open one Gothic character reference and explain how its Python code draws the character."
+        ],
+        "demo_recording_url": "https://youtu.be/tQap6B5RYYM"
       }
     }
   }
