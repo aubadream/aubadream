@@ -13,6 +13,7 @@ Aubadream's documentation, best read at <https://aubadream.com/resources/documen
 - [Your first film](first-film.mdx) ([on the website](https://aubadream.com/resources/documentation/first-film)): A film in Python: one shot, looked at, then rendered.
 - [The library](library.mdx) ([on the website](https://aubadream.com/resources/documentation/library)): Find the dreams to imitate and bring them into a film.
 - [Agent skills](skills.mdx) ([on the website](https://aubadream.com/resources/documentation/skills)): Install and update the skills that teach an agent to direct, animate, compose and voice a film.
+- [Use cases](use-cases.mdx) ([on the website](https://aubadream.com/resources/documentation/use-cases)): Anime, social ads, GIFs, YouTube stories, websites and product demos: how to ask for each.
 
 ## Reference
 

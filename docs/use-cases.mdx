@@ -1,0 +1,139 @@
+# Use cases
+
+> Read this page on [aubadream.com](https://aubadream.com/resources/documentation/use-cases).
+
+What people make with Aubadream, and how to ask for each. Every case is the
+same loop: your agent searches [the library](library.mdx), writes the film
+in Python ([your first film](first-film.mdx)), looks at its frames and
+renders. What changes is the frame, the length and what the library is
+searched for. The loops of each case are on
+[aubadream.com/use-cases](https://aubadream.com/use-cases).
+
+| Case | Frame | Search the library for |
+|---|---|---|
+| [Your own anime](#your-own-anime) | 1920 x 1080 | `--style anime`, `--type character` |
+| [Social ads](#social-ads) | 1080 x 1920 or 1080 x 1080 | `--style kinetic-typography`, `--type transition` |
+| [GIFs](#gifs) | small, square or wide | `--type effect`, `--type element` |
+| [YouTube stories](#youtube-stories) | 1920 x 1080 | `--type scene`, `--type biome` |
+| [Websites that move](#websites-that-move) | the size of the page's slot | `--type shader`, `--type shape` |
+| [Product demos](#product-demos) | 1920 x 1080 | `--type interface` |
+| [Anything](#anything) | yours | `--q "<your words>"` |
+
+The frame is set by the film: `ad.film(..., width=, height=, fps=)`. At the
+default 24 frames a second, a bar is 40 frames, so a second is 0.6 bar.
+
+## Your own anime
+
+Characters drawn and rigged once, then acted shot after shot.
+
+> Make a 30 second anime scene: a girl waits for a train in the rain, then
+> smiles when it arrives.
+
+```sh
+aubadream dreams list --style anime --type character --no-code --limit 10
+aubadream animations list --family acting
+```
+
+A character is a rig, cut at its joints, so the agent poses it shot after
+shot; the [skills](skills.mdx) aubadream-animation and aubadream-motion
+direct the acting and the cuts. A voice is spoken on your machine with `aubadream-voice say`, a
+score is written with `aubadream midi`.
+
+## Social ads
+
+Short, vertical, a new thing every second or two.
+
+> Make a 15 second vertical ad for a coffee app: three benefits, then the
+> logo.
+
+```python
+FILM = ad.film("hook", "benefits", "logo", width=1080, height=1920)
+```
+
+15 seconds at 24 frames a second is 360 frames: 9 bars. Use 1080 x 1080 for
+a square feed. Lay the music under the master:
+
+```sh
+python -m aubadream render --profile master --audio mix.wav
+```
+
+## GIFs
+
+A loop that ends where it began. Since `frame(f)` depends on `f` alone, drive
+every movement by where `f` falls in the shot, and the last frame meets the
+first:
+
+```python
+t = ad.phase(f, self.n)  # 0 at the first frame, back to 0 after the last
+```
+
+> Make a 4 second looping GIF of a cat stretching on a windowsill.
+
+The package renders MP4 (`.aubadream/film.mp4`). Turn it into a GIF with
+[FFmpeg](https://ffmpeg.org):
+
+```sh
+ffmpeg -i .aubadream/film.mp4 -vf "fps=15,scale=480:-1:flags=lanczos,split[a][b];[a]palettegen[p];[b][p]paletteuse" loop.gif
+```
+
+## YouTube stories
+
+A story told in shots, with a narrator, music and sound effects.
+
+> Make a 2 minute story for YouTube: a lighthouse keeper finds a message in
+> a bottle. Narrate it, with a calm piano score.
+
+The agent writes a beat sheet first, then the shots. The narration is
+spoken by `aubadream-voice` (JSON scripts or SSML), the score is written by
+`aubadream midi`, and `python -m aubadream events` dates every event of the
+picture for the sound. A cover for the video is one finished frame:
+
+```sh
+python -m aubadream still <shot> <frame>
+```
+
+## Websites that move
+
+A loop in a page's hero, a background, a card. Make it as a [GIF](#gifs)
+is made, in the slot's size, then encode it for the web:
+
+```sh
+ffmpeg -i .aubadream/film.mp4 -c:v libvpx-vp9 -crf 34 -b:v 0 -an hero.webm
+```
+
+```html
+<video src="hero.webm" autoplay muted loop playsinline></video>
+```
+
+> Make a 6 second seamless loop of soft violet waves for my landing page,
+> 1600 x 900.
+
+## Product demos
+
+The library holds interfaces you drive: Windows 11, macOS, Ubuntu, Fedora,
+iOS and Android, with their windows, menus and apps. A pointer and a
+keyboard act on them, as in a screen recording, without recording a screen.
+
+> Make a 20 second demo: on macOS, open the terminal, type
+> `aubadream login`, and show it signed in.
+
+```sh
+aubadream dreams list --type interface --no-code
+```
+
+## Anything
+
+The library is classified by type (character, biome, weather, transition,
+music...), style, category, emotion and more. Ask in your own words; the
+agent finds what to imitate:
+
+```sh
+aubadream dreams vocabulary
+aubadream dreams list --q "paper lantern" --no-code --limit 10
+```
+
+<Note>
+The library is a source of inspiration, not of finished pictures: each
+dream is code your agent reads and adapts. Making the film needs Aubadream
+on your machine ([install](install.mdx)).
+</Note>
