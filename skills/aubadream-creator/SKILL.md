@@ -16,7 +16,7 @@ and you **imitate** them. Never invent a look from scratch when the library
 has one to adapt; say which examples you started from.
 
 The server holds the assets: the library, the images, the classification
-lists and the dream matrix, through the `aubadream` CLI (JSON) or the MCP
+lists, through the `aubadream` CLI (JSON) or the MCP
 tools. What generates runs on your machine: drawing and encoding (the
 Python package), MIDI (`aubadream midi`), voices (`aubadream-voice`). A
 film copies only the code of the dreams it uses, into its `dreams/`; never
@@ -37,8 +37,8 @@ Copy this checklist and tick it as you go:
 
 - [ ] 1. Connect: `aubadream health`, `aubadream auth status` ([references/recipes.md](references/recipes.md); no answer: tell the user; not signed in: ask the user to run `aubadream login`; when they say there is none, make the film from scratch and say so)
 - [ ] 2. A whole film: read [references/craft.md](references/craft.md) now, before any code, and load the craft skills it names
-- [ ] 3. Pin the request down: subject, medium, palette, tone, light, framing, motion, era ([references/facets.md](references/facets.md))
-- [ ] 4. Find what to imitate: styles, then dreams ([references/library.md](references/library.md))
+- [ ] 3. Pin the request down: subject, medium, palette, tone, light, framing, motion, era ([references/brief.md](references/brief.md))
+- [ ] 4. Find what to imitate: the styles in use, then dreams ([references/library.md](references/library.md))
 - [ ] 5. Plan the film on the score as a beat sheet: an event every bar, shots of 1 or 2 bars ([references/taste.md](references/taste.md)); voice takes first
 - [ ] 6. Download each dream you use, read it, make it the film's own: `aubadream dreams get '<id>' --code-out dreams/'<name>'.py` from the film's folder; nothing imports it unread ([references/recipes.md](references/recipes.md))
 - [ ] 7. Write `film.py` and `shots/<name>.py` ([references/film.md](references/film.md), verbs in [references/kit.md](references/kit.md))
@@ -57,7 +57,7 @@ Copy this checklist and tick it as you go:
 | [references/library-gotchas.md](references/library-gotchas.md) | before any library, CLI or storage call: what goes wrong |
 | [references/mcp.md](references/mcp.md) | the agent has the MCP server connected instead of the CLI, or has no shell |
 | [references/library.md](references/library.md) | searching styles and dreams, choosing what to imitate; using a fetched dream: [library-reading.md](references/library-reading.md) |
-| [references/facets.md](references/facets.md) | writing a style's facets or a matrix axis |
+| [references/brief.md](references/brief.md) | pinning the brief down, planning variations |
 | [references/taste.md](references/taste.md) | **always.** planning or judging any film or shot: time |
 | [references/timing.md](references/timing.md) | **always.** a transition, on-screen text, a stagger: length in frames |
 | [references/bar.md](references/bar.md) | **always.** before showing a film: the lines each still passes |

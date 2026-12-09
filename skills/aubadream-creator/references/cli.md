@@ -33,23 +33,13 @@ need an **admin** (`library:write`, `storage:admin` in `me.scopes`).
 The user's, from Aubadream's install page: [install.md](install.md). Never
 run an install or an update yourself.
 
-## Styles (the visual library)
+## Styles
 
 | Command | Prints |
 |---|---|
-| `aubadream styles list` | `{"styles": [{"id", "name", "facets": [{"kind", "value"}]}]}` |
-| `aubadream styles add --name "Ink wash dusk" --facet medium="ink wash" --facet tone=melancholic` | the new style; `--facet kind=value` repeats |
+| `aubadream styles list` | `{"styles": [{"id", "doc", "dreams", "example"}], "dreams"}`: every style of the vocabulary, how many dreams of the library are drawn in it and the newest of them with a preview (`example`, absent when none), the most used first; `dreams` the whole library |
 
-Facet kinds: [facets.md](facets.md).
-
-## The dream matrix
-
-`aubadream dream cells --axis subject="a fox,a lighthouse" --axis tone=playful`
-crosses the axes into every combination:
-`{"count": 2, "cells": [{"facets": [{"kind", "value"}, ...]}, ...]}`.
-Values split on commas; at most 10 000 cells. Give each kind one axis: a
-repeated kind is not refused, it puts both values in every cell. An
-unknown kind is refused before any request (the error lists the kinds).
+A style's `id` is what `dreams list --style` and a dream's `style` take.
 
 ## Dreams (the library's units)
 

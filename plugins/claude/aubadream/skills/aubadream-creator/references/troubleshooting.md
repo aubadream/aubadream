@@ -16,7 +16,6 @@
 | `422 ... expected length >= 32 (path.id)` | not a dream id | ids are 32 hex characters, from `dreams list` |
 | `404` on a dream | deleted | find another with `dreams list` |
 | `409` on `dreams update` | a newer version was saved since `--base` | `dreams get <id>`, merge, update with that version as base |
-| `unknown facet kind "x"` | not one of the 8 facet kinds | [facets.md](facets.md) |
 | an attribute name refused | it does not start with the dream's own type | `effect.color`, not `color` or `character.color` on an effect |
 | preview refused | not 512x512, not PNG/JPEG/GIF, or not uploaded | resize, upload, then create |
 | image refused | the object is not in the storage | upload it first ([recipes.md](recipes.md)); check with `storage objects info` |

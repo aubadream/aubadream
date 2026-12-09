@@ -1,13 +1,11 @@
 # Finding what to imitate
 
-The library has two kinds of examples. Search both, styles first.
-
-| | A style | A dream |
-|---|---|---|
-| What | a named look, classified by free-word facets | one generated unit (a character, a transition, a grain...) with the Python code that draws it |
-| Classified by | facets: subject, medium, palette, tone, light, framing, motion, era ([facets.md](facets.md)) | closed lists from the server: type, trait, dimension, style, categories, emotions, density; open attributes |
-| Read with | `aubadream styles list` | `aubadream dreams vocabulary`, `dreams list`, `dreams get` |
-| You take | its facets, as the brief of your shots | its code, imported by your shots |
+The library is made of dreams: each one generated unit (a character, a
+transition, a grain...) with the Python code that draws it, classified by
+the server's closed lists (type, trait, dimension, style, categories,
+emotions, density) and open attributes. You take its code, imported by
+your shots. A style is one of those lists: 76 looks, `anime` to
+`wireframe`, each with the dreams drawn in it.
 
 ## Procedure
 
@@ -15,8 +13,10 @@ The library has two kinds of examples. Search both, styles first.
    `aubadream dreams vocabulary --type character`. Each term has a `doc`:
    map the user's words onto the server's ids (a "watercolour fox" is type
    `animal`, style `watercolor`). Never use a term the vocabulary lacks.
-2. List the styles: `aubadream styles list`. Keep those whose facets match
-   the brief; name them to the user with the reason.
+2. List the styles: `aubadream styles list` gives each with its `doc`,
+   how many `dreams` use it and an `example` dream id, the most used
+   first. Keep those that match the brief and have dreams; name them to
+   the user with the reason.
 3. Search dreams from narrow to wide: start with every filter that the
    brief fixes, then drop the least important one at a time until you get
    results.
@@ -93,7 +93,7 @@ What its `code`, `attributes`, `images`, `parts`, `rig`, `audio` and the
 ## From Python
 
 Inside a film the package reads the same library:
-`ad.styles()`, `ad.dream_vocabulary(dream_type)`,
+`ad.styles()` (`.id`, `.doc`, `.dreams`, `.example`), `ad.dream_vocabulary(dream_type)`,
 `ad.dreams(dream_type, style, emotion, part, parent, fork_of, limit,
 offset)` (only these six filters: `parent` lists a dream's children,
 `fork_of` its forks), `ad.dream(id, version)` (its `.code`, `.parts`,
@@ -105,7 +105,6 @@ offset)` (only these six filters: `parent` lists a dream's children,
 
 ## Planning variations
 
-To explore, never ask for "something creative": cross explicit axes and
-pick cells. `aubadream dream cells --axis subject="a fox,a heron" --axis
-light="golden hour,neon"` lists the 4 combinations; each cell is one
-explicit brief ("a fox, in golden hour").
+To explore, never ask for "something creative": cross explicit axes by
+hand and pick cells ([brief.md](brief.md)); each cell is one explicit
+brief ("a fox, in golden hour"), searched like any other.

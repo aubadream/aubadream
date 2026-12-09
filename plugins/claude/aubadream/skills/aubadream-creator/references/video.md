@@ -64,3 +64,15 @@ bigger video raise `width` and `height`, not `density`.
 50 about 26. Without it, `preview` is QP 22 and `master` CRF 16. Above 90
 files grow fast; below 40 grain and fine detail vanish. `intermediate` and
 `lossless` ignore it.
+
+## A 16:9 film adapted to 9:16
+
+The window onto the 16:9 picture never moves inside a scene: no pan, no
+follow, no zoom added to show what the wide frame showed. Moving it that way
+is unwatchable on a phone (the owner's rule).
+
+- Per scene choose the zoom and the position, then hold them. Change them
+  only where the film itself cuts.
+- Action that crosses the picture: widen the one still window until it holds
+  it, or stack still pieces one above the other. Losing the edges is fine.
+- The film's own camera moves stay as they are.

@@ -14,8 +14,8 @@
   `--no-code` and a small `--limit`; to use one: [recipes.md](recipes.md).
 - The classification lists (types, traits, styles, emotions...) are the
   server's and change: read `aubadream dreams vocabulary` in the session,
-  never from memory. Dream styles (`anime`, `ukiyo-e`) are a closed list;
-  style facets (`medium=ink wash`) are free words: two different things.
+  never from memory. Styles (`anime`, `ukiyo-e`) are a closed list: a
+  word it lacks (`ghibli`) is refused, map it onto the nearest one.
 - Buckets, identities and keys are the operator's: never create, delete
   or re-quota them unasked. `storage objects put` to an unknown bucket
   silently creates it: check first, as [recipes.md](recipes.md) says.

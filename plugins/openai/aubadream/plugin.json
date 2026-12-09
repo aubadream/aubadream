@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "aubadream",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "Make animated videos by imitating a classified library: Aubadream's library over MCP and skills for film craft, animation, music and voice.",
   "author": {
     "name": "Aubadream",
@@ -54,10 +54,10 @@
         "test_cases": {
           "positive": [
             {
-              "description": "Use a signed-in review account to inspect the published visual styles and the catalog vocabulary. These are separate lists.",
+              "description": "Use a signed-in review account to inspect the visual styles and how many references each one has.",
               "prompt": "Which visual styles does Aubadream have? Describe three and explain how they differ.",
-              "tools_triggered": "list_styles with no arguments for published styles; dream_vocabulary with no arguments for the broader style vocabulary.",
-              "expected_behavior": "Names and distinguishes three styles supported by the returned catalog and vocabulary. The curated catalog can contain fewer than three named entries."
+              "tools_triggered": "list_styles with no arguments; optionally view_image with a style's example id to show it.",
+              "expected_behavior": "Names and distinguishes three of the 76 returned styles from their descriptions and says how many references the library holds in each."
             },
             {
               "description": "Use a catalog containing at least one Gothic character reference.",
@@ -68,8 +68,8 @@
             {
               "description": "Use a catalog containing a character eye part, such as character.eye_left.",
               "prompt": "Show me up to three examples of drawn character eyes and tell me which reference each comes from.",
-              "tools_triggered": "list_parts with name=character.eye and limit=3.",
-              "expected_behavior": "Shows up to three returned eye parts with their source dream IDs and the available image references, such as storage paths or image links."
+              "tools_triggered": "list_parts with name=character.eye and limit=3; optionally view_image with a part's bucket and key to show it.",
+              "expected_behavior": "Shows up to three returned eye parts with their source dream IDs and the available image references; the pictures themselves when view_image was used."
             },
             {
               "description": "Use a catalog containing an idle animation and an account with at least one retrieval available.",
