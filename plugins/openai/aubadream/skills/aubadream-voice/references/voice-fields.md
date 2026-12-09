@@ -52,7 +52,7 @@ Level hardly moves with these four: only the user can judge them.
 | `pitch` (40-800 Hz; man 124, woman 200, child 250) | baseline. It changes loudness too: a man at 250 Hz hits the limiter; under 90 Hz gets quieter and hissier (very noisy at 40 Hz) |
 | `range` (0-3; 1.2) | intonation width; 0 is a monotone, 1 the planner's |
 | `accent` (0-.6; .14) | how high stressed syllables jump |
-| `rate` (.4-2.5; 1) | speed; 1 is a person's pace (.77 is the slower default of before 2026-12-05) |
+| `rate` (.4-2.5; 1) | speed; 1 is a person's pace |
 | `gain` (-40 to 12 dB) | level **after** the engine's limiter: above 0.9 peak the take warns |
 | `intonation` | `statement`, `question`, `flat` unless a sentence says otherwise |
 | `timing` | `natural` (default) or `rules`: CHIMERA's planner alone, even and tight (robot) |

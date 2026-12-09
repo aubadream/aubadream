@@ -1,7 +1,7 @@
-# Three calls done in order
+# The commands in order
 
-Plain `aubadream` commands. The skill ships no script: run each command
-yourself, from the user's folder, so the film's paths stay relative to it.
+Plain `aubadream` commands, run one by one from the user's folder, so the
+film's paths stay relative to it.
 
 ## Connect
 
@@ -40,24 +40,19 @@ with a digit; check that `dreams/<name>.py` is not already another dream's.
    film's code now; the library keeps the original.
 5. Only then does a shot `from dreams import <name>`.
 
-A dream that loads kits, its children (its docstring names them and the
-module names to save them as): download each with step 2, next to it, read
-and keep it the same way, and delete the code that would fetch them from the
-server.
+## Its kits
 
-## Upload files for a dream
+A dream built on kits (its children) imports each one beside it:
+`from . import <module>`, one line per kit. List them with
+`aubadream dreams list --parent '<id>' --no-code`; for each, the
+`<module>` is the name its parent's `from . import` line gives (letters,
+digits and `_` only; anything else: stop and tell the user). Download it
+the same way, `aubadream dreams get '<child id>' --code-out
+dreams/'<module>'.py`, and read and adapt it like its parent.
 
-`storage objects put` replaces what is there, and a put to an unknown bucket
-silently creates it: do the two checks first, for every file, and upload
-nothing when one fails.
+## Without a shell
 
-1. `aubadream storage buckets show <bucket>` succeeds. 403: the sign-in is
-   not an admin's. Not found: see `storage buckets list` and ask the user;
-   never create a bucket.
-2. For each file, the key is `<prefix>/<file name>`, and
-   `aubadream storage objects info <bucket> <key>` must **fail** (no such
-   object). If it succeeds, the key is taken, maybe by another dream: pick a
-   fresh prefix.
-3. Then, for each file: `aubadream storage objects put <bucket> <key> <file>`.
-4. The refs the dream's JSON takes are `{"bucket": "...", "key": "..."}`:
-   the preview's goes in `preview`, the others in `images`.
+In a chat with the MCP connector only, nothing is downloaded or run:
+`get_dream` gives the code to read, by pages of lines
+([mcp.md](mcp.md)). Explain it, quote what the user needs, and say that
+making the film needs Aubadream on their machine.

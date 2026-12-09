@@ -1,6 +1,6 @@
 # Camera language
 
-The owner, 2026-12-08: do not forbid camera moves, make them well. Two
+Do not forbid camera moves: make them well. Two
 framings of one room cut one after the other, where one camera should pull
 out, is the mistake; so is a camera that floats for no reason.
 

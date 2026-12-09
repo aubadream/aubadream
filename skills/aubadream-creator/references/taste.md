@@ -1,8 +1,7 @@
 # Taste: time
 
-The owner, 2026-12-03, after comparing a film made with this skill to a
-motion piece they admire, found the word for what a model without taste
-gets wrong: **time**. "1 à 2 secondes maximum": the picture changes, for
+Compared with motion pieces people admire, what a model without taste
+gets wrong has one name: **time**. One to two seconds at most: the picture changes, for
 good, at least every one to two seconds, the whole film long. A model
 makes slow, pretty, empty shots; that is the failure, however good each
 frame looks.

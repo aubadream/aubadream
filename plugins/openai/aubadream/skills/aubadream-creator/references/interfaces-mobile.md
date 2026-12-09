@@ -8,15 +8,15 @@ first.
 The first mobile OS, the same shape driven by a finger instead of a
 pointer (read the docstring first): an iPhone 17 Pro or an iPad Pro
 11-inch, upright or lying down, in its frame on a backdrop or the screen
-alone. Its code loads two kits, its children: `claude/interface-ios-27-icons/`
+alone. It imports two kits, its children: `claude/interface-ios-27-icons/`
 (the base, the theme, 45 app icons in the four Home Screen styles, the
 glyphs) and `claude/interface-ios-27-wallpapers/` (the sheets traced from
-the Home Screen, the landscape silk). Save them next to `dream.py` as
-`ios_27_icons.py` and `ios_27_wallpapers.py`, each downloaded and read
-like the dream ([recipes.md](recipes.md)).
+the Home Screen, the landscape silk). Its `from . import` lines name them
+`interface_ios_27_icons` and `interface_ios_27_wallpapers`: download each
+beside it ([recipes.md](recipes.md), "Its kits").
 
 ```python
-import dream as i
+from dreams import interface_ios_27 as i
 
 os = i.OS(1920, 1080)                                  # phone, portrait (the default), framed on a backdrop
 os = i.OS(1920, 1080, orientation="landscape")         # the phone lying down
@@ -54,17 +54,17 @@ s.rotate("landscape").notify("Jenny Chen", "Can I be the queen?").lock().unlock(
 
 The second mobile OS: a Pixel 10 Pro or a Pixel Tablet, upright or lying
 down, Material 3 Expressive with Material You colours made from one seed
-(read the docstring first). Its code loads three kits, its children:
+(read the docstring first). It imports three kits, its children:
 `claude/interface-android-17-icons/` (the base, the theme, 45 adaptive app
 icons, the symbols), `claude/interface-android-17-wallpapers/` and
 `claude/interface-android-17-apps/` (the ten apps that draw their screens,
-loaded after the shell). Save them next to `dream.py` as
-`android_17_icons.py`, `android_17_wallpapers.py`, `android_17_apps.py`,
-each downloaded and read
-like the dream ([recipes.md](recipes.md)).
+loaded after the shell). Its `from . import` lines name
+them `interface_android_17_icons`, `interface_android_17_wallpapers` and
+`interface_android_17_apps`: download each beside it
+([recipes.md](recipes.md), "Its kits").
 
 ```python
-import dream as a
+from dreams import interface_android_17 as a
 
 os = a.OS(1920, 1080)                                  # phone, portrait (the default), framed on a backdrop
 os = a.OS(1920, 1080, orientation="landscape")         # the phone lying down

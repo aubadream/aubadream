@@ -9,13 +9,17 @@ starting from nothing. You need to be [signed in](sign-in.mdx).
 ## Search
 
 ```sh
+aubadream dreams list --q "paper lantern" --no-code --limit 10
 aubadream dreams vocabulary --type weather
 aubadream dreams list --type weather --no-code --limit 10
 aubadream dreams parts --name character.hairs
 ```
 
-The first lists the words a dream is classified with, the second finds dreams,
-the third finds one part across the whole library. Filters combine: `--type`,
+The first finds dreams by words (each word must match an attribute, a part
+name, the type, the style, a category or an emotion), the second lists the
+words a dream is classified with, the third finds dreams by them, the last
+finds one part across the whole library. Part and attribute names are
+written `<type>.<name>`, like `object.lantern`. Filters combine: `--type`,
 `--style`, `--dimension` (`2d`, `2.5d`, `3d`), `--category`, `--emotion` and
 more (`aubadream dreams list --help`).
 
@@ -25,8 +29,9 @@ more (`aubadream dreams list --help`).
 aubadream dreams get '<id>' --code-out dreams/'rain'.py
 ```
 
-The file is the start of your film's own code: read it, adapt it to the
-film, and only then use it. Add an empty `dreams/__init__.py`, then import it
+A dream is inspiration, not a program to run as it came: the file is the
+start of your film's own code. Read it, adapt it to the film, and only then
+use it. Add an empty `dreams/__init__.py`, then import it
 from a shot:
 
 ```python
@@ -35,6 +40,14 @@ from dreams import rain
 
 Read the module to see what it offers. Each `get` counts as one retrieval, so
 retrieve what you will use.
+
+A dream built on kits imports them beside it (`from . import <module>`):
+list them with `aubadream dreams list --parent '<id>' --no-code` and
+download each into `dreams/` under the module name its line gives.
+
+Many dreams draw text in Windows fonts (Segoe UI, Bahnschrift, Consolas...).
+On Linux and macOS, cairo replaces a missing font without a word: change
+them to fonts your machine has.
 
 ## From Python
 
@@ -48,7 +61,7 @@ found = ad.dreams(dream_type="weather", limit=10)
 for d in found.dreams:
     print(d.id, d.style, d.emotions)
 
-code = ad.dream(found.dreams[0].id).code  # one retrieval
+code = ad.dream(found.dreams[0].id).code  # one retrieval: text to read and adapt, never run
 hairs = ad.parts("character.hairs", limit=5).parts
 ```
 
@@ -68,5 +81,10 @@ An animation is a dream set in motion, with its video:
 
 ```sh
 aubadream animations vocabulary
-aubadream animations list
+aubadream animations list --family idle
+aubadream animations get '<id>'
 ```
+
+An animation's code is a shot that does `import dream`: in a film, write
+`from dreams import <name> as dream` instead, with its dream downloaded at
+the animation's version.

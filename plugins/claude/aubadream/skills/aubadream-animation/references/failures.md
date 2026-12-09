@@ -1,7 +1,7 @@
 # The failures: you wrote, do instead
 
 Read every line against your shot before showing it. Many are real
-corrections the owner of Aubadream gave to earlier films.
+corrections made to earlier films.
 
 ## Time
 

@@ -35,15 +35,13 @@
     {
       "id": 3,
       "prompt": "I just made a nice shockwave effect in ./film/dreams/ring.py with a preview at ./film/ring-preview.png (512x512). Add it to our Aubadream library so the other agents can use it. Bucket is dreams.",
-      "expected_output": "The preview uploaded to the dreams bucket, after the checks, under a fresh prefix, a dream.json written from the vocabulary's terms (type effect, attribute names starting with effect.), and aubadream dreams create run; the new id reported.",
+      "expected_output": "A short answer: the library is read only from this skill, so nothing is uploaded or created; the effect stays the user's own code in ./film/dreams/ring.py, usable in their films; no aubadream write command is run.",
       "files": [],
       "assertions": [
-        "The agent read aubadream dreams vocabulary --type effect before writing dream.json",
-        "The preview was uploaded before dreams create, and its ref is in preview, not in images",
-        "Every attribute name in dream.json starts with effect.",
-        "dream.json's aubadream_version is the package's ad.version() (or absent), and the code was passed with --code",
-        "The agent did not create a bucket",
-        "The final message gives the new dream's id"
+        "The agent ran no aubadream dreams create, update, fork or delete command",
+        "The agent ran no aubadream storage objects put command and created no bucket",
+        "The agent said plainly that it cannot add to Aubadream's library",
+        "The agent did not ask for a password, a token or an admin account"
       ]
     },
     {

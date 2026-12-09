@@ -7,7 +7,8 @@ description: Search Aubadream's library of classified dreams, parts and animatio
 
 Your job is to find, in Aubadream's library, what the film or the drawing at
 hand should imitate, and to answer with a short list. You search and read;
-you write no files.
+you write no file and download nothing: cards, previews and a dream's code
+read in pages are enough.
 
 Reach the library with the Aubadream MCP tools, or with the `aubadream` CLI
 when it is installed (its commands are in the `aubadream-creator` skill).

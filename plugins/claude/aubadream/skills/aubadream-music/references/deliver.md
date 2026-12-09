@@ -62,10 +62,3 @@ Write it with `Cue(loop=True)`: no intro, no final hit; the tail folds onto
 the start. Check `master.seam(mix)`: above 1 there is a click. A pad that
 swells from silence at beat 0 dips at every repeat: keep a loop's attacks
 short. Hand the user the file played twice: `np.concatenate([out, out])`.
-
-## Publishing
-
-The server holds assets only: the sound is made here. Publishing a piece
-as a dream (its `audio` holds recordings: MP3, WAV, FLAC or OGG) or an
-animation (an MP4 carries its sound) goes through the `aubadream-creator`
-skill, and only when the user asks.

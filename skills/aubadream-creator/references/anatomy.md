@@ -2,9 +2,8 @@
 
 A model does not know the human body's proportions. From memory it makes
 heads too small, hands too big, legs fused at the crotch, arms melted
-into the torso, feet that skate. The owner, 2026-12-04: check against real
-key numbers found on the internet instead of inventing them, and look at
-pictures for what you do not know. So every human figure you build, rig,
+into the torso, feet that skate. Check against measured numbers instead of inventing
+them. So every human figure you build, rig,
 pose or animate (a body kit, a rigged dream, your own shapes) goes
 through `aubadream.anatomy` before anyone sees it.
 
@@ -21,13 +20,12 @@ the measured range. Real adults are about 7.6 heads tall; the hand is
 0.84 of a head, not 0.75.
 
 A number the table lacks (a child, a finger, an ear, a neck's width) is
-**never guessed**: search a published anthropometric table (a survey, a
-standard, a paper: ANSUR, DINBelg, NASA-STD-3000, ISO 7250, GB/T 10000),
-read the measure's definition and its stature, divide, and cite the
+**never guessed**: ask the user for a source, or whether you may look one
+up (a published survey or standard: ANSUR, DINBelg, NASA-STD-3000, ISO
+7250); read the measure's definition and its stature, divide, and cite the
 source with the number wherever you use it. What no table measures (how a
-foot rolls in a walk, how a shoulder looks at 90 degrees) is looked at in
-pictures: find reference photos or video frames, look at them, then at
-yours, side by side.
+foot rolls in a walk, how a shoulder looks at 90 degrees) is judged on
+pictures the user gives, side by side with yours.
 
 ## The check
 
@@ -78,4 +76,4 @@ yours, side by side.
   description or notes: the next agent checks them, never re-invents
   them.
 - Show the sheet and the measures; never call a body "correct" yourself:
-  the owner judges it.
+  the user judges it.

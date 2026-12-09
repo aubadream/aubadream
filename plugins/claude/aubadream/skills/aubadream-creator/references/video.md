@@ -69,7 +69,7 @@ files grow fast; below 40 grain and fine detail vanish. `intermediate` and
 
 The window onto the 16:9 picture never moves inside a scene: no pan, no
 follow, no zoom added to show what the wide frame showed. Moving it that way
-is unwatchable on a phone (the owner's rule).
+is unwatchable on a phone.
 
 - Per scene choose the zoom and the position, then hold them. Change them
   only where the film itself cuts.

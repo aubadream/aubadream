@@ -58,8 +58,6 @@ of `preview` and `master` come from `film.py`: [video.md](video.md).
 
 Both `preview` and `master` write `.aubadream/film.mp4`: give the master
 its own file (`-o .aubadream/master.mp4`) so the approved preview stays.
-If the preview fails to encode (no Vulkan Video on this GPU or in this
-FFmpeg), render `--profile master`: libx265 runs on any CPU.
 
 `--audio` lays a mix under a preview or the master (AAC in MP4, FLAC in
 MKV, cut at the video's end). `--jobs` is how many shots encode at once.

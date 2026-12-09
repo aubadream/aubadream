@@ -63,10 +63,13 @@ aubadream update --check    # only say what would change
 
 ## Plugins
 
-The library, the skills and three agents in one install. Claude Code:
+The library, the skills and three agents in one install. In claude.ai,
+Cowork and ChatGPT: from their plugin directories. Claude Code, from this
+repository:
 
 ```text
-/plugin install aubadream --marketplace Aubadream/Aubadream
+/plugin marketplace add Aubadream/Aubadream
+/plugin install aubadream@aubadream
 ```
 
 Codex:

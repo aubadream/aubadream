@@ -8,9 +8,10 @@ inside a montage. Find them with `aubadream dreams list --type interface`;
 their animations are of type `interaction` (a pointer and keys drive it).
 
 Each heading below gives its dream's storage prefix (its preview's key):
-find the id with `aubadream dreams list --type interface --no-code`. The
-snippets run with the code saved as `dream.py`; in a film, download, read
-and adapt it ([recipes.md](recipes.md)), then `from dreams import <name> as w`. A hit id
+find the id with `aubadream dreams list --type interface --no-code`, and
+its module name in the snippet (the prefix in snake_case). In a film,
+download it into `dreams/` under that name, with its kits beside it, read
+and adapt them ([recipes.md](recipes.md)); the snippets import it. A hit id
 must be on screen when the script reaches it: the error lists those that
 are (`os.hits()`).
 
@@ -23,7 +24,7 @@ Windows and macOS are here; Ubuntu and Fedora:
 Read the module's docstring first: it lists every field, app and hit id.
 
 ```python
-import dream as w                        # the dream's code, saved as dream.py
+from dreams import interface_windows_11 as w   # dreams/interface_windows_11.py
 
 os = w.OS(1920, 1080, theme="light")     # "dark", or {"accent": "#c42b1c"}
 os.wallpaper = "bloom"                   # "bloom-dark", "glow", "#rrggbb", a picture
@@ -58,15 +59,15 @@ s.move("window:2:max").wait(10).click("snap:left").live()
 
 The same shape as Windows 11 (read the docstring first), in macOS's terms:
 menu bar, Dock, Spotlight, Control Center, Siri, Liquid Glass, points.
-Its code loads two kits, its children: `claude/interface-macos-27-icons/`
+It imports two kits, its children: `claude/interface-macos-27-icons/`
 (the base, the theme, 137 symbols `GLYPHS`, 61 icons `APP_ICONS` in four
 styles) and `claude/interface-macos-27-wallpapers/` (the traced
-wallpapers). Save them next to `dream.py` as `macos_27_icons.py` and
-`macos_27_wallpapers.py`, each downloaded and read like the dream
-([recipes.md](recipes.md)).
+wallpapers). Its `from . import` lines name them `interface_macos_27_icons` and
+`interface_macos_27_wallpapers`: download each beside it
+([recipes.md](recipes.md), "Its kits").
 
 ```python
-import dream as m
+from dreams import interface_macos_27 as m
 
 os = m.OS(1920, 1080, theme="light", accent="purple")   # or "dark"; scale = height / 900
 os.wallpaper = "golden-gate"            # "golden-gate-dark", "bridge", "bridge-dusk", a picture

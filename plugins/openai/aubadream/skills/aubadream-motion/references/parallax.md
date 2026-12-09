@@ -75,4 +75,4 @@ move.
 Far things cross the screen slowly. On screen, a thing at speed v (m/s),
 in a view H metres tall at its depth, moves `v * 1080 / H / 24` px a frame.
 A cloud at 5 m/s seen where the frame spans 2000 m: 0.11 px a frame. Big
-soft patches sweeping fast read as racing clouds (the owner, 2026-12-04).
+soft patches sweeping fast read as racing clouds.

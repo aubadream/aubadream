@@ -62,7 +62,7 @@ light that flickers or passes, rain or leaves falling, water lines, a
 breathing glow, a screen blinking. They keep a hold alive; they are not
 events.
 
-## What the owner has rejected
+## What viewers rejected
 
 - Trees drawn as round blobs: they read as floating balls. Give vegetation
   a real silhouette (blades, reeds, serrated conifers, branches), and no

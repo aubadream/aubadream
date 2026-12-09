@@ -19,7 +19,7 @@ climax there, then count bars around it.
 
 ## Something new every 1 to 2 s
 
-The owner's main criterion for picture is timing; the sound keeps pace.
+The first criterion for picture is timing; the sound keeps pace.
 Each bar brings one change you can name: a layer in or out, the motif
 treated, a chord change, a fill, a register jump, a sound effect, a
 silence. Write the list beside the section map. Two bars with nothing to

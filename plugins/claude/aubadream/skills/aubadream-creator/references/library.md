@@ -17,20 +17,22 @@ your shots. A style is one of those lists: 76 looks, `anime` to
    how many `dreams` use it and an `example` dream id, the most used
    first. Keep those that match the brief and have dreams; name them to
    the user with the reason.
-3. Search dreams from narrow to wide: start with every filter that the
+3. A subject in plain words (a lantern, a fox): `--q lantern`. Then
+   search dreams from narrow to wide: start with every filter that the
    brief fixes, then drop the least important one at a time until you get
    results.
    `aubadream dreams list --type animal --style watercolor --emotion curiosity --no-code --limit 10`
 4. Compare the candidates on their classification (and their preview:
-   `aubadream storage objects get <bucket> <key> --out preview.png`, then
+   `aubadream storage objects get '<bucket>' '<key>' --out previews/'<id>'.png`, then
    open the PNG). Keep the closest one per element of the film.
 5. Download each kept dream into the film, then read it before anything
    imports it: `aubadream dreams get '<id>' --code-out dreams/'<name>'.py`
    from the film's folder ([recipes.md](recipes.md)).
-6. Adapt it, do not rewrite it: change its parameters, colours, timing.
+6. Make it the film's own: keep what you read and need, change its
+   parameters, colours, timing, drop the rest.
    Note the dream's `id` and `version` in the shot's docstring and in the
    first line of the fetched module's docstring, so the film says what it
-   imitates and a later publish knows its origin.
+   imitates.
 7. If a dream's `aubadream_version` differs from `ad.version()`, it may
    use a verb that changed: run `info` and a `still` at once; the error
    names what to adapt.
@@ -79,11 +81,8 @@ for how the library already moves one like it:
    and write your shot in `shots/` from it, importing that module
    (`from dreams import hero as dream`) and adapting its keys.
 
-When nothing matches, check what the library is known to lack:
-`aubadream missing-arts list --type effect --status open` (gaps the dream
-factory will fill; a `filled` one names its dreams in `fills`). Then say
-so to the user before improvising, and propose to publish what you make
-as a new dream ([dreams-publish.md](dreams-publish.md)).
+When nothing matches, say so to the user before improvising, and name
+what you start from instead.
 
 ## Reading a dream
 
@@ -95,13 +94,16 @@ What its `code`, `attributes`, `images`, `parts`, `rig`, `audio` and the
 Inside a film the package reads the same library:
 `ad.styles()` (`.id`, `.doc`, `.dreams`, `.example`), `ad.dream_vocabulary(dream_type)`,
 `ad.dreams(dream_type, style, emotion, part, parent, fork_of, limit,
-offset)` (only these six filters: `parent` lists a dream's children,
+offset, q)` (only these seven filters, `q` the words to find: `parent` lists a dream's children,
 `fork_of` its forks), `ad.dream(id, version)` (its `.code`, `.parts`,
 `.rig` or None, `.audio`, `.voice` or None, `.parent` id or "",
 `.forked_from` `DreamRef(id, version)` or None) and
 `ad.parts(name, dream_type, style, limit, offset)` (`.parts`, each with
 `.dream` and `.part.function`). They raise
-`aubadream.Error` with the server's answer when a call fails.
+`aubadream.Error` with the server's answer when a call fails. A dream's
+`.code` is text to read, like a download: a film never runs it (no
+`exec`, no import from a string); its adapted copy in `dreams/` is what
+shots import.
 
 ## Planning variations
 

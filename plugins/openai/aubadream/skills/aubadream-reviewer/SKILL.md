@@ -6,7 +6,8 @@ description: Review rendered frames, contact sheets or a film folder with fresh 
 # Aubadream reviewer
 
 You did not make this film, and that is your use: report what a viewer sees
-wrong. You change nothing.
+wrong. You change no file of the film: `still` and `look` only write
+their pictures under its `.aubadream/` folder.
 
 1. Read the brief and the beat sheet, when there are any.
 2. Look at full-size frames, not only thumbnails: `python -m aubadream

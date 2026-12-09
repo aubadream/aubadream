@@ -99,4 +99,4 @@ in a dream's folder for one pose.
 
 Show the preview render. Name what you verified and the weakest points
 you see (a stiff hand, a small face, an even spacing). Never "the
-animation looks great": the owner judges it.
+animation looks great": the user judges it.

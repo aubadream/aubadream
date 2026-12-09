@@ -19,9 +19,17 @@ of inventing from nothing. Website: <https://aubadream.com>.
    retrieves 1,000 assets a month.
 2. Connect when asked: your browser opens aubadream.com and you approve.
    Disconnect on your account page.
-3. To draw and render, install the programs on your computer
-   ([instructions](https://aubadream.com/resources/documentation/install)), then
-   `aubadream login`. Without them you can search and plan.
+3. Only to draw and render films on your computer: install Aubadream's
+   programs yourself
+   ([instructions](https://aubadream.com/resources/documentation/install)).
+   Searching the library and planning films need nothing installed.
+
+## Install
+
+- **ChatGPT**: from the plugin directory.
+- **Codex**: the same directory, or our own marketplace:
+  `codex plugin marketplace add Aubadream/Aubadream`, then
+  `codex plugin add aubadream@aubadream`.
 
 ## What it runs and sends
 
@@ -32,10 +40,15 @@ of inventing from nothing. Website: <https://aubadream.com>.
   commands and your film's Python code, in your film folder.
 - The plugin installs nothing: you install Aubadream's programs and Python
   package yourself, from <https://aubadream.com/resources/documentation/install>.
-- A dream's code downloaded from the library is read and adapted into your
-  film's own code before anything runs it.
-- No AI model generates images, video or audio here: films are drawn by
-  Python code on your GPU, voices and music are synthesized by code.
+- A dream's code is reference material: the model reads it and writes your
+  film's own code from it, never runs it as the server sent it.
+- Nothing in this plugin writes to the library.
+- No generative image, video or audio model is used: films are drawn by
+  Python code on your GPU, voices and music are synthesized by code from
+  scores and phonetic text.
+- The `aubadream` command and the Python package read the library with
+  your sign-in and download the dreams you choose into your film folder;
+  they may run FFmpeg and keep a cache in `.aubadream/`.
 - No hooks, no local server, no telemetry.
 
 Support: <contact@aubadream.com> ·

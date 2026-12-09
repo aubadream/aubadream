@@ -9,26 +9,21 @@ What each field of a fetched dream gives you. Finding it:
   function: one that returns an array (an image, a layer, a mask) paints,
   so call it in `setup()` inside `ad.cache`; one that takes `f` and
   returns a `Shader`, a placed plate or `Ellipsoid` parts draws on the
-  GPU, so call it in `frame(f)`. The module's docstrings confirm it.
+  GPU, so call it in `frame(f)`. The module's docstrings describe it.
 - `attributes`: `<type>.<name>` = value (`character.pose` = `kneeling`):
   the specifics the closed lists cannot say. Search by name with
-  `--attribute character.pose`; values are not searchable yet.
+  `--attribute character.pose`, by words in any value with `--q`.
 - `density`: `level` (minimal to saturated) says how full the frame is;
   `ppi` the detail.
 - `preview`: a 512x512 PNG, JPEG or GIF in the storage, or null.
-- `images`: more pictures in the storage, 0 or more. A dream the dream
-  factory made (keys under `factory/<run>/`) has the generated picture
-  its code imitates first (`reference.png`): compare it with the preview
-  to see how close the code is. A rigged one holds its model sheets
-  instead ([rigs.md](rigs.md)).
+- `images`: more pictures in the storage, 0 or more; a rigged dream's
+  are its model sheets ([rigs.md](rigs.md)).
 - `parts`: its elements drawn alone, back to front, each `{"name",
   "image", "function"}` (`character.hairs_back`, its PNG, the function
-  `draw_hairs_back` of the code). A factory dream's module has one
+  `draw_hairs_back` of the code). Many modules have one
   `draw_<name>(size)` per part, `pieces(size)` (part name to RGBA uint8
   array) and `preview(size)`, all painted with numpy: call them in
-  `setup()` inside `ad.cache`. Dreams the factory made before
-  2026-12-03 15:00 have no parts; their piece images follow the reference
-  in `images` (`pieces/01-<name>.png`...).
+  `setup()` inside `ad.cache`. Some dreams have no parts.
 - `rig`: a being or an object made to be animated: [rigs.md](rigs.md).
 - `audio` and `voice`: recordings in the storage, and a voice's
   definition: [voice.md](voice.md), "Library voices";
@@ -43,7 +38,9 @@ What each field of a fetched dream gives you. Finding it:
   `surfn(uv, step, out normal)`, `shade(...)`) to your own
   `Shader(snippet, defs=...)` to dress your shapes; its parts are its PBR
   maps (`shader.base_color`, `shader.normal`...). The module's docstring
-  has the last word.
+  describes the rest.
 - An `interface` dream is a screen's UI (an OS, a phone, an app) you
   drive: [interfaces.md](interfaces.md).
-- Every update is a new version; `dreams versions <id>` lists them.
+- Every change is a new version; `dreams versions <id>` lists them.
+- `parent`: the dream it was made for; a dream's kits are its children
+  ([recipes.md](recipes.md), "Its kits").

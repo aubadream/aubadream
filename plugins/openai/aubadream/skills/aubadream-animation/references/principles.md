@@ -2,7 +2,7 @@
 
 The twelve principles of Disney's animators (Thomas and Johnston, *The
 Illusion of Life*, 1981), each as what you type. Frame counts are working
-defaults; the owner of Aubadream judges the result.
+defaults; the user judges the result.
 
 | Principle | What it means | Numbers and kit |
 |---|---|---|
@@ -38,7 +38,7 @@ settle 6, hold 12.
 ## Rules that are never broken
 
 - The drawing stays whole at every frame. A tunic ballooned into a blob
-  and an arm off its shoulder were called a horror by the owner.
+  and an arm off its shoulder were called a horror by viewers.
 - Beings act at their joints, Live2D-like: gesture, head turn, blink,
   breath, hair and cloth following.
 - Planted feet never slide. A walking head bobs. Eyes blink. Hair follows.

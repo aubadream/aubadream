@@ -1,6 +1,6 @@
 # The short way is the motion designer's way
 
-The owner, 2026-12-08: when you take a shortcut, take the one a motion
+When you take a shortcut, take the one a motion
 designer would, in 2D and in 3D. A model's first idea is the cheapest thing
 that technically shows the event: a swap, a flash, a fade, a pop, a disc.
 A viewer reads each as cheap in the first second.

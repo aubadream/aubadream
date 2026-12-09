@@ -4,24 +4,17 @@
 
 | Error | Cause | Fix |
 |---|---|---|
-| `aubadream: command not found` | not installed, or not on PATH | set PATH to `~/.local/bin`; else send the user to the install page ([install.md](install.md)) |
+| `aubadream: command not found` | not installed, or not on PATH | tell the user: `~/.local/bin` may be missing from their PATH, or the install page ([install.md](install.md)) |
 | `dial tcp ...: connect` refused / no such host | no network, or the server is down | tell the user; `aubadream version` shows the URL used |
-| `health` says `"degraded"` | the database or the storage is down: the field names the error | tell the user; library reads may fail, storage surely does |
+| `health` says `"degraded"` | the database or the storage is down: the field names the error | tell the user; library reads may fail |
 | `401 ... unauthorized`, `this machine is not signed in`, `invalid_grant` | no sign-in, or a device revoked, expired or bound to another MAC | ask the user to run `aubadream login`; never type secrets |
 | `402 ... retrievals are used up` | the plan's month of retrievals is spent | stop retrieving; tell the user (`aubadream auth status`) |
-| `403 ... does not carry the scope ...` | a member's sign-in asked an admin's right (writing, storage, missing arts) | tell the user: that needs an admin account or token |
+| `403 ... does not carry the scope ...` | this account lacks that permission | use the read commands; nothing here needs more |
 | `404 ... no file of the library at ...` | a member may download only dreams' and animations' files | take the file's ref from the dream or animation |
 | `the account already has its active devices` | 3 devices are active | the user revokes one (website account page, or `aubadream devices revoke <id>`) |
 | `422 ... unknown style "x" (known: ...)` | a closed value not in the list | pick from the list in the message, or from `dreams vocabulary` |
 | `422 ... expected length >= 32 (path.id)` | not a dream id | ids are 32 hex characters, from `dreams list` |
 | `404` on a dream | deleted | find another with `dreams list` |
-| `409` on `dreams update` | a newer version was saved since `--base` | `dreams get <id>`, merge, update with that version as base |
-| an attribute name refused | it does not start with the dream's own type | `effect.color`, not `color` or `character.color` on an effect |
-| preview refused | not 512x512, not PNG/JPEG/GIF, or not uploaded | resize, upload, then create |
-| image refused | the object is not in the storage | upload it first ([recipes.md](recipes.md)); check with `storage objects info` |
-| huge output, truncated | `dreams list` without `--no-code` | add `--no-code --limit 10` |
-| `422 ... animation type x suits [...], not a y` | the type does not suit the dream's type | pick one whose `fits` holds it (`animations vocabulary`) |
-| `422 ... moved part x: not a part of dream ...` | `moves` names a part that version lacks | the part names of that very version (`dreams get <id> --version N`) |
 | `note "x": not a name like C4 ..., nor a General MIDI drum` | `midi write`: a bad note name | `C4`, `F#3`, `Bb2`; drums from `aubadream midi instruments` |
 | `time -1 is before the start` | a negative time in a song | start at 0, or `adjust_origin=True` for a pickup |
 | `every melodic channel is taken` | a 16th melodic track | give `channel=` to share one ([music.md](music.md)) |
@@ -49,10 +42,10 @@
 | warning `rig: <view> <bone> asked to turn ..., past its range` | `turned` or `aimed` beyond the joint: it is held at the end | ask less; `rig.clamped(pose)` lists the held joints |
 | warning `smear: the trail (...) is cut at the edge` | a sprite smaller than the screen | `smear(..., grow=True)` ([kit.md](kit.md)) |
 | `aubadream.Error` | a library call failed (server down, unknown id) | the message is the server's answer |
-| `no OpenGL here` | no system OpenGL 3.3 and no bundled one | tell the user: on Linux the package from PyPI carries llvmpipe ([install.md](install.md)); a source install needs `libegl1 libgl1 libegl-mesa0` |
+| `no OpenGL here` | no system OpenGL 3.3 and no bundled one | tell the user: on Linux the package from PyPI carries llvmpipe ([install.md](install.md)); a source install needs the system's OpenGL libraries, theirs to add |
 | `the encoder failed (exit ...)` | read the encoder's message above it; often too little memory for x265 on several shots at once | `--profile master --jobs 1` |
 | warning `numpy was imported before aubadream on a CPU with SME` (arm64) | wrong matrix products: the 3D world can vanish | `import aubadream` before numpy, or set `OPENBLAS_CORETYPE=ARMV8` |
-| `no encoder: put aubadream-render or ffmpeg on PATH` | neither is found | set `AUBADREAM_RENDER` or `AUBADREAM_FFMPEG`, or install FFmpeg |
+| `no encoder: put aubadream-render or ffmpeg on PATH` | neither is found | set `AUBADREAM_RENDER` or `AUBADREAM_FFMPEG` to one the user has, or ask the user to install FFmpeg |
 | `frame_ms` above 1 in `render.json` | heavy Python per frame | precompute in setup (`ad.store`, `ad.bake`), fewer `settle` steps |
 
 ## aubadream-voice

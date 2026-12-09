@@ -6,16 +6,16 @@ The same shape as Windows 11: read [interfaces.md](interfaces.md) first.
 
 The same shape again (read the docstring first), in GNOME 50's terms: the
 black top bar, the Ubuntu Dock, the Activities overview and its search, the
-app grid, Quick Settings, the calendar menu, libadwaita windows. Its code
-loads two kits, its children: `claude/interface-ubuntu-26-icons/` (the
+app grid, Quick Settings, the calendar menu, libadwaita windows. It
+imports two kits, its children: `claude/interface-ubuntu-26-icons/` (the
 base, the Yaru theme, 197 Adwaita symbolic icons `GLYPHS`, 78 Yaru icons
 `APP_ICONS`) and `claude/interface-ubuntu-26-wallpapers/` (the traced
-raccoon wallpapers). Save them next to `dream.py` as `ubuntu_26_icons.py`
-and `ubuntu_26_wallpapers.py`, each downloaded and read
-like the dream ([recipes.md](recipes.md)).
+raccoon wallpapers). Its `from . import` lines name them
+`interface_ubuntu_26_icons` and `interface_ubuntu_26_wallpapers`: download
+each beside it ([recipes.md](recipes.md), "Its kits").
 
 ```python
-import dream as u
+from dreams import interface_ubuntu_26 as u
 
 os = u.OS(1920, 1080, theme="light", accent="orange")   # "dark"; 10 Yaru accents; scale = height / 1080
 os.wallpaper = "raccoon"                 # "raccoon-dark", "raccoons", "raccoon-plain", a picture
@@ -49,18 +49,18 @@ dark top panel (Applications menu, tasklist, pager, tray, battery, clock,
 the user's session menu), the launcher bar at the bottom, xfdesktop's
 icons and menu, xfwm4's frames (title bar with the window menu, shade,
 hide, maximize, close in any layout), xfce4-notifyd, the log out dialog.
-Its code loads two kits, its children: `claude/interface-fedora-xfce-45-icons/`
+It imports two kits, its children: `claude/interface-fedora-xfce-45-icons/`
 (the base, the themes Adwaita, Adwaita-dark, Greybird, Greybird-dark, the
 symbolic `GLYPHS`, 153 icons `APP_ICONS`: launchers, Settings Manager,
 menu categories, Adwaita folders) and `claude/interface-fedora-xfce-45-wallpapers/`
 (`fedora-45`, the default cleaned from a screenshot; `xfce-mouse`; two
-classics; colours and gradients in xfdesktop's styles). Save them next to
-`dream.py` as `fedora_xfce_45_icons.py` and `fedora_xfce_45_wallpapers.py`,
-each downloaded and read
-like the dream ([recipes.md](recipes.md)).
+classics; colours and gradients in xfdesktop's styles). Its `from . import` lines
+name them `interface_fedora_xfce_45_icons` and
+`interface_fedora_xfce_45_wallpapers`: download each beside it
+([recipes.md](recipes.md), "Its kits").
 
 ```python
-import dream as x
+from dreams import interface_fedora_xfce_45 as x
 
 os = x.OS(1920, 1080, theme="light")    # "dark", "Greybird", "Greybird-dark"; accent="teal"
 os.wallpaper = "fedora-45"; os.wallpaper_style = "zoomed"

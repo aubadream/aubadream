@@ -1,7 +1,6 @@
 # Rigged dreams: characters, animals, entities, objects
 
-Since 2026-12-03 the library's beings and objects are made to be
-animated: a dream with a `rig` (`aubadream dreams get <id>`: `rig.template`,
+The library's beings and objects are made to be animated: a dream with a `rig` (`aubadream dreams get <id>`: `rig.template`,
 `rig.views`, `rig.bones`, `rig.poses`) is a cut-out puppet, cut at every
 joint (a hand is a palm and its fingers), drawn in four views (front,
 three_quarter, side facing right, back), with alternate drawings (blinks,

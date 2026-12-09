@@ -4,7 +4,7 @@ description: Use this skill when planning, directing, making or judging motion d
 license: Proprietary. Free to use with Aubadream, see LICENSE at github.com/Aubadream/Aubadream
 compatibility: Films need Python 3.12+ with the aubadream package and OpenGL 3.3, set up as in aubadream-creator. Text recipes use fonts verified on Windows 11, with a fallback for other systems.
 metadata:
-  version: "0.4.0"
+  version: "1.1.0"
 ---
 
 # Aubadream motion: design and direction
@@ -113,7 +113,7 @@ took from it.
   never drifts without a reason.
 - Nothing moves words while they are read.
 - No round blob trees, no fast soft clouds, attached pieces centred;
-  fidelity to the user's art means tracing it.
+  fidelity to art the user owns means tracing it.
 - Never call your own work good: show it; the user judges.
 
 ## Validation loop

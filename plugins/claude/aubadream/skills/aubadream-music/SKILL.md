@@ -1,16 +1,16 @@
 ---
 name: aubadream-music
-description: Use this skill when the user wants music or sound effects written note by note and synthesized by code - a soundtrack, score, jingle, theme, sting, intro tune, beat, drum loop, ambience, whoosh, riser, impact, UI click, sound design synced to a film or animation, music under a voice-over, a MIDI file, or loudness (LUFS) fixes for such audio - even if they never name Aubadream. Claude composes the score itself as data (notes, chords, rhythm, form); the aubadream.audio package plays it with deterministic oscillators, envelopes and effects. No AI model and no prompt-to-music service is involved. Teaches theory, melody, rhythm, form, synthesis, mixing, delivery loudness and verification without ears. Not for speech or singing voices (aubadream-voice), drawing or character animation (aubadream-animation), motion design and titles (aubadream-motion), or Aubadream's library, film code and CLI (aubadream-creator).
+description: Use this skill when the user wants music or sound effects written note by note and synthesized by code - a soundtrack, score, jingle, theme, sting, intro tune, beat, drum loop, ambience, whoosh, riser, impact, UI click, sound design synced to a film or animation, music under a voice-over, a MIDI file, or loudness (LUFS) fixes for such audio - even if they never name Aubadream. Claude composes the score itself as data (notes, chords, rhythm, form); the aubadream.audio package plays it with deterministic oscillators, envelopes and effects. No generative audio model or service is called. Teaches theory, melody, rhythm, form, synthesis, mixing, delivery loudness and verification without ears. Not for speech or singing voices (aubadream-voice), drawing or character animation (aubadream-animation), motion design and titles (aubadream-motion), or Aubadream's library, film code and CLI (aubadream-creator).
 license: Proprietary. Free to use with Aubadream, see LICENSE at github.com/Aubadream/Aubadream
 compatibility: Python 3.12+ with the aubadream package (its aubadream.audio synthesizer and meters) and the aubadream CLI for MIDI (AUBADREAM_CLI). A GPU only to render a film. FFmpeg optional, to cross-check loudness and the MP4.
 metadata:
-  version: "0.2.2"
+  version: "1.1.0"
 ---
 
 # Aubadream music and sound
 
-No AI model makes this music: you write every note, and code turns the
-notes into sound. You cannot hear. You can still work well: write the music as **data**,
+No generative audio model or service is called: you write every note as
+a score, and a deterministic synthesizer turns the notes into sound. You cannot hear. You can still work well: write the music as **data**,
 turn it into sound with `aubadream.audio`, **measure** it, **look**
 at it, and let the user listen. Numbers show faults; only the user judges
 the music. Never say it sounds good.

@@ -25,7 +25,7 @@ python -m pydoc aubadream.shot     # the class Shot, field by field
 | `film.py` | `FILM = ad.film("g1", "g2", ...)`: the shots in order on the score (without it: every shot, sorted); `ad.transition(...)` between two names; also `width`, `height`, `fps`, `density`, `quality` ([video.md](video.md)) |
 | `shots/<name>.py` | one class named `Shot` each, no base class |
 | `dreams/__init__.py` | empty: makes `dreams` importable |
-| `dreams/<name>.py` | a library dream, downloaded, read and adapted: the film's own code ([recipes.md](recipes.md)); shots `from dreams import <name>` |
+| `dreams/<name>.py` | a library dream, downloaded, read and adapted: the film's own code ([recipes.md](recipes.md)); shots `from dreams import <name>`; its kits beside it |
 | `.aubadream/` | written by the package: cache, stills, sheets, renders, events. Never edit it |
 
 Shot names are file stems (`g1`, `intro`); the commands take them.
@@ -38,6 +38,13 @@ Shot names are file stems (`g1`, `intro`); the commands take them.
 bars and events. Names, parameters and your own GLSL: `aubadream-motion`,
 `references/transitions.md`. A build that renders one shot at a time must
 keep the whole film in `film.py`, or the transition is lost.
+
+## A library animation
+
+An animation's `code` is a shot written against its dream as a module
+named `dream` (`import dream`). In a film, its dream is one of
+`dreams/`: adapt the shot into `shots/<name>.py` and write
+`from dreams import <name> as dream` in place of `import dream`.
 
 ## A Shot
 

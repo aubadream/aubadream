@@ -13,8 +13,10 @@ named, bounded numbers; its parts (`character.face_oval`,
 drawings: change any number, blend two presets, drive a number per frame.
 
 1. Find it: `aubadream dreams parts --name character.body` (its dream id),
-   then fetch it as `body` ([recipes.md](recipes.md)). It reads each
-   child's code from the server on first use (or `<child>.py` next to it).
+   then download it as `body_kit` (`from dreams import body_kit as body`)
+   with its 21 kits beside it (`body_face`, `body_eye`...), each read and
+   adapted ([recipes.md](recipes.md), "Its kits"). Nothing in a film
+   fetches a kit's code at run time: if the module does, delete that code.
 2. A figure, front view, as polylines: `body.figure(face="oval",
    hair="bob-side-swept", cap="classic-six-panel", bottom="joggers",
    arm_left={"shoulder": 120, "elbow": 30}, eye_p={"open": 0.2},
@@ -63,7 +65,7 @@ layer that poses and animates without recompiling, from any view.
    dream also gives `glsl(preset, prefix)`, the part's GLSL alone, and
    `mix(a, b, t)` to blend two measured shapes.
 
-Measured 2026-12-04 against real adults (`aubadream.anatomy`), the
+Measured against real adults (`aubadream.anatomy`), the
 kit's everyman is off: hands ~36% too long, a chest ~45% too wide over
 too narrow shoulders, legs fused to knee height, arms melted into the
 torso, and a walk whose feet float and skate. Check any figure you build

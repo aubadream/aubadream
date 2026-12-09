@@ -1,9 +1,8 @@
 # Timing: transitions and on-screen text
 
-The owner, 2026-12-04: the transitions Claude made were too slow, "cela
-ne respecte pas les standards de l'audiovisuel"; its kinetic texts were
-at the limit of correct, "mais pas tous, et pas pour les bonnes
-raisons". The durations below are editing and motion design practice,
+Transitions a model makes tend to be too slow for audiovisual
+standards, and its kinetic texts only sometimes right, for the wrong
+reasons. The durations below are editing and motion design practice,
 converted to the score's frames (24 fps: one frame is 42 ms, a beat 10
 frames, a bar 40).
 

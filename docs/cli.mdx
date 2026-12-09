@@ -13,7 +13,7 @@ is 1.
 | `aubadream login` | sign this machine in ([how](sign-in.mdx)) |
 | `aubadream logout` | revoke and forget this machine's device |
 | `aubadream auth status` | who is signed in, the plan and what is left of it |
-| `aubadream health` | the server's health and version |
+| `aubadream health` | the server's health (`ok` for the database and the storage) and version |
 | `aubadream version` | this CLI's version and the server it talks to |
 | `aubadream update` | install the latest release ([how](install.mdx#update)) |
 
@@ -34,11 +34,12 @@ directory. No sign-in is needed.
 
 | Command | What |
 |---|---|
-| `aubadream dreams list` | find dreams |
+| `aubadream dreams list` | find dreams, by words (`--q`) and by classification |
 | `aubadream dreams get <id>` | retrieve one, with its code |
 | `aubadream dreams parts` | find parts across the library |
 | `aubadream dreams vocabulary` | the words dreams are classified with |
 | `aubadream animations list` | find animations |
+| `aubadream animations get <id>` | retrieve one, with its code |
 | `aubadream styles list` | the visual styles, each with its dreams in the library |
 
 More in [the library](library.mdx).

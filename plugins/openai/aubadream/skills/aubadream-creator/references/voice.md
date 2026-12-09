@@ -97,9 +97,10 @@ the line starts in the film.
 ## Library voices
 
 The library's `voice` dreams may hold a voice and its recordings: browse
-with `aubadream dreams list --type voice --no-code`, keep those with a
-`voice`, listen to their `audio` (`storage objects get <bucket> <key>
---out line.mp3`).
+with `aubadream dreams list --type voice --no-code` (cards carry no
+`voice`: keep those with `audio`), listen to their `audio`
+(`aubadream storage objects get '<bucket>' '<key>' --out audio/line.mp3`), then
+retrieve the one you choose.
 
 ```python
 d = ad.dream(id)                        # d.voice, d.audio [title, text, bucket, key]
@@ -110,12 +111,6 @@ ad.say("bɔ̃ʒuʁ", "out/line", voice=d.voice.name, voices=[d.voice])
 aubadream dreams get <id> --voice-out cast.json
 aubadream-voice say script.json --cast cast.json -o out/line     # "voice": its name
 ```
-
-To publish one ([dreams-publish.md](dreams-publish.md)): `voice` is the
-resolved profile, `aubadream-voice voices <name> --cast mine.json` (its
-only entry), so it never changes with a preset; each line as an MP3
-(`take.mp3()`, FFmpeg) listed in `audio` with its words in `text`; a type
-`voice` dream's code holds the voice and remakes the lines.
 
 ## Into the film
 
