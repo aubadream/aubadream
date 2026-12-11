@@ -2,9 +2,9 @@
 name: aubadream-creator
 description: Make animated videos with Aubadream - find classified visual styles and dreams on the Aubadream server to imitate, direct a whole film (beat sheet, voice, music, effects, mix), write it in Python with the aubadream package (shots on the score, frame(f) on the GPU), look at frames and render on the user's machine. Use whenever the user wants an animation, a video, a short film, a motion piece, an animated shot or loop, a style to copy, or mentions Aubadream, dreams, styles or the aubadream CLI, even if they never say "Aubadream". For the craft itself also load aubadream-motion, aubadream-animation, aubadream-music or aubadream-voice.
 license: Proprietary. Free to use with Aubadream, see LICENSE at github.com/Aubadream/Aubadream
-compatibility: Searching the library needs an Aubadream account, through the MCP connector (https://api.aubadream.com/mcp) or the aubadream CLI (aubadream login). Making films needs a shell with Python 3.12+, the aubadream package and OpenGL 3.3 (a GPU, or Mesa llvmpipe), installed by the user.
+compatibility: Searching the library needs an Aubadream account, through the MCP connector (https://api.aubadream.com/mcp) or the aubadream CLI (aubadream login). Making films needs a shell (or the local MCP server, aubadream mcp) with Python 3.12+, the aubadream package and OpenGL 3.3 (a GPU, or Mesa llvmpipe), installed by the user.
 metadata:
-  version: "1.1.0"
+  version: "1.2.1"
 ---
 
 # Aubadream creator
@@ -55,7 +55,7 @@ Copy this checklist and tick it as you go:
 | [references/cli.md](references/cli.md) | before any `aubadream` command: commands, flags, JSON answers, errors |
 | [references/install.md](references/install.md) | something of Aubadream is missing or old, or the user asks to install or update it: the install page, never you |
 | [references/library-gotchas.md](references/library-gotchas.md) | before any library, CLI or storage call: what goes wrong |
-| [references/mcp.md](references/mcp.md) | the agent has the MCP server connected instead of the CLI, or has no shell |
+| [references/mcp.md](references/mcp.md) | the agent has the MCP server connected instead of the CLI, or has no shell; the local one (`aubadream mcp`): [local-mcp.md](references/local-mcp.md) |
 | [references/library.md](references/library.md) | searching styles and dreams, choosing what to imitate; using a fetched dream: [library-reading.md](references/library-reading.md) |
 | [references/brief.md](references/brief.md) | pinning the brief down, planning variations |
 | [references/taste.md](references/taste.md) | **always.** planning or judging any film or shot: time |

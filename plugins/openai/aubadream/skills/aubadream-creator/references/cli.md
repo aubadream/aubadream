@@ -97,3 +97,9 @@ file.mid`, else stdout), `midi instruments`: [music.md](music.md).
 file a dream or an animation names (`preview`, `images`, a part's
 `image`, `audio`, `video`, `poster`, `sheet`): the `bucket` and `key`
 come from its JSON, the folder and file name from you.
+
+## The local MCP server
+
+`aubadream mcp` serves these commands, the film's Python and the voice as
+MCP tools over stdio, started by an agent's client, never by hand:
+[local-mcp.md](local-mcp.md).

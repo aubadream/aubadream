@@ -1,0 +1,29 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "aubadream",
+  "displayName": "Aubadream",
+  "version": "1.2.1",
+  "description": "Make animated videos by imitating a classified library: Aubadream's library over MCP, skills for film craft, animation, music and voice, and three agents.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "What does Aubadream's library have for a fox in a snowy forest?",
+    "Plan a 15 second animated intro with references to imitate.",
+    "Find idle animations in Aubadream I can copy for a character."
+  ],
+  "author": {
+    "name": "Aubadream",
+    "email": "contact@aubadream.com",
+    "url": "https://aubadream.com"
+  },
+  "homepage": "https://aubadream.com/resources/documentation",
+  "repository": "https://github.com/Aubadream/Aubadream",
+  "license": "Proprietary",
+  "keywords": [
+    "animation",
+    "video",
+    "motion-design",
+    "film",
+    "music",
+    "voice"
+  ]
+}
