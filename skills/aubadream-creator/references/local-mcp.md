@@ -6,12 +6,12 @@ It needs no shell: its tools run the Python, the renders and the voice. It
 is started by the agent's client, from either:
 
 - `aubadream mcp`, when the CLI is installed;
-- `uvx --from aubadream aubadream-mcp`, with nothing installed: PyPI's
+- `uvx aubadream-mcp`, with nothing installed: PyPI's
   package downloads the binaries of its own version once and runs the
   server with its own Python, which has the package.
 
 It signs in like the CLI: the user's `aubadream login` (through uvx:
-`uvx --from aubadream aubadream-mcp login`) or `AUBADREAM_TOKEN`. Never
+`uvx aubadream-mcp login`) or `AUBADREAM_TOKEN`. Never
 ask for a password.
 
 Start with `status`, then `guide`: without a path it lists the skills'

@@ -99,12 +99,12 @@ Their sources are in [`plugins/`](plugins).
   install first, with [uv](https://docs.astral.sh/uv/):
 
   ```sh
-  claude mcp add aubadream -- uvx --from aubadream aubadream-mcp
+  claude mcp add aubadream -- uvx aubadream-mcp
   ```
 
   With the command line installed: `claude mcp add aubadream -- aubadream mcp`.
-  Sign in once with `aubadream login` (through uv: `uvx --from aubadream
-  aubadream-mcp login`). [More](docs/mcp.mdx#local-server-stdio).
+  Sign in once with `aubadream login` (through uv: `uvx aubadream-mcp
+  login`). [More](docs/mcp.mdx#local-server-stdio).
 
 ## The skills
 

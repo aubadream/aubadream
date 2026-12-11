@@ -4,7 +4,7 @@ description: Use this skill when animating characters, creatures, objects or dra
 license: Proprietary. Free to use with Aubadream, see LICENSE at github.com/Aubadream/Aubadream
 compatibility: Needs the aubadream Python package (Python 3.12+, OpenGL 3.3); lip sync needs aubadream-voice. Used with the aubadream-creator skill.
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # Aubadream animation

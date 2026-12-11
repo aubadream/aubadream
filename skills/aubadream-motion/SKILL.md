@@ -4,7 +4,7 @@ description: Use this skill when planning, directing, making or judging motion d
 license: Proprietary. Free to use with Aubadream, see LICENSE at github.com/Aubadream/Aubadream
 compatibility: Films need Python 3.12+ with the aubadream package and OpenGL 3.3, set up as in aubadream-creator. Text recipes use fonts verified on Windows 11, with a fallback for other systems.
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # Aubadream motion: design and direction

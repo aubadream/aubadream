@@ -18,4 +18,4 @@ Aubadream's documentation, best read at <https://aubadream.com/resources/documen
 ## Reference
 
 - [CLI](cli.mdx) ([on the website](https://aubadream.com/resources/documentation/cli)): The aubadream command line.
-- [MCP](mcp.mdx) ([on the website](https://aubadream.com/resources/documentation/mcp)): The library over the Model Context Protocol.
+- [MCP](mcp.mdx) ([on the website](https://aubadream.com/resources/documentation/mcp)): The library over the Model Context Protocol, and the local server over stdio.

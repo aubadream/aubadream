@@ -120,7 +120,7 @@ With nothing installed, [uv](https://docs.astral.sh/uv/) runs it from PyPI.
 The first start downloads the programs of the same version, once:
 
 ```sh
-claude mcp add aubadream -- uvx --from aubadream aubadream-mcp
+claude mcp add aubadream -- uvx aubadream-mcp
 ```
 
 With the [command line](install.mdx) installed:
@@ -140,7 +140,7 @@ In a project's `.mcp.json`, or any client that starts stdio servers:
 ```
 
 It signs in like the command line: run `aubadream login` (through uv:
-`uvx --from aubadream aubadream-mcp login`) once in a terminal, or set
+`uvx aubadream-mcp login`) once in a terminal, or set
 `AUBADREAM_TOKEN` in the server's environment. Rendering needs OpenGL 3.3,
 and FFmpeg on macOS (on Windows the render program comes with it; on Linux,
 the package).

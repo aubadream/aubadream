@@ -4,7 +4,7 @@ description: Use this skill when the user wants music or sound effects written n
 license: Proprietary. Free to use with Aubadream, see LICENSE at github.com/Aubadream/Aubadream
 compatibility: Python 3.12+ with the aubadream package (its aubadream.audio synthesizer and meters) and the aubadream CLI for MIDI (AUBADREAM_CLI). A GPU only to render a film. FFmpeg optional, to cross-check loudness and the MP4.
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # Aubadream music and sound

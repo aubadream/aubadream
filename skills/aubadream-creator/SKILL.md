@@ -4,7 +4,7 @@ description: Make animated videos with Aubadream - find classified visual styles
 license: Proprietary. Free to use with Aubadream, see LICENSE at github.com/Aubadream/Aubadream
 compatibility: Searching the library needs an Aubadream account, through the MCP connector (https://api.aubadream.com/mcp) or the aubadream CLI (aubadream login). Making films needs a shell (or the local MCP server, aubadream mcp) with Python 3.12+, the aubadream package and OpenGL 3.3 (a GPU, or Mesa llvmpipe), installed by the user.
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # Aubadream creator
