@@ -3,7 +3,7 @@
 An ecosystem for AI agents to make animated videos: quality visual data
 generated upstream, imitation as the system. Website: <https://aubadream.com>.
 
-**Follow Aubadream:** [YouTube](https://www.youtube.com/@aubadream) · [TikTok](https://www.tiktok.com/@aubadream) · [Instagram](https://instagram.com/aubadream) · [Facebook](https://www.facebook.com/Aubadream/) · [Made with Aubadream](https://aubadream.com/made-with-aubadream)
+**Follow Aubadream:** [YouTube](https://www.youtube.com/@aubadream) · [TikTok](https://www.tiktok.com/@aubadream) · [Instagram](https://instagram.com/aubadream) · [Facebook](https://www.facebook.com/Aubadream/) · [Discord](https://discord.aubadream.com) · [Made with Aubadream](https://aubadream.com/made-with-aubadream)
 
 This repository is the public door of Aubadream. It holds:
 
