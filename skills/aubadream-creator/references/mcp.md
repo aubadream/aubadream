@@ -1,8 +1,14 @@
 # The MCP tools
 
+This is the remote connector. Tools named `film_still`, `run_python` or
+`guide` mean the local server instead: read [local-mcp.md](local-mcp.md),
+not this file.
+
 The server exposes MCP at `https://api.aubadream.com/mcp` (Streamable
 HTTP). Use it when you have no shell or no `aubadream` CLI (a chat app, a
-plugin on its own); with the CLI, prefer the CLI.
+plugin on its own); with the CLI, prefer the CLI. The local server
+(`aubadream mcp`, over stdio) has other tools, which write, run Python and
+render: [local-mcp.md](local-mcp.md).
 
 The client signs the user in: OAuth in the browser (a connector or a plugin
 does it when first used; the user approves on aubadream.com). Never ask

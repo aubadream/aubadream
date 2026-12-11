@@ -4,7 +4,7 @@ description: Use this skill when the user wants a synthetic voice written, made 
 license: Proprietary. Free to use with Aubadream, see LICENSE at github.com/Aubadream/Aubadream
 compatibility: Needs the aubadream-voice binary on PATH (or AUBADREAM_VOICE). Python snippets need Python 3.12+ with the aubadream package (numpy, scipy, opencv). FFmpeg optional, for pictures of a take. No server and no GPU to make a voice.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Aubadream voice

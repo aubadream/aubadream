@@ -92,6 +92,19 @@ Their sources are in [`plugins/`](plugins).
 - **MCP**: the library by Streamable HTTP, at
   `https://api.aubadream.com/mcp`, for an agent without a command line:
   [how to connect](docs/mcp.mdx), or <https://aubadream.com/resources/mcp>.
+- **The local MCP server**, over stdio, for an agent on your machine: the
+  whole of Aubadream as tools. It searches the library and downloads it where
+  the agent says, writes MIDI, speaks with the voice, runs the film's Python,
+  shows its frames, renders, and serves the skills as a guide. Nothing to
+  install first, with [uv](https://docs.astral.sh/uv/):
+
+  ```sh
+  claude mcp add aubadream -- uvx --from aubadream aubadream-mcp
+  ```
+
+  With the command line installed: `claude mcp add aubadream -- aubadream mcp`.
+  Sign in once with `aubadream login` (through uv: `uvx --from aubadream
+  aubadream-mcp login`). [More](docs/mcp.mdx#local-server-stdio).
 
 ## The skills
 

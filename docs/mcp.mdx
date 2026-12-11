@@ -3,7 +3,11 @@
 > Read this page on [aubadream.com](https://aubadream.com/resources/documentation/mcp).
 
 The library over the [Model Context Protocol](https://modelcontextprotocol.io),
-by Streamable HTTP:
+by Streamable HTTP, for any assistant. An agent on your own machine can
+have more: the [local server](#local-server-stdio), which also writes the
+files, runs the film's Python and renders.
+
+By Streamable HTTP:
 
 ```text
 https://api.aubadream.com/mcp
@@ -101,3 +105,42 @@ All of them only read. Administrators also see `list_missing_arts` and
 `missing_art`, what the library lacks.
 
 For anything else, use the [CLI](cli.mdx).
+
+## Local server (stdio)
+
+`aubadream mcp` serves the command line as MCP tools over stdio, for an
+agent on your machine: it searches the library and downloads dreams,
+parts and previews into the folders the agent names, writes MIDI, speaks
+with `aubadream-voice`, runs the film's Python (stills, contact sheets, the
+3D check, renders) and any Python script, and serves the skills as a
+guide, so an agent without them still knows the method. It speaks MCP
+2026-07-28 (stateless) and older versions.
+
+With nothing installed, [uv](https://docs.astral.sh/uv/) runs it from PyPI.
+The first start downloads the programs of the same version, once:
+
+```sh
+claude mcp add aubadream -- uvx --from aubadream aubadream-mcp
+```
+
+With the [command line](install.mdx) installed:
+
+```sh
+claude mcp add aubadream -- aubadream mcp
+```
+
+In a project's `.mcp.json`, or any client that starts stdio servers:
+
+```json
+{
+  "mcpServers": {
+    "aubadream": { "command": "uvx", "args": ["--from", "aubadream", "aubadream-mcp"] }
+  }
+}
+```
+
+It signs in like the command line: run `aubadream login` (through uv:
+`uvx --from aubadream aubadream-mcp login`) once in a terminal, or set
+`AUBADREAM_TOKEN` in the server's environment. Rendering needs OpenGL 3.3,
+and FFmpeg on macOS (on Windows the render program comes with it; on Linux,
+the package).
