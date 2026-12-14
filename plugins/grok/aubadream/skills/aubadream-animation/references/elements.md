@@ -24,7 +24,8 @@ if HIT <= f < HIT + 14:
             im.layer(self.puff.pose(600 + side * reach, 850 - 40 * i * t, scale=0.5 + 1.1 * t), k=1 - t)
 ```
 
-Paint a puff plate in `setup()`: a lumpy shape in the ground's colour,
+Many small puffs, sparks and drops: `ad.Points` ([strokes-blur.md](strokes-blur.md)).
+Or paint a puff plate in `setup()`: a lumpy shape in the ground's colour,
 lighter, with a flat shadow side; several variants, not one circle.
 Running feet: a small puff behind each push-off.
 

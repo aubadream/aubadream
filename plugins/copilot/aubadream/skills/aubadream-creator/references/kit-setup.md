@@ -8,7 +8,7 @@ H x W x 4 premultiplied (colour already multiplied by alpha), a mask H x W.
 
 | Verb | Does |
 |---|---|
-| `ad.cache(key, make)` | runs `make()` (an image or layer array), keeps it on disk under `.aubadream/cache/`, returns a `Plate`. Keyed by `key` and a fingerprint of the film's Python: changing the code repaints. Two shots using one key share one plate: name what is drawn (`"title-bg"`) |
+| `ad.cache(key, make)` | runs `make()` (an image or layer array), keeps it on disk under `.aubadream/cache/`, returns a `Plate`. Keyed by `key` and a fingerprint of what the shot being set up is drawn from (`film.py`, its file, every module it imports, the film's data): changing that code repaints, editing another shot or a module it never imports does not; the three newest paintings of a key stay on disk, older ones are deleted. Two shots using one key and the same modules share one plate: name what is drawn (`"title-bg"`) |
 | `ad.store(key, make)` | the same for any float32 array that is not a picture (a height map's data, baked positions) |
 | `Plate.of(array)` | an array as a plate, uncached |
 | `ad.piece(rgba)` | a dream's piece as its `draw_<part>(size)` returns it (straight RGBA uint8) made the kit's premultiplied layer: `ad.cache("hairs", lambda: ad.piece(hero.draw_hairs(900)))` |
@@ -54,7 +54,7 @@ Helpers (`aubadream.image`): `rgb`, `plate(color)` (a solid image),
 `alpha(layer)`, `opaque(layer)`. `aubadream.comp.blur(im, r)` and
 `grade(im, ...)` work on arrays here.
 
-Noise (`aubadream.noise`, numba): `fbm(scale=200, octaves=5, seed=0, t=0)`
+Noise (`aubadream.noise`, the engine's, on every core): `fbm(scale=200, octaves=5, seed=0, t=0)`
 (H x W, about 0..1) and `ridged(...)` (crests: lightning, veins, cracks).
 The same seed and `t` give the same field.
 
@@ -63,7 +63,10 @@ The same seed and `t` give the same field.
 | Verb | Does |
 |---|---|
 | `ad.kf(f, [(frame, value), ...], ease=linear)` | interpolates between keys; values may be tuples (`(x, y)`); the ease shapes every segment, `overshoot` passing each key |
+| `ad.tween(f, start, end, a=0, b=1, ease=snap)` | one move: `a` until `start`, eased to `b` at `end`; numbers or tuples |
 | eases | `linear`, `ease_in`, `ease_out`, `smooth`, `snap` (most of the move at once), `overshoot` |
+| `ad.bezier(x1, y1, x2, y2)` / `ad.spring(zeta=.55, cycles=1.5)` | a CSS cubic-bezier ease / a damped spring's ease (0.4 bouncy, 1 none) |
+| `ad.bezier(p0, p1, p2, p3, n=48)` | points along a curve (2 or more controls), for `ad.Strokes` and `Cel`; `at=u`: one point |
 | `ad.ons(f, k=2)` | the frame held k frames: animate on twos |
 | `ad.phase(f, period)` | 0..1 in a cycle (a walk, a flicker) |
 | `ad.SCORE` | `Score(bpm=144, beat=10, meter=4)`: `.bars(n)`, `.beats(n)` in frames, `.seconds(f)`, `.position(f)` (bar, beat, frame), `.on_beat(f)` |
@@ -80,7 +83,7 @@ bpm x beat / 60 must be whole. `ad.BAR` and the rest follow that score:
 |---|---|
 | `ad.settle(f, rest, step, warm=26)` | what forgets its past (a spring after a target, hair, a flag): restarts at rest 26 frames back and steps to f |
 | `ad.bake(key, n, start, step)` | what must remember (cloth, water): every state from 0 to n - 1, computed once and cached; index it with f |
-| `ad.spring(s, target, k=120, damping=10)` | one step of a damped spring (`ad.Spring`) |
+| `ad.spring(s, target, k=120, damping=10)` | one step of a damped spring (`ad.Spring`); for a known target, the ease above |
 | `matter.cloth_rest`, `cloth_step` | a hanging cloth (Verlet), for `bake` |
 | `matter.water_rest`, `drop`, `water_step` | a height-field water surface |
 | `matter.debris(f, at, x, y, n=40, ...)` | fragments thrown at frame `at`, closed form: positions at f |

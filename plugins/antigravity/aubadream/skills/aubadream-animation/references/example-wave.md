@@ -1,23 +1,25 @@
 # Worked example: she notices us and waves
 
-A complete 2-bar shot on the kit's mannequin (runs anywhere: no server).
-Save as `shots/hello.py` in a film folder, then `python -m aubadream look
-hello:0-80:4` and stills at 12, 22, 26, 58, 70.
+A complete 2-bar shot with a being of one soft skin (`aubadream.body`,
+[creator's soft-body.md](../../aubadream-creator/references/soft-body.md)):
+no joint, ring or seam in any drawing, nothing to download. Save as
+`shots/hello.py` in a film folder, then `python -m aubadream look
+hello:0-80:4` and stills at 14, 22, 26, 36, 70.
 
 ## Exposure sheet
 
 | Frames | Action | Principle |
 |---|---|---|
-| 0-8 | stand, breathing | moving hold |
-| 8-12 | eyes widen, brows up | eyes lead |
-| 12-18 | head lifts toward us | head follows, ease out |
-| 18-22 | knees dip, arm swings back | anticipation |
-| 22-26 | arm flies up past the pose | fast, ease in, overshoot |
-| 26-30 | back to the wave | settle |
-| 36, 42, 48, 54 | wave down, up, down, up: forearm, torso, head | counter motion |
+| 0-8 | stands, weight on one leg | hold |
+| 10 | eyes widen, brows up, mouth opens | eyes lead |
+| 8-18 | head lifts and turns to us | head follows, eased |
+| 18-22 | chest bends, arm swings back | anticipation |
+| 22-26 | arm flies up past the pose | fast, overshoot |
+| 26-30 | settles into the wave, smiles | settle |
+| 36, 42, 48, 54 | forearm out, in, out, in | counter motion |
 | 56-60 | blink | on twos |
-| 66-78 | arm falls, forearm and hand 3 f late | follow-through |
-| all | hair swings from the motion; one breath in 80 f | secondary |
+| 66-76 | arm falls back to rest | ease |
+| all | the hair swings from the motion | secondary |
 
 ## The shot
 
@@ -25,66 +27,77 @@ hello:0-80:4` and stills at 12, 22, 26, 58, 70.
 import math
 
 import aubadream as ad
-import aubadream.rig.mannequin as dream
+from aubadream import body
 
-FACE = {"eye_left": "wide", "eye_right": "wide", "eyebrow_left": "raised", "eyebrow_right": "raised"}
-BLINK = {56: "half", 58: "closed", 60: "half"}
+SIZE, GROUND, X = 1300, 1030, 960
+SHADOW = """float d = length((p - c) / vec2(150.0, 22.0));
+float a = 0.22 * smoothstep(1.0, 0.55, d);
+return vec4(0.0, 0.0, 0.0, a);"""
+
+
+def wall():
+    import numpy as np
+
+    back = np.empty((ad.H, ad.W, 3), np.float32)
+    back[:] = ad.rgb("#efe6d8")
+    back[GROUND - 40:] = ad.rgb("#d9cbb0")
+    return back
+
 
 class Shot:
     n = 2 * ad.BAR
     EVENTS: list[ad.Event] = [(8, "notice", {}), (26, "wave", {}), (66, "drop", {})]
 
     def setup(self) -> None:
-        r = self.rig = ad.Rig(dream, size=900, views=["three_quarter"])
-        self.ground = ad.Shader("return vec4(c * (p.y > 1000.0 ? 0.85 : 1.0), 1.0);", c="#efe6d8")
-        stand = r.pose("three_quarter.stand")
-        seen = stand.turned({"head": -6, "neck": -3}).swapped(FACE)
-        dip = seen.turned({"torso": 3, "head": 7, "arm_right_upper": 16, "arm_right_lower": -12,
-                           "leg_right_upper": -9, "leg_right_lower": 18, "leg_left_upper": -9, "leg_left_lower": 18})
-        up = r.pose("three_quarter.wave_up").swapped({"mouth": "smile"}).turned({"head": -6, "torso": -3})
-        down = r.pose("three_quarter.wave_down").swapped({"mouth": "smile"}).turned(
-            {"arm_right_lower": -8, "hand_right": -14, "head": 5, "torso": 3})
-        over = stand.lerp(up, 1.09)                    # an explicit overshoot key
-        end = stand.swapped({"mouth": "smile"})
-        # (frame, pose, ease of the segment that arrives there)
-        self.keys = [(0, stand, ad.linear), (8, stand, ad.linear), (12, stand.swapped(FACE), ad.linear),
-                     (18, seen, ad.ease_out), (22, dip, ad.smooth), (26, over, ad.ease_in), (30, up, ad.smooth),
-                     (36, down, ad.smooth), (42, up, ad.smooth), (48, down, ad.smooth), (54, up, ad.smooth),
-                     (66, up.turned({"head": 3}), ad.smooth), (74, end.turned({"head": 4}), ad.smooth),
-                     (78, end, ad.smooth)]
-        self.late = r.chain("arm_right_lower", "hand_right")
+        self.back = ad.cache("wall", wall)
+        build = body.Build()
+        sk = body.Skel(build)
+        kit = body.shirt(1) + body.trousers(2) + body.boots(3, .3) + body.hair(sk, "bob")
+        fig = kit.figure(build, body.Look(colors={"upper": "#c2452f"}))
 
-    def at(self, f: float) -> ad.Pose:
-        for (a, pa, _), (b, pb, ease) in zip(self.keys, self.keys[1:]):
-            if f < b:
-                return self.rig.key(f, [(a, pa), (b, pb)], ease)
-        return self.keys[-1][1]
+        stand = body.stand(sk, "R")
+        seen = body.stand(sk, "R")
+        seen.look(nod=-4, turn=8)
+        dip = body.stand(sk, "R")
+        dip.set("sh_R", flex=-25, abd=12).set("el_R", flex=35)
+        dip.spine(bend=6)
+        dip.look(nod=3)
 
-    def motion(self, f: int) -> tuple[ad.Pose, float]:
-        g = ad.ons(f, 2)
-        p = self.at(g)
-        if g >= 62:
-            p = p.take(self.at(g - 3), self.late)       # follow-through on the way down
-        b = math.sin(2 * math.pi * g / 80)             # one breath in 3.3 s
-        return p.turned({"shoulder_right": -2 * b, "shoulder_left": 2 * b, "torso": 1.2 * b, "head": -1.2 * b}), 0.0
+        def wave(elbow: float, out: float = 80.0) -> body.Pose:
+            p = body.stand(sk, "R")
+            p.set("sh_R", abd=out, twist=85).set("el_R", flex=elbow)  # twisted out: the forearm up
+            p.hand("R", "open")
+            p.look(tilt=-5)
+            return p
+
+        up, down, over = wave(100), wave(65), wave(90, 96)
+        line = body.Timeline(sk, [(0, stand), (8, stand), (18, seen), (22, dip), (26, over), (30, up), (36, down),
+                                  (42, up), (48, down), (54, up), (66, up), (76, stand), (80, stand)])
+
+        def pose(f: int) -> body.Resolved:
+            blink = body.track([(56, 0), (58, 1), (60, 0)], f) if 56 <= f <= 60 else 0.0
+            eyes, brows, mouth = ("wide", "raised", "o") if 10 <= f < 26 else ("open", "neutral", "smile")
+            if f < 10:
+                mouth = "rest"
+            return body.express(line.at(f), eyes=eyes, brows=brows, mouth=mouth, blink=blink)
+
+        sim = body.ChainSim(fig.chains)
+        drawn = body.frames(fig, pose, self.n, SIZE, lambda f: 15.0, step=2, chains=sim)
+        self.cels = [(ad.cache(f"wave{f}", lambda p=piece: ad.piece(p)), x, y)
+                     for f, (piece, x, y) in enumerate(drawn) if f % 2 == 0]
 
     def frame(self, f: int) -> ad.Screen:
-        p = self.rig.alive(f, self.motion, ("hello",), blinking=False)   # hair swings from the motion
-        shut = BLINK.get(ad.ons(f, 2))
-        if shut:
-            p = p.swapped({"eye_left": shut, "eye_right": shut})
-        return self.rig.draw(ad.Screen().layer(self.ground), p, x=960, y=1000, scale=1.0)
+        plate, x, y = self.cels[f // 2]
+        im = ad.Screen()
+        im.layer(self.back)
+        im.layer(ad.Shader(SHADOW, c=(float(X), float(GROUND))))
+        im.layer(plate.at(X - SIZE / 2 + x, GROUND - body.ground_px(SIZE) + y))
+        return im
 ```
 
-## What the checks showed
+## What to check
 
-- Joint steps of the waving hand: still, then 25, 24, 117, 288 px a
-  drawing into the overshoot, then 19 and less: slow out of the
-  anticipation, fast, settle.
-- Every drawing changes pixels (breath alone about 5000 of them).
-- The weakness to say to the user: the face is small at this scale; a
-  closer framing or a bigger character would carry the acting.
-
-Replace the mannequin by a library character, downloaded, read and adapted
-first (aubadream-creator, `references/recipes.md`; `from dreams import hero`):
-the same keys, its drawings.
+- A raised arm: nothing sticks out under it, the hand stays clear of the face.
+- Each hand has a thumb and four fingers, open while waving.
+- The weakness to say to the user: the face is plain at this size; a closer
+  framing or a painted face (`body.Look`) would carry the acting.

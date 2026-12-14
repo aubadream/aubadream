@@ -31,8 +31,9 @@ rectangles as much as to characters.
 
 ## Staggered cards
 
-Needs `tween.py`; `self.card` is a plate made in `setup()`. In both
-snippets the eases come from `aubadream.keys`, `spring` from `curves.py`.
+`self.card` is a plate made in `setup()`. In both snippets `tween` is
+`ad.tween`, `spring` is `ad.spring`, the other eases come from
+`aubadream.keys`.
 
 ```python
 # in frame(f): three cards, 3 frames apart, each passing and settling

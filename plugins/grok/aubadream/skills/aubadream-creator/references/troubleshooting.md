@@ -29,6 +29,7 @@
 | `has no film.py and no shots/*.py: run in the film's folder` | wrong directory | `cd` to the film's folder |
 | `film.py must define FILM = aubadream.film(...)` | `FILM` missing or of the wrong kind | `FILM = ad.film("g1", ...)` |
 | `ModuleNotFoundError: dreams` | `dreams/__init__.py` missing | create it, empty |
+| `cannot import name 'body' from 'aubadream'` | an older package | tell the user to update it: [install.md](install.md) |
 | `ModuleNotFoundError: aubadream` | not the film's venv, or not installed | activate the venv where the package is installed; none: [install.md](install.md) |
 | `<shot>: n = 70 is not whole bars of 40 frames (try 80)` | `n` not a multiple of the film's bar | `n = k * ad.BAR` (it follows the film's score) |
 | `<shot>: event 'x' at 90 is outside 0..79` / `needs a dict of data` | an `EVENTS` entry out of the shot, or without its dict | date it inside the shot; `{}` for no data |

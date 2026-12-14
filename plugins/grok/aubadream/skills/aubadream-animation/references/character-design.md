@@ -1,13 +1,15 @@
-# Designing a being on a rig, so it is not a puppet
+# Designing a being, so it is not a puppet
 
-The kit's rig templates and mannequin are a skeleton with adult human
-proportions, drawn as plain capsules. A model that copies them draws a
-wooden doll: thin stick legs, a small head, a ring at every joint, a face
+A being is a skeleton, muscles on its bones and **one soft skin**: no
+joint, ring, plate or seam shows, in any view, at any frame (how to build
+and pose one: aubadream-creator, `soft-body.md`). A model left alone draws
+a wooden doll: thin stick legs, a small head, a ring at every joint, a face
 made of loose circles. Design the being first; the skeleton follows it.
 
 ## Proportions before any drawing
 
-Count the being's height in heads, then move the template's joints:
+Count the being's height in heads, then set the body to it (`Build`: head,
+legs, torso, arms):
 
 | Being | Heads tall | Head and body |
 |---|---|---|
@@ -16,7 +18,7 @@ Count the being's height in heads, then move the template's joints:
 | cartoon adult | 5 to 6 | longer legs, shoulders wider than hips |
 | realistic adult | 7 to 7.5 | measured: `python -m aubadream.anatomy table` |
 
-"A little fox" is a cub: 3 heads, never the template's adult.
+"A little fox" is a cub: 3 heads, never an adult's frame.
 
 ## Silhouette
 
@@ -31,49 +33,17 @@ Count the being's height in heads, then move the template's joints:
   is a jagged stretch of that outline, never a separate circle laid on the
   face. Features sit inside it, symmetric about the face's axis.
 
-## Joints without rings
+## One skin
 
-Each piece stays round at its pivot (the rig's joint check wants it), but
-the child's end toward its parent is **not inked**, and is half a stroke
-narrower than the parent's end: the parent's line then draws the outer
-elbow, and no ring crosses the limb.
-
-```python
-import math
-import cairo
-from aubadream.ink import Cel
-
-def inked_open(cel: Cel, outline, pivot: tuple[float, float], radius: float, width: float) -> None:
-    """Ink the path `outline()` makes everywhere but in a disc at the pivot
-    shared with the parent: no ring at the joint."""
-    cel.ctx.save()
-    cel.ctx.new_path()
-    cel.ctx.rectangle(0, 0, SPACE, SPACE)
-    cel.ctx.new_sub_path()
-    cel.ctx.arc(pivot[0], pivot[1], radius + width, 0, 2 * math.pi)
-    cel.ctx.set_fill_rule(cairo.FILL_RULE_EVEN_ODD)
-    cel.ctx.clip()
-    cel.ctx.new_path()
-    outline()                       # adds the piece's closed path again
-    cel.ink(width, INK)
-    cel.ctx.restore()
-
-near = r0 - width / 2               # r0: the parent's radius at this joint
-limb(cel, joint, end, near, r1)     # your path: round at both ends
-cel.paint(FUR).shade(FUR_DARK, -6, -5)
-inked_open(cel, lambda: limb(cel, joint, end, near, r1), joint, near, width)
-```
-
-Use it on every piece that hangs from another: upper arm on the torso,
-forearm, paw, thigh, shin, foot, neck, tail pieces. The root (the torso)
-and the free tips are inked all round. Paws and the head follow the same
-rule where they meet their parent.
+- Every muscle and envelope joins the same smooth union: the outline is
+  drawn once, round the whole body, never round a limb's piece.
+- A style's marks (facets, stitches, hatching that turns) stay off the
+  joints: on one they read as two pieces.
+- Clothes wrap the body in the same union; widen a skirt or keep a hand
+  off it where skin shows through.
 
 ## Check before animating
 
-1. `python -m aubadream.rig check`: no open joint.
-2. `python -m aubadream.rig pose front.stand -o stand.png`, and a bent
-   pose (`front.wave_up`, `side.sit`): at full size, no ring, no plate, no
-   floating disc; the silhouette names the being.
-3. Building every view at a large size can exhaust memory: build only the
-   views you pose (`ad.Rig(dream, views=[...])`) at the size you show.
+At full size, standing and in a deeply bent pose (an arm raised, seated),
+front and profile: no ring, plate, seam or notch at a joint; the
+silhouette names the being.

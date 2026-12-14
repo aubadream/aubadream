@@ -1,13 +1,14 @@
 # The 3D check
 
-What a still does not show: a hand inside a torso, a back above the
-mattress, a camera inside a wall. Run it after each 3D shot and before
-showing a film; read every line.
+The 3D part of `check` ([look-render.md](look-render.md) has the rest): what a
+still does not show, a hand inside a torso, a back above the mattress, a
+camera inside a wall. Run it after each 3D shot and before showing a film;
+read every line.
 
 ```bash
 python -m aubadream check                  # every frame of every shot
 python -m aubadream check s03 s07:24-72    # those
-python -m aubadream check --step 4         # a quick pass: one frame in four
+python -m aubadream check --step 4         # a quick 3D pass: one frame in four
 ```
 
 About 0.1 s a frame for 40 moving solids; a scene that did not change is not

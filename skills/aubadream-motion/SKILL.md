@@ -4,7 +4,7 @@ description: Use this skill when planning, directing, making or judging motion d
 license: Proprietary. Free to use with Aubadream, see LICENSE at github.com/Aubadream/Aubadream
 compatibility: Films need Python 3.12+ with the aubadream package and OpenGL 3.3, set up as in aubadream-creator. Text recipes use fonts verified on Windows 11, with a fallback for other systems.
 metadata:
-  version: "1.2.1"
+  version: "1.6.1"
 ---
 
 # Aubadream motion: design and direction
@@ -53,7 +53,8 @@ took from it.
 |---|---|
 | camera | move to relate, follow or reveal; cut to change place; no drift |
 | between shots | hard cut on a bar, or `ad.transition` |
-| something new | every 1 to 2 s: an event a bar at least |
+| something new | every 1 to 2 s: an event a bar at least, one at a time |
+| per shot | one idea and one feeling, with air |
 | a move | 6 to 16 frames |
 | entrance / exit | `snap` 6 to 12 f / `ease_in` 4 to 8 f |
 | move on screen | `smooth` 8 to 14 f |
@@ -74,7 +75,7 @@ took from it.
 | [beat-sheets.md](references/beat-sheets.md) | **always.** writing the plan; 10, 30 and 60 s examples |
 | [composition.md](references/composition.md) | **always.** placing anything: focal point, grid, thirds, safe areas |
 | [typography.md](references/typography.md) | **always.** any word on screen: size, weight, line, pairing, contrast |
-| [text-drawing.md](references/text-drawing.md) | **always.** before the first line of text code: recipe and fonts |
+| [text-drawing.md](references/text-drawing.md) | **always.** before the first line of text code: `ad.type`, fonts |
 | [color.md](references/color.md) | choosing or grading colour |
 | [palettes.md](references/palettes.md) | needing hex values for a mood |
 | [easing.md](references/easing.md) | **always.** before keying any motion: which curve, how long |
@@ -94,7 +95,7 @@ took from it.
 | [flashing.md](references/flashing.md) | any hit, flash, strobe or alternating ground |
 | [styles.md](references/styles.md) | a named style, or choosing one |
 | [verify.md](references/verify.md) | **always.** before showing anything: how to check without watching |
-| [checks.md](references/checks.md) | running margins, squint, stillness, flash, contrast |
+| [checks.md](references/checks.md) | running `check`, squint, thirds, contrast |
 | [failures.md](references/failures.md) | **always.** the draft looks generic, or the user says "it feels..." |
 | [kit-traps.md](references/kit-traps.md) | **always.** the traps that break a first run |
 
@@ -121,7 +122,7 @@ took from it.
 1. `python -m aubadream info`: bars match the beat sheet.
 2. `look` every shot at 20 frame steps; open the PNG; name each change.
 3. Full size `still` of every text and key frame; read it.
-4. Run margins, squint, contrast, stillness and flash checks
+4. Run `check`, squint and contrast
    ([checks.md](references/checks.md)).
 5. Compare with [failures.md](references/failures.md). Fix the worst,
    go back to 2.

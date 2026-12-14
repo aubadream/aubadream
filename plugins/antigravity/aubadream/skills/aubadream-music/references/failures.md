@@ -31,13 +31,15 @@ Read this against your draft before handing anything over.
 |---|---|
 | bare sine beeps for every part | the recipes of [instruments.md](instruments.md): harmonics, a filter that moves, an envelope |
 | `np.sin(...)` cut with no envelope: clicks | `adsr` or `edges` on every voice; let `place` refuse |
+| a bell, chime, glockenspiel or celesta, in a cue or an effect | none by default: an ending is a rolled tonic chord; bells the user chose are declared in `sound/meant.json` ([instruments.md](instruments.md)) |
 | a naive saw or `np.sign` square up high | band-limited `saw`, `square` |
 | mono, everything centred | pan harmony, arpeggio, hats; one shared reverb |
 | reverb on kick and bass | send 0 for both |
 | normalised to 0 dBFS | loudness target, limiter, true peak at or under -1 dBTP |
 | `np.clip` or `tanh` on the mix to get loud | lower the loud stem, then limit gently |
 | music at full level under speech | `under`, 12 LU or more ([mixing.md](mixing.md)) |
-| a picture event with no sound | list `events.json`, give each name an effect or say why not |
+| a picture event with no sound | `spot.lay` takes them all: give the name a sound, or `None` to mean silent ([spotting.md](spotting.md)) |
+| a sound nobody can hear under the music | `python -m aubadream.audio verify out/mix.wav` |
 | a whoosh starting on the cut | its peak on the cut: start earlier |
 
 ## Process

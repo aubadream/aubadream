@@ -38,6 +38,11 @@ It prints `I:` (integrated, LUFS), `LRA:` and `Peak:` (true peak, dBFS).
 On the worked example it agreed with `lufs` and `true_peak` to 0.1. LRA
 means nothing under about a minute.
 
+## In the film
+
+Laid with `spot.lay`, every event is checked in the delivered mix
+([spotting.md](spotting.md)): `python -m aubadream.audio verify out/mix.wav`.
+
 ## Reading the results
 
 - Bars all within 1 LU: nothing builds. Add or remove parts, not gain.
@@ -46,3 +51,19 @@ means nothing under about a minute.
 - A stem within 1 LU of the mix: it is the mix. Intended only for a solo.
 - Then look: [pictures.md](pictures.md). Check the score itself before
   rendering: [score-checks.md](score-checks.md).
+
+## The validation loop
+
+Run `python sound/cue.py`, then pass all of these; any failure goes back
+to the score or the recipe:
+
+1. `check(...)` prints `no findings` (or each one is explained).
+2. Integrated loudness within 0.5 LU of the target; true peak at or under
+   -1.0 dBTP.
+3. Length equals the picture; first sample 0; last 50 ms under -50 dBFS.
+4. Per bar levels follow the section map (quiet bars quiet, climax up).
+5. `margin` for the melody is 0 dB or more in each bar where it plays.
+6. Piano roll: motif returns, roles in their own bands, a written ending.
+7. Spectrogram: no solid slab under 200 Hz, no unexplained vertical lines,
+   hits visible on their bar lines, tail fading to black.
+8. A film: `verify` lists no masked, missing or late sound.

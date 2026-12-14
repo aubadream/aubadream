@@ -19,7 +19,9 @@ curve and length, the sound's name for `EVENTS`.
 
 ## Counting rules
 
-- Events at least equal to bars; twice the bars where the film is lively.
+- Events at least equal to bars, one at a time.
+- One idea and one feeling a shot, with air: a shot that says two things
+  is two shots, or loses one (aubadream-creator, `taste.md`).
 - Beats fall every 10 frames: 0, 10, 20, 30. Bar lines every 40.
 - Hits on beats. Entries may start 2 to 3 frames early so they **land** on
   the beat.
@@ -58,7 +60,10 @@ e_end, 1 bar: name and call, one block of 3 words
   18   still to the last frame (22 f of the block: 32 f read)
 ```
 
-Count: 6 bars, 12 events. Longest move 12 frames.
+Count: 6 bars, 12 events, never two at once, one idea a shot. Longest move
+12 frames. Each name in brackets is an event of the shot, given its sound in
+the film's table (`aubadream-music`, spotting): date one event a hit and a
+keystroke ("thud x3" is three).
 
 ## Skeleton: 30 seconds (18 bars)
 
@@ -68,7 +73,7 @@ problem  bars 3-5    three escalating instances, 1 bar each
 turn     bar 6       one decisive gesture; a transition or a hard cut
 build    bars 7-12   the answer in 3 moves of 2 bars, each bigger
 breath   bar 13      near stillness; one tick
-payoff   bars 14-16  the climax, an event every 2 beats
+payoff   bars 14-16  the climax, the biggest events, still one at a time
 end      bars 17-18  claim, then name; still
 ```
 

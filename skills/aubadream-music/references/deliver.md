@@ -6,24 +6,12 @@ profiles: load the `aubadream-creator` skill.
 ## Hits from the film, never retyped
 
 Each shot declares `EVENTS = [(frame in the shot, "name", {params})]`.
-`python -m aubadream events` writes `.aubadream/events.json`; the sound
-reads it:
-
-```python
-import json
-from pathlib import Path
-
-found = json.loads(Path(".aubadream/events.json").read_text(encoding="utf-8"))
-clock = found["clock"]
-BARS = clock["frames"] // clock["bar"]
-HITS = [(e["frame"], e["name"]) for e in found["events"]]
-print(BARS, "bars,", clock["frames"] / clock["fps"], "s", HITS)
-```
-
-Pass `HITS` to `studio.produce(hits=)`, renaming each event to a sound
-(whoosh, riser, impact, click, pop). An unmapped name is a change on screen
-without sound: it is printed. When the picture moves, rerun `events`, then
-the sound.
+`python -m aubadream events` writes `.aubadream/events.json`; `spot.lay`
+reads it, gives every name its sound and stops on one it does not know:
+[spotting.md](spotting.md), with the whole mix script. A short cue with a
+sting or two can pass `studio.produce(hits=[(frame, "impact")])` instead.
+One or the other: effects in the cue and in `spot.lay` sound twice.
+When the picture moves, rerun `events`, then the sound.
 
 ## Laying the sound under the picture
 
@@ -34,10 +22,10 @@ python -m aubadream render --audio out/cue.wav -o out/film.mp4
 ffmpeg -hide_banner -nostats -i out/film.mp4 -af ebur128=peak=true -f null - 2>&1 | tail -13
 ```
 
-`--audio` lays the file under a `preview` or `master` render as AAC,
-48 kHz stereo, and cuts it at the video's end: the mix must be exactly
-`clock frames / fps` long (2000 samples a frame) and already faded. Ask
-the user before the long `master` render. Check the MP4 itself with the
+`--audio` lays the file under a `preview` render as AAC, 48 kHz stereo,
+and cuts it at the video's end: the mix must be exactly `clock frames /
+fps` long (`48000 / fps` samples a frame: 2000 at 24 fps) and already faded. Ask the user before
+the long delivery, `python -m aubadream master --audio out/cue.wav`. Check the MP4 itself with the
 last command: lossy encoding moves peaks; if it reads above -1 dBTP, mix
 with a lower ceiling. Without FFmpeg, say the MP4's level was not
 measured.

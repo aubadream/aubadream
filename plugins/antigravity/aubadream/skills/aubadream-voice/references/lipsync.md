@@ -15,7 +15,7 @@ round before the "u" arrives). Prefer them to a phoneme table.
 
 ## Timing
 
-- Lead the sound by **1 to 2 frames**: read the track at `(f + lead) / 24`.
+- Lead the sound by **1 to 2 frames**: read the track at `(f + lead) / ad.FPS` (the film's frame rate, 24 by default).
   Real lips often move before the voice (about 100-300 ms; Chandrasekaran
   et al. 2009, pubmed.ncbi.nlm.nih.gov/19609344, though others find the lead
   varies); animators commonly advance mouths a frame or two.

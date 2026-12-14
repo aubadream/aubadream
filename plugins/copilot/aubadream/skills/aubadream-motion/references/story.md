@@ -61,8 +61,10 @@ moves and text stay the same in frames.
 
 ## Time inside the shape
 
-- Something new every 1 to 2 seconds: at least one event a bar, two in the
-  lively parts (aubadream-creator, `references/taste.md`).
+- Something new every 1 to 2 seconds: at least one event a bar, one at a
+  time (aubadream-creator, `references/taste.md`).
+- One idea and one feeling a shot, with air: a new fact, caption and effect
+  every few seconds is a slideshow, not a film.
 - That is a rule about the **film**. It never stretches a transition or a
   title: those keep their standard length
   (aubadream-creator, `references/timing.md`) and the shot gets shorter.

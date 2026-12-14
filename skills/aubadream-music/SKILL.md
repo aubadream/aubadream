@@ -4,7 +4,7 @@ description: Use this skill when the user wants music or sound effects written n
 license: Proprietary. Free to use with Aubadream, see LICENSE at github.com/Aubadream/Aubadream
 compatibility: Python 3.12+ with the aubadream package (its aubadream.audio synthesizer and meters) and the aubadream CLI for MIDI (AUBADREAM_CLI). A GPU only to render a film. FFmpeg optional, to cross-check loudness and the MP4.
 metadata:
-  version: "1.2.1"
+  version: "1.4.1"
 ---
 
 # Aubadream music and sound
@@ -15,10 +15,10 @@ turn it into sound with `aubadream.audio`, **measure** it, **look**
 at it, and let the user listen. Numbers show faults; only the user judges
 the music. Never say it sounds good.
 
-`ad.Midi` writes a score only (MIDI holds no sound). The sound is made
-by `aubadream.audio` (synth, effects, meters, pictures): 48 kHz stereo, a WAV, laid under the render with
-`python -m aubadream render --audio`. The server holds assets; sound is
-made on this machine.
+`ad.Midi` writes a score only (MIDI holds no sound); `ad.read_midi` reads
+one back. `aubadream.audio` makes the sound (synth, effects, meters,
+pictures): 48 kHz stereo, a WAV, laid under the render with
+`python -m aubadream render --audio`, on this machine.
 
 ## This file is only the door
 
@@ -36,17 +36,16 @@ Copy and tick:
 - [ ] 1. Ask or read: length, mood, where it plays, picture events, voice or not
 - [ ] 2. Clock: bars on the score (10 s = 240 frames = 6 bars); events from `python -m aubadream events`
 - [ ] 3. Plan on paper: section map, chord per bar, one change named per bar, the hit list, the ending
-- [ ] 4. Write the score as data (`cue.py`): motif first, then bass, harmony, drums
-- [ ] 5. `studio.produce(SONG, studio.Cue(...), hits=[...], out="out")` ([references/synth.md](references/synth.md)): checks, synthesis, effects on their frames, mix, master
+- [ ] 4. Write the score as data (`cue.py`): motif first, then bass, harmony, drums; a `.mid` file already written is played by `play.play_midi` ([references/midi-play.md](references/midi-play.md))
+- [ ] 5. `studio.produce(SONG, studio.Cue(...), out="out")` ([references/synth.md](references/synth.md)): checks, synthesis, mix, master. Effects: `hits=[...]` only for a cue with no film, whose stings are laid once, here; a film's are step 8's
 - [ ] 6. Read its findings: fix every one or keep it on purpose
 - [ ] 7. Read its figures; open `out/roll.png` and `out/spectrum.png`; fix; repeat from 4 until the validation loop passes
-- [ ] 8. Deliver: WAV, `.mid`, the film with `--audio`; measure the MP4
-- [ ] 9. Report the figures, what you could not check, and ask the user to listen
+- [ ] 8. A film: lay its effects once, with `spot.lay` (never also `hits=` in step 5), mix, then `python -m aubadream.audio verify` ([references/spotting.md](references/spotting.md))
+- [ ] 9. Deliver: WAV, `.mid`, the film with `--audio`; measure the MP4
+- [ ] 10. Report the figures, what you could not check, and ask the user to listen
 
-Start from the worked 10 s cue
-([references/example-score.md](references/example-score.md), then
-[references/example-mix.md](references/example-mix.md)): copy its shape,
-write your own notes.
+Start from the worked 10 s cue ([example-score.md](references/example-score.md),
+then [example-mix.md](references/example-mix.md)): copy its shape, write your own notes.
 
 ## Defaults (change them only for a reason)
 
@@ -73,10 +72,12 @@ write your own notes.
 | [references/form.md](references/form.md) | **always.** the cue's length is known: sections, hits, endings, another tempo |
 | [references/arrangement.md](references/arrangement.md) | choosing instruments, registers, layers |
 | [references/synth.md](references/synth.md) | **always.** first code: the package's modules, the score as data, a voice of your own |
-| [references/instruments.md](references/instruments.md) | a pitched sound: keys, pluck, pad, bass, bell, lead |
+| [references/instruments.md](references/instruments.md) | a pitched sound: keys, piano, harp, choir, orchestra, pad, bass, lead |
+| [references/midi-play.md](references/midi-play.md) | playing a `.mid` file: `read_midi`, `play_midi`, casting, the film's clock |
 | [references/drums.md](references/drums.md) | percussion sounds |
 | [references/effects.md](references/effects.md) | reverb, delay, ducking, limiter, the chain's order |
-| [references/sfx.md](references/sfx.md) | any sound effect or a hit on a picture frame |
+| [references/spotting.md](references/spotting.md) | **always** for a film: its events given sounds, the mix, the listening board, `verify` |
+| [references/sfx.md](references/sfx.md) | the motion-design marks: whoosh, riser, impact, click, pop |
 | [references/mixing.md](references/mixing.md) | balance, panning, EQ, a part you cannot "see", music under a voice |
 | [references/loudness.md](references/loudness.md) | delivery targets and the master |
 | [references/verify.md](references/verify.md) | **always.** measuring levels, peaks, stems, masking |
@@ -105,23 +106,11 @@ references/music.md; `music` dreams in references/music-dreams.md),
   1 to 2 seconds.
 - Sound may trail its picture slightly, never lead it by more than a
   frame. Whooshes peak on the moment; risers end on it.
-- Normalising to full scale is not mastering. Hit a LUFS target.
+- Full scale is not mastering. Hit a LUFS target.
 
 ## Validation loop
 
-Run `python sound/cue.py`, then pass all of these; any failure goes back
-to the score or the recipe:
-
-1. `check(...)` prints `no findings` (or each one is explained).
-2. Integrated loudness within 0.5 LU of the target; true peak at or under
-   -1.0 dBTP.
-3. Length equals the picture; first sample 0; last 50 ms under -50 dBFS.
-4. Per bar levels follow the section map (quiet bars quiet, climax up).
-5. `margin` for the melody is 0 dB or more in each bar where it plays.
-6. Piano roll: motif returns, roles in their own bands, a written ending.
-7. Spectrogram: no solid slab under 200 Hz, no unexplained vertical lines,
-   hits visible on their bar lines, tail fading to black.
-8. Every `events.json` name has its sound at its frame.
-
-Then report: file paths, length in frames and seconds, loudness and true
-peak, what you changed, and "please listen": the verdict is the user's.
+Pass every line of the loop at the end of
+[references/verify.md](references/verify.md); any failure goes back to the
+score or the recipe. Then report paths, length, loudness, true peak, what
+you changed, and "please listen": the verdict is the user's.

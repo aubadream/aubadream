@@ -7,6 +7,25 @@ synthesizer or a DAW: MIDI holds no sound. The sound itself is made with
 `aubadream.audio` (`studio.produce`: synth, effects, mix, master,
 measures): load the `aubadream-music` skill.
 
+A `.mid` file (yours, or one you were given) is read and played in Python,
+no CLI: `ad.read_midi(path)` gives a `MidiScore` (notes in beats, tempo map,
+`seconds(beat)`), and `aubadream.audio.play` plays it with the package's own
+instruments (piano, harp, choir, timpani, the orchestra's winds, brass and
+strings), picking the instrument from each track's name or program:
+
+```python
+from aubadream.audio import master, play
+mix = play.play_midi("music.mid", samples=frames * 48000 // ad.FPS,
+                     tempo=lambda beat: beat * ad.BEAT / ad.FPS)   # on the film's clock
+final = master.master(mix)          # play_midi's mix is not mastered
+```
+
+`tempo` (beats to seconds) puts the notes on the film's frames; leave it out
+to follow the file's own tempo. `transpose=` and `override=` fix a track's
+range or instrument; `render_midi` stops before the hall. All of it, and its
+limits (harp glissandi read as piano, no pitch bend or pan): the
+`aubadream-music` skill, `references/midi-play.md`.
+
 ## In Python
 
 ```python

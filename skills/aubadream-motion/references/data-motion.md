@@ -45,32 +45,32 @@ for i, value in enumerate((18, 27, 41, 76)):
     h = tween(f, 2 + 3 * i, 14 + 3 * i, 0.0, value / 80)
     if h > 0:
         im.layer(self.bar.pose(x, 900, sy=h, pivot=(0.0, 1.0)))
-        self.number(im, round(h * 80), x + 110, 900 - h * 560 - 28)
+        self.number(im, f, round(h * 80), x + 110, 900 - h * 560 - 28)
 ```
 
 ## Numbers that do not jitter
 
-One plate per digit, each centred in a fixed cell.
+One `ad.type` text per digit, each centred in a fixed cell.
 
 ```python
 # in setup()
-self.digits = {d: ad.cache(f"num-{d}", lambda d=d: glyph(d, 120, INK, "Bahnschrift")) for d in "0123456789"}
-self.dw = {d: layout(d, 120, 0.0, "Bahnschrift")[1] for d in "0123456789"}
-self.cell = max(self.dw.values())
+style = dict(enter="cut", family="Bahnschrift", color=INK, hud=False, valign="baseline")
+self.digits = {d: ad.type.text(d, 120, **style) for d in "0123456789"}
+self.cell = max(t.box.w for t in self.digits.values())
 ```
 
 ```python
 # a method of the shot: value centred on cx, standing on base
-def number(self, im, value, cx, base):
+def number(self, im, f, value, cx, base):
     s = str(value)
     x = cx - len(s) * self.cell / 2
     for d in s:
-        im.layer(self.digits[d].at(x + (self.cell - self.dw[d]) / 2 - 30, base - 120))
+        self.digits[d].draw(im, f, dx=x + self.cell / 2 - ad.W / 2, dy=base - ad.H / 2)
         x += self.cell
 ```
 
-(30 is `120 // 4`, the pad of `glyph`.) Round to the precision you will
-hold: `9,8` flickering decimals cannot be read.
+Round to the precision you will hold: `9,8` flickering decimals cannot be
+read.
 
 ## Shapes of change
 

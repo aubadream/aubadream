@@ -47,8 +47,8 @@ return ad.finish(im, f, **flash(f, 10, frames=3, k=0.35, color="#ffd9a0"))
 
 ## Check every film that has hits
 
-Run the flash screen of [checks.md](checks.md) on the whole film and report
-its number. It is a screening aid, not a certified test; if the film will
+Run `python -m aubadream check` ([checks.md](checks.md)) and report what
+it says. It is a screening aid, not a certified test; if the film will
 be broadcast or the user needs compliance, say it still needs a dedicated
 analyser. If a user asks for more strobing than the limit, tell them the
 risk and do not deliver it silently.

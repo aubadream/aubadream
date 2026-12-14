@@ -1,5 +1,8 @@
 # Birds, fish, tails
 
+Draw the animal as **one soft skin** (a smooth union of its bones,
+[quadruped-skin.md](quadruped-skin.md)), never as parts laid over each other.
+
 ## Bird flight
 
 - A wing folds in three: upper arm, forearm, hand (the long feathers). The

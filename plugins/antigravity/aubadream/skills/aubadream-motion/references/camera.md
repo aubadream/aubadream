@@ -1,5 +1,9 @@
 # Camera language
 
+In a flat shot the camera is `ad.View` (`aubadream-creator`,
+`references/view.md`): the same language, `ad.path` between two views. The
+9:16 window (`tall`) is the exception: it never moves.
+
 Do not forbid camera moves: make them well. Two
 framings of one room cut one after the other, where one camera should pull
 out, is the mistake; so is a camera that floats for no reason.

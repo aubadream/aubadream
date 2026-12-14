@@ -23,22 +23,18 @@ comes from the content, then rounds to the bar.
 | Transition | Seconds | Frames |
 |---|---|---|
 | cut | 0 | 0 |
-| fast: whip pan, zoom, glitch, flash, quick match cut | 0.15 to 0.4 | 4 to 10 |
+| fast: whip pan, zoom, glitch, quick match cut | 0.15 to 0.4 | 4 to 10 |
 | designed: slats, fold, jigsaw, burst, wave, pull-out | 0.25 to 1 | 6 to 24 (the change itself) |
-| cross dissolve | 0.5 to 1.5 | 12 to 36 |
-| dip to black or white | 0.5 to 1.5, at most 2 | 12 to 36, at most 48 |
 
 - **The cut is the norm.** A transition is a choice: fast ones for
-  energy (music, short video, gaming, comedy); a dissolve for a slight
-  shift in time or a quieter mood; a dip for the end of a sequence, a new
-  place, a large ellipsis.
-- **6 to 24 frames by default.** Over 24 needs a reason (a dissolve in a
-  slow, emotional piece); over 36 is wrong except a dip that ends a
-  sequence.
+  energy (music, short video, gaming, comedy), designed ones for a new
+  place or the end of a sequence.
+- **No flash, cross dissolve or dip to black or white**: the user reads
+  them as the cheap way, `check` faults them and `master` refuses the film.
+  Only a brief that asks for one has it (`meant` in the shot).
+- **6 to 24 frames by default.** Over 24 needs a reason.
 - **Land it on the beat with a sound** (a whoosh, a hit, a cut in the
   voice): a short transition synchronised hits harder than a long one.
-- **A dissolve between two busy shots under 12 frames flickers**: cut
-  instead, or give it 12 or more.
 - **A transition as an animation is one bar** (40 frames): A on frame 0,
   already moving, at most 4 frames; the change in 8 to 24 frames; B
   lands and settles in 6 to 12; B readable to the end. Never two bars,
@@ -46,6 +42,7 @@ comes from the content, then rounds to the bar.
 
 ## Text on screen
 
+`ad.type` ([type.md](type.md)) refuses a text up too briefly to be read.
 Reading runs at 150 to 200 words a minute (2.5 to 3.3 words a second);
 the time on screen adds the entry and the exit.
 

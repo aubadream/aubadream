@@ -9,7 +9,7 @@
 | low warmth: cello, left hand | C3-B3 | 131-247 | fifths, octaves, thirds from Bb2 up |
 | harmony: pad, keys, strings | E3-G4 | 165-392 | 3 or 4 notes |
 | melody | C4-C6 | 262-1047 | above the harmony, alone in its space |
-| sparkle: bells, pluck top | C5-C7 | 523-2093 | sparse, quiet |
+| sparkle: pluck top | C5-C7 | 523-2093 | sparse, quiet; no bells unless declared |
 | air: hats, noise, shimmer | | > 5000 | rhythm and size |
 
 ## Palettes by mood
@@ -21,9 +21,9 @@
 | epic, heroic | soft brass (octaves) | strings, `pad` | sub + long notes | toms, big downbeats |
 | tender | `keys`, alone | warm `pad` | long notes | none, or side stick |
 | tense | short repeated cell | cluster high, pedal low | pulse on eighths | heartbeat, ticks |
-| tech, interface | `bell`, `pluck` | thin `pad` | `sweep` bass | sixteenth hats, clicks |
+| tech, interface | `pluck` | thin `pad` | `sweep` bass | sixteenth hats, clicks |
 | lounge, sly | `lead` muted | `keys` with 7ths | walking quarters | brushes, ride, swung |
-| dreamlike | `bell` | long `pad`, whole tone or Lydian | drone | none |
+| dreamlike | soft `keys`, high and sparse | long `pad`, whole tone or Lydian | drone | none |
 
 ## Layering over time
 
@@ -33,8 +33,8 @@
   one effect. Everything else is bed.
 - When a new layer enters, another may leave. Subtraction (drums out for
   a bar) is the cheapest climax setup.
-- Call and answer between instruments: lead states, bells reply in the
-  gap.
+- Call and answer between instruments: lead states, the pluck replies in
+  the gap.
 - Doubling: an octave up adds brightness, an octave down weight, a third
   or sixth sweetness. Doubling the same note on the same voice only adds
   level.

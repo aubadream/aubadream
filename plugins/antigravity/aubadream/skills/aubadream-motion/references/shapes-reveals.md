@@ -34,7 +34,9 @@ meaning; anything else, cut.
 There is **no per-frame mask**. Four ways, in order of preference:
 
 1. **A floor**: something rising from behind a line, hidden by a plate of
-   the ground's flat colour laid over it (below). Flat grounds only.
+   the ground's flat colour laid over it (below). Flat grounds only. Words
+   need no floor: `ad.type`'s `enter="rise"` rises them from behind their
+   baseline.
 2. **Clip in the shader**: multiply the shader's alpha by a test on `p`.
 3. **Slats**: cut a painting into strips in `setup()` and bring each in
    ([transitions.md](transitions.md)).
@@ -43,18 +45,31 @@ There is **no per-frame mask**. Four ways, in order of preference:
 
 ## Rise from behind a line
 
+Words:
+
+```python
+# in setup(): rises from behind its baseline on frame 2, over 10 frames
+self.word = ad.type.text("RISE UP", 150, color=INK, at=(960, 620), on=(2, None))
+```
+
+```python
+# in frame(f)
+return self.word.draw(im, f)
+```
+
+A picture, behind a floor:
+
 ```python
 # in setup(): FLOOR is the line's y; the floor is the ground's own colour
 self.ground = ad.cache("rise-ground", lambda: plate(GROUND))
-self.word = ad.cache("rise-word", lambda: glyph("RISE UP", 150, INK))
-self.x = (ad.W - layout("RISE UP", 150)[1]) / 2 - 150 // 4
+self.thing = ad.cache("rise-thing", lambda: thing())     # H x W x 4, your painting
 self.floor = ad.cache("rise-floor", lambda: layer_of(GROUND, np.ones((ad.H - FLOOR, ad.W), np.float32)))
 ```
 
 ```python
 # in frame(f)
 im = over(self.ground)
-im.layer(self.word.at(self.x, FLOOR - 30 - 150 + tween(f, 2, 12, 190.0, 0.0)))
+im.layer(self.thing.at(760, FLOOR - 320 + tween(f, 2, 12, 330.0, 0.0)))
 im.layer(self.floor.at(0, FLOOR))
 ```
 

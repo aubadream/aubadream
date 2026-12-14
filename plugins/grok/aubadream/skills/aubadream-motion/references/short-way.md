@@ -29,7 +29,8 @@ many frames, from where, with which ease. A line that says "appears",
 
 ## Check
 
-`look` every frame of each entrance, hand-over and ending
-(`look s2:0-16:1`). If one frame is empty, white or black without a reason,
+`python -m aubadream check` finds flashes to white, fades, dissolves and a bare
+end card, and `master` refuses them. It does not see a pop or a swap: `look`
+every frame of each entrance, hand-over and ending (`look s2:0-16:1`). If one frame is empty, white or black without a reason,
 or a thing exists in one frame and not in the one before with no gesture,
 it is the cheap way: redo it.

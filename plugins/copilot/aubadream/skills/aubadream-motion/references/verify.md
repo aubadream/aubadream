@@ -16,7 +16,7 @@ in the film's folder.
 | 4 transitions and cuts | `look <shot>:<n-8>-<n>:2 <next>:0-8:2` | no hole, no edge, the eye knows where to go |
 | 5 text holds | `look <shot>:14,24,34 --width 960` | words identical and still across the hold |
 | 6 whole film | `python -m aubadream look` | one film: same palette, margins, grade |
-| 7 measures | [checks.md](checks.md) | margins, grey, squint, stillness, flashing, contrast |
+| 7 measures | [checks.md](checks.md) | `check` (flashes, dead stretches, margins), grey, squint, contrast |
 
 ## How to read a still
 

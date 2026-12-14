@@ -27,7 +27,9 @@ about 5: for a social feed keep every word at 54 px or more.
 - Titles: 1 to 4 words a line, at most 2 lines. Sentences: at most 32 to
   42 characters a line, 2 lines (Netflix subtitles: 42,
   partnerhelp.netflixstudios.com "Timed Text Style Guide").
-- Reading speed at most 17 to 20 characters a second (same guide).
+- Reading speed at most 17 to 20 characters a second (same guide) and 3
+  words a second (BBC and EBU subtitling guides). A caption is up 5/6 s at
+  least.
 - Break by sense ("Ideas / don't wait", never "Ideas don't / wait"). No
   single short word alone on the last line.
 - A text box is never wider than 1400 px unless it is one giant word.
@@ -80,7 +82,8 @@ a bug.
 
 ## Placement
 
-Inside x 96..1824, y 54..1026 at least; a baseline on a repeated height
+Inside x 96..1824, y 54..1026 at least (9:16: clear of the apps, 14 % top,
+25 % bottom, 6 % left, 12 % right; `ad.type` holds both); a repeated baseline
 across shots. Text never covers a face or the focal point. Measure the line
 before placing it: never guess a width.
 

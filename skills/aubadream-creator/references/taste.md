@@ -6,6 +6,17 @@ good, at least every one to two seconds, the whole film long. A model
 makes slow, pretty, empty shots; that is the failure, however good each
 frame looks.
 
+## The limit: one idea and one feeling at a time
+
+Time never means more things at once, or more to take in. A shot says
+**one idea** and makes the viewer feel **one feeling**, and every event in
+it serves those two. Give it **air**: after a change that matters, let it
+land, alive (a look, a breath, the light), before the next. Told by
+characters and images, not by stacked facts and captions. A film of 3 min
+49 with narration, captions and a new fact every few seconds kept every
+rule below and was remade whole: too much information, not enough to see
+or feel. When density and clarity pull apart, cut ideas, not life.
+
 ## What was measured
 
 - **The film that failed** (35 s): five shots of 4 to 5 bars (6.7 to
@@ -14,9 +25,8 @@ frame looks.
   look the same as a second earlier; it opens on 1 s of fade from black
   and 7 s of a salt flat waiting for one drop; keys ease over 50 to 110
   frames; a word is brushed stroke by stroke over 3 s; each idea fades out.
-- **The piece that works**: one word restyled ten times in ten seconds
-  (a new typeface, colour, material each second); a number that rolls
-  every second over a held landscape; a domino falling every second while
+- **The piece that works**: a number that rolls every second over a held
+  landscape; a domino falling every second while
   the camera pulls back from a desk to a city, the scale rising from 1 cm
   to 22 m. Even its holds have something ticking.
 
@@ -33,24 +43,25 @@ frame looks.
   Animation*). A hold shorter
   than 6 frames reads as a glitch.
 - Reading: on-screen text stays at least 20 frames, at no more than 17 to
-  20 characters a second (Netflix's timed-text guide).
+  20 characters a second (Netflix's timed-text guide) and 3 words a second.
 
 ## The objectives
 
 The score's units: a beat is 10 frames (0.42 s), a bar 40 (1.67 s).
 
-1. **An event every bar, at least; every two beats in the body of the
-   film.** An event is a change a viewer would name: something enters,
-   leaves or turns into something else; a number changes; a cut to a new
-   framing; a colour or style swap; an impact. A pulsing glow, grain,
-   particles, a 2 % drift are not events.
+1. **An event every bar, at least, one at a time.** An event is a change a
+   viewer would name: something enters by a gesture, leaves or turns into
+   something else; a number changes; a cut to a new framing; a blow that
+   moves what it hits. A flash, a pop, a fade or a swap is none of them. A
+   pulsing glow, grain, particles, a 2 % drift are not
+   events. An event is not a new idea: it moves the shot's one idea on.
 2. **Never two bars in a row without an event.** One empty bar is a
    pause; two are a dead stretch: fix it.
 3. **Shots of 1 or 2 bars** (1.7 to 3.3 s). 3 or 4 bars only for one
    continuous move that lands an event every bar (the dominos). A shot
    never has fewer events than bars.
 4. **A move lasts 6 to 16 frames** (an entry, an exit, a word landing, a
-   swap), a bar for a big one. A key spread over two bars or more
+   turn), a bar for a big one. A key spread over two bars or more
    (`ad.kf(f, [(20, a), (112, b)])`) is a slow fade, not animation:
    split it into fast moves with short holds between.
 5. **The first second hooks.** Frame 0 shows the subject; something moves
@@ -61,9 +72,8 @@ The score's units: a beat is 10 frames (0.42 s), a bar 40 (1.67 s).
    after fast beats, so the contrast lands; 8 to 18 frames of
    near stillness just before the payoff.
 7. **Escalate, never repeat.** Within a section each event is bigger,
-   nearer, faster or more numerous than the last. Saying a thing again
-   changes its form (the same word in a new look each beat), never the
-   same motion twice.
+   nearer, faster or more numerous than the last. Never the same motion
+   twice.
 8. **The subject's rhythm is structure, not tempo.** "Every eight
    seconds" is a tick to mark (a hit, a counter), with four or more events
    between two ticks; the film's tempo stays one to two seconds.
@@ -90,16 +100,16 @@ event, its frame on the beat, what changes, how big. Every bar has a line.
 
 ```text
 b_price, 2 bars (80 frames)
-  0   the bottle slams in from below, overshoots, settles (10 f)
-  20  "0,00 $" pops in top right
-  40  the price rolls 0,31 > 1,25 as the red line climbs
-  60  a "$" label stamps the bottle, a flash, the camera punches in 15 %
+  0   the bottle rises from below, overshoots, settles (10 f)
+  20  a tag swings down on its string from the cap: "0,00 $"
+  40  the price on the tag rolls 0,31 > 1,25 as the red line climbs
+  60  a hand presses a "$" label on the glass; the bottle rocks
   70  hold, the line still rising; cut on 80
 ```
 
-Count: events at least equal to bars (twice the bars where the film is
-energetic). A shot that fails the count gets more events or fewer bars,
-before it is written.
+Count: events at least equal to bars, and ideas at most one a shot. A shot
+that fails the first gets more events or fewer bars; one that fails the
+second is cut in two or loses an idea, before it is written.
 
 ## Check it
 
@@ -122,3 +132,4 @@ before it is written.
 | a transition or a title stretched to 2 bars | one bar: the change in 8 to 24 frames, the title still 24+ ([timing.md](timing.md)) |
 | a fade to black after each idea | a cut on the beat, or a match on one object |
 | a 1 s fade in from black | the subject on frame 0, moving by frame 12 |
+| a fact, a caption and an effect every few seconds | one idea and one feeling a shot, shown, with air; fewer words |

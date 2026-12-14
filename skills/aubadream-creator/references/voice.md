@@ -1,11 +1,22 @@
 # A voice: aubadream-voice
 
+For an explicit V2 request, use the separate experimental binary and the
+voice skill's `references/voicev2.md`. Check availability with
+`aubadream-voicev2 -defaults`. Render with
+`aubadream-voicev2 -voice character.json -o line.wav score.json` and mix
+the WAV into the film. Its JSON belongs to V2. The Python API and the
+library's voice profiles still use the engine below.
+For V2, render again before syncing the film. Consonant clusters and
+emotional emphasis now change speech timing. Use the new take's
+`sounds` for cues. Pin a phone with `{150}` for 150 ms. Song beats
+keep their timing across emotions.
+
 `aubadream-voice` runs on your machine: a physically modelled human voice
 (vocal folds and vocal tract) to a WAV, 48 kHz, with the time of every
 word, sound and mark, and the articulator tracks a drawn mouth can follow.
 Voices are yours to design. It speaks IPA: text needs a lexicon that holds
-its words. Write English `ɹ` and `dʒ` plainly (`ˈfɹi`, `ɪˈmædʒɪn`): the
-engine times them. If it is not installed, tell the user the voice is
+its words. Write English `ɹ` and `dʒ` and French `ʁ` plainly (`ˈfɹi`,
+`ɪˈmædʒɪn`, `fabʁike`): the engine times them. If it is not installed, tell the user the voice is
 unavailable rather than faking one.
 
 ## In Python
@@ -58,7 +69,7 @@ are flat keywords.
 | Group | Fields (range) | What they change |
 |---|---|---|
 | `anatomy` | `female`, `child` (0-1: mix of the calibrated bodies); `scale` .65-1.25; `pharynx` .7-1.3; `tongue_radius` 1.9-2.5; `lip_width` 3.5-5.5; `fold_length` .25-1.4; `open_phase` -.15-.2 | who it is: bigger and longer is darker |
-| `folds` | `breathiness`, `tension`, `brightness`, `roughness`, `fry` 0-1; `whisper`; `pressure` 3-25 (7.2 spoken, 9 sung); `drift` 0-100 cents; `vibrato_depth` 0-200; `vibrato_rate` 3-9; `glide` .01-.5 s | timbre and effort |
+| `folds` | `breathiness` (.5 spoken, .38 sung), `tension`, `brightness` (0 spoken, .08 sung), `roughness`, `fry` 0-1; `whisper`; `pressure` 3-25 (7.2 spoken, 9 sung); `drift` 0-100 cents; `vibrato_depth` 0-200; `vibrato_rate` 3-9; `glide` .01-.5 s | timbre and effort |
 | `posture` | `larynx` -1-1; `twang`, `ventricular`, `nasality` 0-1 | deep or small; ringing; growl; nasal |
 | `delivery` | `pitch` 40-800 Hz (124 man, 200 woman, 250 child); `range` 0-3 (0 monotone, 1.2); `accent` 0-.6; `rate` .4-2.5 (1: a person's pace); `gain` -40-12 dB; `intonation`; `timing` natural\|rules (`engine` refined\|ported sits beside `name`), `variation` 0-2, `seed`, `pauses` .25-4; `vowels` .5-1.5, `consonants` .5-2, `contrast` 0-1, `phrase_final` 1-2, `spacing` 0-1 s (room after a word, .08), `breath` 0-1 | how it speaks (aubadream-voice's voice-fields and timing) |
 
@@ -67,6 +78,11 @@ user listen: you cannot hear it. Very small folds on a big body, or a very
 low pitch, hiss.
 
 ## Sing
+
+In natural refined delivery, speech leans into stressed syllables and
+French rises into a comma. Song swells once per phrase and eases into
+vibrato. Use `delivery.variation` to scale the pressure changes. At zero
+the singer keeps the previous delivery and fold defaults (.15 and .25).
 
 A note: `note` (`C4` is 60) or `pitch`, `beats`, and `lyric`, one IPA
 syllable with one vowel (`aɪ aʊ ɔɪ eɪ oʊ` count as one), or none and a
@@ -116,7 +132,11 @@ aubadream-voice say script.json --cast cast.json -o out/line     # "voice": its 
 
 1. Date each line as an `EVENTS` entry of its shot.
 2. `python -m aubadream events` gives each event's `time` in seconds.
-3. Make the lines, mix them with the rest of the sound at those times
-   (outside Aubadream), then `python -m aubadream render --audio mix.wav`.
+3. Make the lines and mix them with the rest of the sound at those times
+   with `aubadream.audio` (`bed.under` ducks the music under each line,
+   `master.master(mix, -14.0)` delivers: the recipe is the voice skill's
+   `references/mixing.md`, the sound's the music skill's), then
+   `python -m aubadream render --audio mix.wav`.
    Subtitles and word-synced events come from `take.words` and
-   `take.marks`, offset the same way.
+   `take.marks`, offset the same way; captions and the SRT are
+   `ad.type.captions` ([type.md](type.md)).

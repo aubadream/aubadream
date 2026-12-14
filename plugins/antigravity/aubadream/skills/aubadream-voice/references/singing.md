@@ -76,6 +76,16 @@ Use them on one or two notes a phrase.
 
 ## Expression
 
+The default singer begins a phrase gently, swells and releases the last
+note. Put a rest or breath where you want another swell. A held vowel
+starts straight and reaches full vibrato within 440 ms. A softer limiter
+leaves room for resonant vowels. The default folds use .38 breathiness
+and .08 brightness. Explicit fold settings still win.
+
+`delivery.variation` scales the pressure change up to 1.4. Set it to 0
+to restore the previous song delivery, limiter and fold defaults (.15
+and .25). The ported engine, rules timing and whispers keep those too.
+
 The song takes the voice's timbre, `pressure` (9 sung), `tension`,
 `posture` and `gain`; **not** its `pitch`, `range`, `rate` or intonation. There
 is no volume per note: sing a quiet verse and a loud chorus as two takes

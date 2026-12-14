@@ -25,7 +25,8 @@ For a shape you own (a ball, a blade, a prop), a smear drawing made in
 is drawn behind. `grow=True` makes room for the trail and keeps the centre
 (`.pose` lands the same; an `.at` top-left moves back by |dx|, |dy|).
 Without it the trail is cut at the layer's edges (a layer smaller than the
-screen warns).
+screen warns). For speed on a whole moving shape, prefer the shot's motion
+blur and `ad.Strokes` trails ([strokes-blur.md](strokes-blur.md)).
 
 ```python
 self.streak = ad.cache("streak", lambda: smear(dot(90, "#c8452f"), 0.0, 180.0, n=24, grow=True))   # moving down

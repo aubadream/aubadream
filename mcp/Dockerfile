@@ -14,7 +14,7 @@ FROM ghcr.io/astral-sh/uv:0.13.14 AS uv
 
 FROM python:3.15.3-slim-trixie
 
-ARG AUBADREAM_VERSION=1.2.1
+ARG AUBADREAM_VERSION=1.3.0
 
 LABEL org.opencontainers.image.title="Aubadream MCP" \
       org.opencontainers.image.description="Aubadream's local MCP server: the library of animation styles and dreams, films rendered in Python, MIDI and voice" \

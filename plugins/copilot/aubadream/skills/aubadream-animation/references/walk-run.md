@@ -22,6 +22,9 @@ forearms lag the upper arms; hair bounces once per step.
 
 ## A walk that travels, on the mannequin
 
+The mannequin is a jointed doll: it teaches the timing. A being in a film
+walks as one soft skin (aubadream-creator, `soft-body.md`, `body.walk`).
+
 ```python
 import aubadream as ad
 import aubadream.rig.mannequin as dream

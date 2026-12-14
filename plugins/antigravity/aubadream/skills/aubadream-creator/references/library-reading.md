@@ -24,7 +24,8 @@ What each field of a fetched dream gives you. Finding it:
   `draw_<name>(size)` per part, `pieces(size)` (part name to RGBA uint8
   array) and `preview(size)`, all painted with numpy: call them in
   `setup()` inside `ad.cache`. Some dreams have no parts.
-- `rig`: a being or an object made to be animated: [rigs.md](rigs.md).
+- `rig`: pieces made to be animated: [rigs.md](rigs.md) (a being is one
+  skin: [soft-body.md](soft-body.md)).
 - `audio` and `voice`: recordings in the storage, and a voice's
   definition: [voice.md](voice.md), "Library voices";
   [music-dreams.md](music-dreams.md).

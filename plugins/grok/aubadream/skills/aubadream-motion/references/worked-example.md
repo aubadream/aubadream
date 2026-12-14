@@ -16,13 +16,11 @@ title, 1 bar (40 frames): three words, the camera holds
 ```
 
 Choices: palette "night signal"; Segoe UI Variable Display bold 170 px,
-tracking 0.04; title centred (one statement) with its baseline at 580;
-text spans about x 337 to 1583, inside title safe.
+tracking 0.04; title centred (one statement) with its baseline at 580.
 
 ## Files
 
-At the film's root: `lettering.py` ([text-drawing.md](text-drawing.md)),
-`tween.py` ([easing.md](easing.md)), an empty `shots/__init__.py`, and:
+At the film's root: an empty `shots/__init__.py`, and:
 
 ```python
 # film.py
@@ -41,10 +39,6 @@ import aubadream as ad
 from aubadream.comp import glow, over
 from aubadream.paint import gradient, layer_of
 
-from lettering import glyph, layout
-from tween import tween
-
-TITLE, SIZE, TRACK, BASE = "MAKE IT LAND", 170, 0.04, 580
 PAPER, ACCENT = "#f2efe8", "#ffb454"
 
 
@@ -54,26 +48,18 @@ class Shot:
 
     def setup(self) -> None:
         self.bg = ad.cache("title-bg", lambda: gradient([(0, "#0e1726"), (1, "#1d2b45")]))
-        pens, width = layout(TITLE, SIZE, TRACK)
-        self.left, pad = (ad.W - width) / 2, SIZE // 4
-        self.glyphs = []
-        for ch, x in pens:
-            if ch != " ":
-                plate = ad.cache(f"title-{ch}-{SIZE}-{PAPER}", lambda ch=ch: glyph(ch, SIZE, PAPER))
-                self.glyphs.append((plate, self.left + x - pad, BASE - SIZE))
-        self.rule = ad.cache("title-rule", lambda: layer_of(ACCENT, np.ones((12, int(width)), np.float32)))
+        self.title = ad.type.letters("MAKE IT LAND", 170, every=0.75, entry=7, color=PAPER, track=0.04,
+                                     at=(960, 580), valign="baseline", on=(-2, None))
+        width = int(self.title.box.w)
+        self.rule = ad.cache("title-rule", lambda: layer_of(ACCENT, np.ones((12, width), np.float32)))
 
     def frame(self, f: int) -> ad.Screen:
         im = over(self.bg)
         im = glow(im, 1500 - 2 * f, 240, 520, "#3a5578", k=0.55)
         if f > 4:
-            grow = tween(f, 4, 14, 0.0, 1.0)
-            im.layer(self.rule.pose(self.left, BASE + 70, sx=grow, pivot=(0.0, 0.0)))
-        for k, (plate, x, y) in enumerate(self.glyphs):
-            t = f - 0.75 * k + 2  # + 2: frame 0 already shows the first letters
-            alpha = tween(t, 0, 4, 0.0, 1.0)
-            if alpha > 0:
-                im.layer(plate.at(x, y + tween(t, 0, 7, 90.0, 0.0)), k=alpha)
+            grow = ad.kf(f, [(4, 0.001), (14, 1.0)], ad.snap)
+            im.layer(self.rule.pose(self.title.box.x, 650, sx=grow, pivot=(0.0, 0.0)))
+        self.title.draw(im, f)
         return ad.finish(im, f, vig=0.25, grain=0.012)
 ```
 
@@ -85,7 +71,7 @@ python -m aubadream look title:0,2,4,6,8,10,12,14,20,30,39 --width 480
 python -m aubadream still title 30
 python guides.py .aubadream/still/title-0030.png
 python contrast.py "#f2efe8" "#1d2b45"
-python flashes.py title
+python -m aubadream check title
 ```
 
 What the sheet should show: frame 0 already holds "MAK" rising; letters

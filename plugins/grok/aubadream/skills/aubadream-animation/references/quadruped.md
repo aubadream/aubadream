@@ -1,5 +1,9 @@
 # Four legs
 
+Draw a living animal as **one soft skin**: [quadruped-skin.md](quadruped-skin.md)
+(a whole walking dog). The rig below is for built things (a toy, a robot) and
+for the timing.
+
 ## Build: the hind leg is not the front leg
 
 - Front: shoulder, upper arm down and **back** to the elbow, forearm

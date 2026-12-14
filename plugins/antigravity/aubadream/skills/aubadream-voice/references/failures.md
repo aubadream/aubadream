@@ -28,7 +28,7 @@ Check this before delivering.
 | one dynamic through a whole song | lifeless | sections as takes with different voices |
 | the same take layered for a choir | just louder | detune, offset, vary vibrato and size |
 | `duration` squeezing a long line | slurred | shorten the text |
-| mouth sampled exactly at `f / 24` | reads late, closures missed | lead 1-2 frames, minimum `lipAp` |
+| mouth sampled exactly at `f / fps` | reads late, closures missed | lead 1-2 frames, minimum `lipAp` |
 | music at full level under speech | words buried | duck ([mixing.md](mixing.md)) |
 | "it sounds great" | you did not hear it | report measures; the user listens |
 | a system TTS when the binary is missing | a fake | say the voice is unavailable |

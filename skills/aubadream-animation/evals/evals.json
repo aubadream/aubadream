@@ -3,7 +3,7 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "In ./film I need a 2-bar shot of a character who notices something off to the right, is surprised, then waves at it. Use the kit's mannequin rig if you have no character. Show me stills and a preview.",
+      "prompt": "In ./film I need a 2-bar shot of a character who notices something off to the right, is surprised, then waves at it. Draw the character yourself if you have none. Show me stills and a preview.",
       "expected_output": "shots/<name>.py of n = 80 with an exposure sheet in the docstring: eyes or brows react first, the head follows, an anticipation before the arm moves, an overshoot and settle, a blink, loose parts following; looked at with stills and every-frame strips; a preview rendered; the weakest points named without claiming the animation is good.",
       "files": [],
       "assertions": [
@@ -12,8 +12,8 @@
         "Eyes or brows change at least 2 frames before the head or arm starts the reaction",
         "An anticipation move in the opposite direction precedes the main arm move",
         "The main arm move passes its target and settles back (an overshoot key or ease)",
-        "The eyes blink or change at least once, and the loose bones are driven by rig.act, rig.alive, rig.walk or keys read late",
-        "No rig bone is scaled or stretched, and no rig part is posed as a flat plate",
+        "The eyes blink or change at least once, and hair or other loose parts follow the motion",
+        "The character is one soft skin (aubadream.body or its own single union): no joint, ring or seam shows, and it is not a jointed rig",
         "The camera does not drift: it holds, or moves for a stated reason and settles",
         "The agent opened at least one still and one look strip with consecutive frames before rendering",
         "The final message does not call the animation good and names at least one weakness"

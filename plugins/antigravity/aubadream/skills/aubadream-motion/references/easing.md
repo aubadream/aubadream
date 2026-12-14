@@ -3,28 +3,15 @@
 Nothing real starts or stops instantly. The curve says what the object is:
 heavy, eager, snappy, tired. Custom curves and springs: [curves.md](curves.md).
 
-## One move: `ad.kf`, or `tween`
+## One move: `ad.tween`; several keys: `ad.kf`
 
-`ad.kf(f, [(f0, a), (f1, b)], ease)` works with every ease; `overshoot`
-and the curves of [curves.md](curves.md) pass the key and come back. For
-staggered pieces a one-move helper at the film's root reads well:
-
-```python
-# tween.py
-from aubadream.keys import snap
-
-
-def tween(f, f0, f1, a, b, ease=snap):
-    """a until f0, eased to b at f1, then b. Safe with eases that overshoot."""
-    if f <= f0:
-        return a
-    if f >= f1:
-        return b
-    return a + (b - a) * ease((f - f0) / (f1 - f0))
-```
-
-`ad.kf` is right for several keys under one ease, holds and hand-set
-sheets. Tuples with `tween`: once per component.
+`ad.tween(f, start, end, a, b, ease=snap)`: `a` until `start`, eased to `b`
+at `end`, then `b`; numbers or tuples. It reads well for staggered pieces.
+`ad.kf(f, [(f0, a), (f1, b), ...], ease)` is right for several keys under one
+ease, holds and hand-set sheets. `overshoot` and the curves of
+[curves.md](curves.md) pass the key and come back in both. Where a snippet of
+this skill writes `tween`, it is this one (`from aubadream.keys import
+tween`).
 
 ## The kit's eases (`aubadream.keys`)
 
@@ -75,8 +62,9 @@ over: small changes short, large surfaces longer; **decelerate** on enter,
   6 f; 500 px: 10 f; across the frame: 14 f.
 - Heavy things: longer ease in, little overshoot, a short shake on landing.
   Light things: fast start, long soft settle.
-- A fast move over more than about 120 px in one frame strobes: add
-  `trails` or a smear drawing (aubadream-creator, `references/kit.md`).
+- A fast move over more than about 120 px in one frame strobes: give the
+  shot a `shutter` (motion blur; aubadream-creator, `references/engine.md`),
+  `trails` or a smear drawing (`references/kit.md`).
 - Never `linear` for something that starts or stops in view. Never the
   same curve and length on everything: vary by role.
 - A move under 4 frames reads as a cut; over 16 reads as slow, except one

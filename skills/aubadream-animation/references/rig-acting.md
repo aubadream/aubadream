@@ -1,5 +1,9 @@
 # Keying a rig
 
+A rig is for what is built of pieces. A being is one soft skin
+(aubadream-creator, `soft-body.md`): take the frames, eases, drag and arm
+paths from here and write its poses as joint angles.
+
 The verbs (`ad.Rig`, `pose.turned`, `swapped`, `take`, `aimed`, `walk`,
 `act`, `alive`, `at`) and the pose library are in aubadream-creator,
 `rigs.md`; `python -m pydoc aubadream.rig.posing` and `...rig.living`.

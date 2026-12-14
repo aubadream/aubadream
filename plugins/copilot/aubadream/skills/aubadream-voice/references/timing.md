@@ -19,14 +19,33 @@ unequal by context; **you** decide which ones matter. Do both.
 
 Pitch accents, word loudness and the engine's own pauses are unequal too.
 An English `ɹ` after `p b m f v` is shaped while the lips work, and a `dʒ`
-keeps its voice: write both plainly (`ˈfɹi`, `ɪˈmædʒɪn`).
+keeps its voice: write both plainly (`ˈfɹi`, `ɪˈmædʒɪn`). The tongue
+leaves a French `ʁ` for the vowel after it before that vowel begins: a
+short vowel after `ʁ` needs no `{100ms}` to be clear (`fabʁike`). The air
+goes down during a final voiced consonant (`m n l ʁ v z`), before the end and
+before every pause: nothing sounds after it, so never add an `ə` to end it.
+A stop's burst, a voiceless fricative's tail and a vowel keep their air. It
+comes back 5 ms before the sound after a pause and at the start of a line, so
+nothing sounds before a word either. A vowel between two sounds of the tongue
+tip (`dən`, `lɛs`) lasts 80 ms at least in the take, whatever the `rate`: the
+tip needs it to leave and return, so never write `{85ms}` on a `də`. The
+faster the voice's `rate`, the less: 80 ms divided by the square root of the
+rate above 1 (57 ms at 2), so `rate` still sets a line's length (a sentence
+dense in tip sounds, 1.0 s at rate 2 before the floor, 1.27 s now). A duration
+the sounds cannot take is warned (`1.20 s asked but 1.51 s said`): read the
+take's `words` for what was said. A statement's last stressed vowel gets its
+pitch peak in proportion to its length from 50 to 110 ms, no step at 80, and
+a stressed vowel's pitch rises inside it, as in a person.
 A voiceless fricative is kept short (an f at .75 of its planned length,
 s and ʃ at .85): draw one out with `{x1.4}` when a line asks for it.
 Every sound keeps the time it needs to be made (vowels 55 ms, stressed
 85, consonants 48, before `rate`).
 
 **So the stresses you write are the rhythm.** `ˈ` on content words only. A
-line with `ˈ` on every word, or none, comes out flat.
+line with `ˈ` on every word, or none, comes out flat. On its own the engine
+accents only the end of a French line: the rise through each content word's
+last vowel is yours to write (`lˈɑ̃p də neˈɔ̃ ʁˈuʒ`, never `lɑ̃p də neɔ̃ ʁuʒ`);
+a line of 4 vowels or more without any `ˈ` is warned.
 
 The same script renders the same samples. A line said twice is not said
 alike. `delivery.seed` (0-1000000) draws another reading: offer two or
@@ -71,6 +90,12 @@ silence. In French the little words (`lə la də ʒə`...) and linked words
 dictation. Mark one spot with `,{200ms}` instead of raising it everywhere.
 
 ## Directing a line
+
+In natural refined speech a primary stress also increases lung pressure
+briefly. French gives extra pitch to a beat before a comma and restarts
+the next clause higher. Use this for a list or a two-part explanation.
+Keep the last stress for the conclusion. Set `variation` to 0 to disable
+these movements or use a contour to direct the pitch yourself.
 
 Before rendering, choose in each sentence:
 

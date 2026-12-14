@@ -67,9 +67,10 @@ files grow fast; below 40 grain and fine detail vanish. `intermediate` and
 
 ## A 16:9 film adapted to 9:16
 
-The window onto the 16:9 picture never moves inside a scene: no pan, no
-follow, no zoom added to show what the wide frame showed. Moving it that way
-is unwatchable on a phone.
+`--format 9x16` with a still `tall = ad.View(cx, cy, width)` per shot
+([view.md](view.md)). The window onto the 16:9 picture never moves inside a
+scene: no pan, no follow, no zoom added to show what the wide frame showed.
+Moving it that way is unwatchable on a phone.
 
 - Per scene choose the zoom and the position, then hold them. Change them
   only where the film itself cuts.

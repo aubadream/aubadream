@@ -25,8 +25,8 @@ physics' intent, judged by ear.
 |---|---|
 | `pressure` (3-25; 7.2 spoken) | effort: 4 is 5.5 dB quieter, 12 is 5 dB louder; beyond about 12 the limiter flattens it |
 | `tension` (0-1) | .9: +3.5 dB, 6 dB more high band, near the limiter (pressed); .1: 4 dB softer |
-| `breathiness` (0-1) | .9: 8 dB quieter, soft folds, strong noise above 4 kHz |
-| `brightness` (0-1; .25) | 1: +3.5 dB, 7 dB more high band, near the limiter; 0: 2 dB darker |
+| `breathiness` (0-1; .5 spoken, .38 sung) | soft folds, strong noise above 4 kHz at .9; a spoken voice's level is held (the vowels' loss, 4.7 dB at .5, 9 at .8, is given back) |
+| `brightness` (0-1; 0 spoken, .08 sung) | 1: +3.5 dB, 7 dB more high band, near the limiter; 0: darker (its 1.3 dB given back in speech) |
 | `roughness` (0-1) | irregular cycles, pitch unchanged; .9 clearly rough |
 | `fry` (0-1) | pulls pitch down toward creak: 110 Hz became 90 at .3, 79 at .5; .9 breaks up |
 | `whisper` (bool) | no pitch, noise only, 8-12 dB quieter: add `gain` |
@@ -79,3 +79,20 @@ A narrator to start from: `rate` .9, `breath` .3, then marks on the lines.
    the body.
 3. Render the same test line each time; compare `peak` and level.
 4. Offer the user two or three candidates, named, same line.
+
+## The spoken source, and the old one
+
+A voice that does not say its `breathiness` and `brightness` speaks with .5 and 0
+and sings with .38 and .08 in natural refined delivery (see [singing.md](singing.md)). Against one man and one woman reading French the
+old spoken ones (.15, .25) were brighter (vowels 8 dB per decade) and far more
+periodic: with .5 and 0 the vowels' spectrum is 3 dB rms off the real man's (7
+before), the air above 8 kHz within 2 dB of the real voices (`breathiness` .7 is
+8 dB over at 8 to 10 kHz: do not). A spoken voice's vowel level is held for any
+values: what air and a soft closing cost is given back to the voice (about 5 to 6
+dB for .5 and 0), written out or left unsaid, so the same folds are the same
+loudness. For the old voice say them: `"folds": {"breathiness": .15, "brightness":
+.25}`. The presets `robot`, `pressed`, `creaky`, `toon` and `whisper` keep them.
+Compare the two by ear. A question's last
+vowel peaks about 7.5 semitones over the sentence's median and a wider `range`
+does not raise it; a wider pitch in statements (`range` 1.5, `accent` .18: sd 2.3
+semitones, real 2.7) does not shout the questions.

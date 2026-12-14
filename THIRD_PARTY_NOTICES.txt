@@ -1919,7 +1919,7 @@ license specified in their file header comments. When no license is specified,
 the transition is covered by this MIT license.
 
 ============================================================================
-Signed distance functions and soft shadows (in the Python package, aubadream.sdf)
+Signed distance functions and soft shadows (in the Python package, aubadream.sdf and aubadream.body)
 ============================================================================
 
 From the code snippets of https://iquilezles.org/articles, MIT licensed.

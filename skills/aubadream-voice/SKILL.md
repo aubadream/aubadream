@@ -4,15 +4,15 @@ description: Use this skill when the user wants a synthetic voice written, made 
 license: Proprietary. Free to use with Aubadream, see LICENSE at github.com/Aubadream/Aubadream
 compatibility: Needs the aubadream-voice binary on PATH (or AUBADREAM_VOICE). Python snippets need Python 3.12+ with the aubadream package (numpy, scipy, opencv). FFmpeg optional, for pictures of a take. No server and no GPU to make a voice.
 metadata:
-  version: "1.2.1"
+  version: "1.3.5"
 ---
 
 # Aubadream voice
 
-`aubadream-voice` is a physical model of vocal folds and tract running on
-your machine. You write every sound and its timing; no AI model speaks. It says **IPA**: no engine reads spelling for you. You cannot
-hear, so you write sounds, plan the timing, render, read the take, measure,
-open pictures, and the user listens. Never call a take good.
+For the experimental V2 binary use [voicev2.md](references/voicev2.md).
+
+`aubadream-voice` models folds and tract locally. Write **IPA** and timing.
+Render, measure and review the take. Ask the user to judge the result.
 
 First run `aubadream-voice voices`. If it is not installed, tell the user
 the voice is unavailable. Never substitute another TTS or a placeholder.

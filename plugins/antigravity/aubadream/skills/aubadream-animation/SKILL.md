@@ -4,7 +4,7 @@ description: Use this skill when animating characters, creatures, objects or dra
 license: Proprietary. Free to use with Aubadream, see LICENSE at github.com/Aubadream/Aubadream
 compatibility: Needs the aubadream Python package (Python 3.12+, OpenGL 3.3); lip sync needs aubadream-voice. Used with the aubadream-creator skill.
 metadata:
-  version: "1.2.1"
+  version: "1.3.0"
 ---
 
 # Aubadream animation
@@ -16,7 +16,7 @@ wrong in the first second. Follow the numbers here, then measure.
 The clock: 24 fps, a beat 10 frames, a bar 40; `frame(f)` depends on `f`
 alone. The film folder, the Shot contract and the kit's verbs are in the
 **aubadream-creator** skill (`film.md`, `kit.md`, `kit-setup.md`,
-`rigs.md`): read them there.
+`soft-body.md`, `rigs.md`): read them there.
 
 ## This file is only the door
 
@@ -54,7 +54,9 @@ took from it.
 
 Bold but whole: push poses far, and never let a drawing break. Amplitude
 is not a number to reach: a limb off its joint, a swollen tunic or a blob
-is a rejected shot. Beings act by turning rig joints, never by warping.
+is a rejected shot. A being is one soft skin over muscles and bones
+(creator's `soft-body.md`), no joint or seam showing; it acts by its
+joints, never by warping.
 
 ## References: mandatory reading
 
@@ -63,19 +65,21 @@ is a rejected shot. Beings act by turning rig joints, never by warping.
 | [references/principles.md](references/principles.md) | **always.** before any first plan: the animator's principles in frames |
 | [references/timing-spacing.md](references/timing-spacing.md) | **always.** choosing frames, eases, ones/twos/threes, overshoot, springs |
 | [references/posing.md](references/posing.md) | **always.** drawing or choosing key poses and breakdowns |
-| [references/character-design.md](references/character-design.md) | **always** when drawing a being: proportions, silhouette, joints without rings |
+| [references/character-design.md](references/character-design.md) | **always** when drawing a being: proportions, silhouette, one skin |
 | [references/rig-acting.md](references/rig-acting.md) | keying an `ad.Rig`: per-segment eases, drag, anchors, arm paths |
 | [references/walk-run.md](references/walk-run.md) | a walk, a run, an idle |
-| [references/jump-throw-turn.md](references/jump-throw-turn.md) | a jump, a fall, a throw, a catch, a turn |
+| [references/jump-throw-turn.md](references/jump-throw-turn.md) | a jump, a fall, a throw, a catch, a turn: one skin |
 | [references/quadruped.md](references/quadruped.md) | a four-legged animal |
+| [references/quadruped-skin.md](references/quadruped-skin.md) | an animal in one soft skin: a whole walking dog |
 | [references/bird-fish.md](references/bird-fish.md) | wings, swimming, tails, tentacles |
 | [references/acting.md](references/acting.md) | **always.** a face, eyes, hands, a reaction, a thought |
 | [references/lip-sync.md](references/lip-sync.md) | a character speaks or sings |
 | [references/secondary-weight.md](references/secondary-weight.md) | **always.** hair, cloth, props; heavy against light; gravity |
 | [references/effects.md](references/effects.md) | hits, speed: smears, doubles, impact frames, speed lines, shake |
 | [references/elements.md](references/elements.md) | dust, splash, water, fire, smoke |
+| [references/strokes-blur.md](references/strokes-blur.md) | `ad.Strokes` lines and trails, `ad.Points` particles, the shutter's motion blur |
 | [references/limited.md](references/limited.md) | anime or limited style, few drawings |
-| [references/example-wave.md](references/example-wave.md) | your first rig shot: a complete sheet and shot |
+| [references/example-wave.md](references/example-wave.md) | your first acting shot: a complete sheet, one soft skin |
 | [references/verify.md](references/verify.md) | **always.** checking motion: strips, pixel and joint tracks, feet |
 | [references/failures.md](references/failures.md) | **always.** before showing anything |
 | [references/rig-traps.md](references/rig-traps.md) | **always.** the traps that break a first run |
@@ -85,9 +89,9 @@ is a rejected shot. Beings act by turning rig joints, never by warping.
 - The kit's rig and key traps: [references/rig-traps.md](references/rig-traps.md).
 - Left and right hands are mirrors; hind legs are not front legs; the near
   side covers the far side; a change of view is a cut, never a blend.
-- The kit's mannequin and rig templates are a skeleton, never a design:
-  copied, a fox is a wooden adult doll. Proportions, silhouette, face and
-  ringless joints first: [references/character-design.md](references/character-design.md).
+- The kit's mannequin and rig templates are jointed dolls: they teach
+  timing, never a film's being. Proportions, silhouette, face and one skin
+  first: [references/character-design.md](references/character-design.md).
 - A raised arm on a big head hides behind it: send it out past the head's
   width, or lengthen it; check the silhouette at the extreme.
 - Squash and stretch the whole body about its feet, never the head alone;

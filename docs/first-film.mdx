@@ -64,6 +64,12 @@ python -m aubadream render --profile master
 and judge, `render` writes `.aubadream/film.mp4`. `--audio mix.wav` lays a
 soundtrack under it.
 
+Since release 1.3.0, `python -m aubadream new myfilm a1:2 a2:4` writes a
+longer film's folder with its shots planned (`name:bars`). Once it is approved, `python -m
+aubadream master --audio mix.wav` delivers `out/myfilm-final.mp4` (H.264 for
+YouTube): it draws the shots that changed, and refuses a film while
+`python -m aubadream check` reports a fault.
+
 ## 3D, camera moves and transitions
 
 A shot can be ray-marched 3D, described by distance functions:

@@ -1,6 +1,6 @@
 # Body kits: humanoids from numbers
 
-For a being already rigged, see [rigs.md](rigs.md).
+A being seen moving is one soft skin: [soft-body.md](soft-body.md).
 
 ## A humanoid from the body kit
 
@@ -34,8 +34,9 @@ drawings: change any number, blend two presets, drive a number per frame.
 
 Gotchas: render a figure once per pose in `setup()` and keep the plates;
 figure() builds polylines with cairo on the CPU, not in `frame(f)`. The
-kit draws front views (caps, beanies and torsos also `turn`); for side
-or back views of a character, a rigged dream is still the way.
+kit draws front views (caps, beanies and torsos also `turn`), part by
+part: take its shapes and faces; a being that moves, or is seen from the
+side or the back, is a soft body ([soft-body.md](soft-body.md)).
 
 ## A 3D humanoid from the body kit 3D
 

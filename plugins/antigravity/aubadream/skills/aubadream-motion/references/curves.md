@@ -1,62 +1,25 @@
-# Curves the kit lacks: cubic bezier and spring
+# Curves: cubic bezier and spring
 
-An ease is any function `t (0..1) -> value`, 0 at 0 and 1 at 1. Put this at
-the film's root and pass the result to `tween` ([easing.md](easing.md)).
+An ease is any function `t (0..1) -> value`, 0 at 0 and 1 at 1. The kit makes
+both of these; pass them to `ad.tween`, `ad.kf` or `ad.path`
+([easing.md](easing.md)).
 
 ```python
-# curves.py
-import math
+enter = ad.bezier(0.05, 0.7, 0.1, 1.0)   # Material 3 emphasized decelerate
+leave = ad.bezier(0.3, 0.0, 0.8, 0.15)   # Material 3 emphasized accelerate
+move = ad.bezier(0.2, 0.0, 0.0, 1.0)     # Material 3 standard
+glide = ad.bezier(0.65, 0.0, 0.35, 1.0)  # ease in and out, cubic
+expo = ad.bezier(0.16, 1.0, 0.3, 1.0)    # ease out, exponential
+back = ad.bezier(0.34, 1.56, 0.64, 1.0)  # ease out with overshoot
 
-
-def bezier(x1, y1, x2, y2):
-    """CSS cubic-bezier(x1, y1, x2, y2) as an ease."""
-    def at(u, a, b):
-        return 3 * (1 - u) ** 2 * u * a + 3 * (1 - u) * u * u * b + u**3
-
-    def ease(t):
-        if t <= 0.0 or t >= 1.0:
-            return min(max(t, 0.0), 1.0)
-        lo, hi = 0.0, 1.0
-        for _ in range(30):
-            mid = (lo + hi) / 2
-            lo, hi = (mid, hi) if at(mid, x1, x2) < t else (lo, mid)
-        return at((lo + hi) / 2, y1, y2)
-
-    return ease
-
-
-def spring(zeta=0.55, cycles=1.5):
-    """A damped spring from 0 to 1. zeta 1: no overshoot; 0.4: bouncy.
-    cycles: oscillations within the move."""
-    w = 2 * math.pi * cycles
-
-    def raw(t):
-        if zeta >= 1.0:
-            return 1 - math.exp(-w * t) * (1 + w * t)
-        wd = w * math.sqrt(1 - zeta * zeta)
-        swing = math.cos(wd * t) + zeta * w / wd * math.sin(wd * t)
-        return 1 - math.exp(-zeta * w * t) * swing
-
-    end = raw(1.0)
-
-    def ease(t):
-        if t <= 0.0 or t >= 1.0:
-            return min(max(t, 0.0), 1.0)
-        return raw(t) + (1 - end) * t  # no jump on the last frame
-
-    return ease
-
-
-enter = bezier(0.05, 0.7, 0.1, 1.0)   # Material 3 emphasized decelerate
-leave = bezier(0.3, 0.0, 0.8, 0.15)   # Material 3 emphasized accelerate
-move = bezier(0.2, 0.0, 0.0, 1.0)     # Material 3 standard
-glide = bezier(0.65, 0.0, 0.35, 1.0)  # ease in and out, cubic
-expo = bezier(0.16, 1.0, 0.3, 1.0)    # ease out, exponential
-back = bezier(0.34, 1.56, 0.64, 1.0)  # ease out with overshoot
+y = ad.tween(f, 10, 24, 900.0, 420.0, ease=ad.spring(0.55, 1.5))
 ```
 
-Material values: material-web motion tokens. The cubic, exponential and
-back values are the common easings.net set.
+`ad.bezier(x1, y1, x2, y2)` is CSS `cubic-bezier`; `ad.spring(zeta, cycles)`
+a damped spring from 0 to 1 that lands exactly on the last frame (`zeta` 1:
+no overshoot; 0.4: bouncy; `cycles`: swings within the move). Material
+values: material-web motion tokens; the cubic, exponential and back values
+are the common easings.net set.
 
 ## What they do
 
@@ -68,16 +31,16 @@ back values are the common easings.net set.
 | `glide` | .04 / .50 / .96 | 1 | cinematic from rest to rest |
 | `expo` | .75 / .97 / 1.0 | 1 | very fast reveal, long tail |
 | `back` | .70 / 1.09 / 1.04 | 1.10 | pop |
-| `spring(0.4, 2)` | bouncy | 1.25 | toy, jelly, a sticker slapped |
-| `spring(0.55, 1.5)` | one clear overshoot | 1.13 | default physical settle |
-| `spring(0.7, 1)` | barely | 1.04 | soft weight |
+| `ad.spring(0.4, 2)` | bouncy | 1.25 | toy, jelly, a sticker slapped |
+| `ad.spring(0.55, 1.5)` | one clear overshoot | 1.13 | default physical settle |
+| `ad.spring(0.7, 1)` | barely | 1.04 | soft weight |
 
 With long tails (`enter`, `expo`) the visible move is over early: give them
 2 to 4 more frames than `snap`.
 
 ## Springs with memory
 
-`spring()` above is a fixed curve for a move whose target is known. For a
-follower of a moving target (a tag trailing a pointer, a pendulum), use the
-kit's `ad.settle` with `ad.spring` (aubadream-creator,
-`references/kit-setup.md`): `frame(f)` stays pure.
+The ease is a fixed curve for a move whose target is known. For a follower of
+a moving target (a tag trailing a pointer, a pendulum), use `ad.settle` with
+`ad.spring(state, target)` (aubadream-creator, `references/kit-setup.md`):
+`frame(f)` stays pure.

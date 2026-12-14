@@ -111,10 +111,22 @@ For anything else, use the [CLI](cli.mdx).
 `aubadream mcp` serves the command line as MCP tools over stdio, for an
 agent on your machine: it searches the library and downloads dreams,
 parts and previews into the folders the agent names, writes MIDI, speaks
-with `aubadream-voice`, runs the film's Python (stills, contact sheets, the
-3D check, renders) and any Python script, and serves the skills as a
-guide, so an agent without them still knows the method. It speaks MCP
-2026-07-28 (stateless) and older versions.
+with `aubadream-voice`, runs the film's Python and any Python script, and
+serves the skills as a guide, so an agent without them still knows the
+method. It speaks MCP 2026-07-28 (stateless) and older versions.
+
+| Film tool | What |
+|---|---|
+| `film_new` | a film's folder: shots planned as slates, the director's files |
+| `film_info` | the clock and the shots |
+| `film_still`, `film_look` | one frame, or a contact sheet, returned as an image |
+| `film_check` | what a still does not show: flashes, dead stretches, fades, margins, 3D collisions |
+| `film_events` | the sound's dates |
+| `film_render` | a preview or a master file |
+| `film_master` | the delivery: exact parts, resumed, refused while the check reports a fault |
+| `film_status`, `film_wait` | what runs on the machine and who waits for the GPU; a wait that ends with the job |
+
+`film_new`, `film_master`, `film_status` and `film_wait` come with release 1.3.0.
 
 With nothing installed, [uv](https://docs.astral.sh/uv/) runs it from PyPI.
 The first start downloads the programs of the same version, once:

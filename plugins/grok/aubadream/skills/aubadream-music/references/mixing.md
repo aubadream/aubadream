@@ -14,7 +14,7 @@ mix is gained to the loudness target at the very end, then limited
 | bass | -5 to -8 | 0 | 30 Hz | 0 |
 | drums, whole kit | -5 to -8 | kick, snare 0; hats .3 | none | .05-.15 |
 | pad, keys | -7 to -11 | spread +-.8 | 150 Hz | .35-.5 |
-| arpeggio, bells | -9 to -14 | walk +-.6 | 300 Hz | .35-.5 |
+| arpeggio, sparkle | -9 to -14 | walk +-.6 | 300 Hz | .35-.5 |
 | effects, big hits | -8 to -12 over the whole cue, loud at their moment | follow the picture | by effect | .2-.3 |
 | ambience, texture | -22 to -30 | wide | 100 Hz | .2 |
 
@@ -75,10 +75,13 @@ import numpy as np
 
 music, line = bed.read("out/cue.wav"), bed.read("out/line.wav")
 voice = np.zeros_like(music)
-place(voice, line, at(4))                 # or the line's event frame * 2000
-mix = bed.under(music, voice) + voice     # prints how far the music went down
+place(voice, line, at(4))                 # or the line's event frame * sfx.FRAME
+mix = bed.under(music, voice) + voice     # ducks each line by what it needs, prints each
+talk = bed.talking(voice)                 # 0..1 while someone speaks
+air = bed.dip(air, talk, 8)               # ambiences and other beds give way too
 ```
 
 Use it after the music mix, then `master.master` the sum. Set the voice's level
 first (it carries the loudness), and leave the melody out while it talks
-if you can rewrite the cue.
+if you can rewrite the cue. Effects laid with `spot` give way through
+`track.mix(talk)` ([spotting.md](spotting.md)).

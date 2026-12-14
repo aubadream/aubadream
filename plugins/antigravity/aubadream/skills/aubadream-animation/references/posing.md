@@ -70,6 +70,18 @@ most 30 degrees; fingers fold only toward the palm. The kit holds
 humanoid joints at their range, with a warning ([rig-acting.md](rig-acting.md)). A rotation toward the viewer is a drawing swap
 (a `palm`, `fist`, `point` hand drawing), never a turn of the piece.
 
+## Things held: depth
+
+A long thing held (a stick, a staff, a broom) is in front of the body only
+where it is nearer the viewer. On the far side, or with the back turned,
+the legs and the torso cover it, and what sits at its end (a puck) with it;
+its top may pass in front of the torso while its far end goes behind a leg,
+so one fixed order is never enough. It never passes through a leg: the
+hands move out of its way. Draw it in the body's own depth (the soft body's
+`body.held(...)`, a solid of the same 3D scene, or depths compared pixel by
+pixel), never as a layer on top. Through a turn, look at the back view and
+both profiles.
+
 ## Heights and proportions
 
 Real adults are about 7.6 heads tall (ANSUR II). Never from memory: read

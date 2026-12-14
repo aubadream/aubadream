@@ -8,15 +8,18 @@ aubadream.audio.<module>` documents each.
 | Module | What |
 |---|---|
 | `studio` | `produce(song, Cue(...), hits, out)`: a whole cue in one call |
+| `spot`, `timing` | a film's sound on its events: [spotting.md](spotting.md) |
+| `foley`, `beds`, `rooms`, `board` | the world's sounds, the air of places, where they ring, takes to choose from: [spotting.md](spotting.md) |
 | `synth` | `SR`, `midi`, `hz`, `at(beat, bpm)`, `times`, `adsr`, `edges`, `sine`, `saw`, `square`, `noise`, `filt`, `sweep`, `pan`, `place` |
-| `instruments` | `keys`, `pluck`, `pad`, `bass`, `bell`, `lead`: [instruments.md](instruments.md) |
+| `instruments`, `orchestra` | `keys`, `pluck`, `pad`, `bass`, `lead`, `piano`, `celesta`, `harp`, `choir`, `choir_oo`, `timpani`; the orchestra's sections: [instruments.md](instruments.md) |
+| `cast`, `play` | a `.mid` file played: `play_midi`, `render_midi`, `save_wav`: [midi-play.md](midi-play.md) |
 | `drums` | `drum(name, velocity, seed)`, `PAN`, `GAIN`: [drums.md](drums.md) |
 | `fx` | `reverb`, `delay`, `duck`, `limit`, `fade`: [effects.md](effects.md) |
-| `sfx` | `whoosh`, `riser`, `impact`, `click`, `pop`, `ambience`, `FRAME`: [sfx.md](sfx.md) |
+| `sfx` | `whoosh`, `riser`, `impact`, `click`, `pop`, `swipe`, `thud`, `stamp`, `tick`, `key`, `title`, `flurry`, `ambience`, `FRAME`: [sfx.md](sfx.md) |
 | `measure`, `master` | loudness, true peak, per bar levels, masking; the master and loops: [verify.md](verify.md), [loudness.md](loudness.md) |
 | `pictures` | `piano_roll`, `spectrogram`: [pictures.md](pictures.md) |
 | `checks` | `check(song, beats, tonic)`: [score-checks.md](score-checks.md) |
-| `bed` | `read`, `under`: music under a voice: [mixing.md](mixing.md) |
+| `bed` | `read`, `under`, `talking`, `dip`: music under a voice, line by line: [mixing.md](mixing.md) |
 
 ## The score is data
 
@@ -54,7 +57,6 @@ studio.produce(SONG, studio.Cue(bars=1, tonic="D"),
 | bass | .004-.015 | .15-.4 | .5-.8 | .05-.12 |
 | lead | .01-.04 | .2-.5 | .6-.8 | .08-.2 |
 | pad, strings | .3-1.2 | .5-1 | .7-1 | .6-2 |
-| bell | .002-.004 | 1-3 | 0 | .3 |
 | hit, drum | .001-.003 | .02-.3 | 0 | .02 |
 
 `place` refuses a voice that would click (it does not start and end at
