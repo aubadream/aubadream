@@ -56,8 +56,19 @@ by you: `scale=ad.kf(f, [(5, 1.6), (10, 1.0)], ad.ease_in)` is a slam.
 - is under 32 px on a 1920 x 1080 or 1080 x 1920 frame;
 - is not up long enough: still 1 s at least and 20 characters a second,
   on screen 1.2 s at least. Its `leave` counts against the still time, even
-  when the text goes with the end of the shot;
-- names a font this machine does not have.
+  when the text goes with the end of the shot. A word on the music
+  (`read="glance"`, `words()`) needs a glance's time instead ([kinetic.md](kinetic.md));
+- names a font this machine does not have. A font FILE needs none
+  installed: `family="fonts/yuji.ttf"` (or a `Path`; from the film's
+  folder) draws its outlines through the engine. TrueType `.ttf` and WOFF
+  `.woff`; WOFF2, `.otf` (CFF) and `.ttc` are refused. The file decides the
+  weight (`bold`, `italic` do nothing), its kern table is applied (no
+  ligatures, no shaping), and a character the file lacks is refused rather
+  than drawn as a box.
+
+Words timed on a voice take come from `ad.align(take, script, at=...)`
+(aubadream-voice, `references/film-timing.md`): `cues.frames(origin)` for
+`words()`, `cues.speech()` for captions.
 
 Fix the text, never work around it. `read=False` is only for what nobody
 reads: a far sign, a wall of words.
@@ -96,6 +107,6 @@ def frame(self, f: int) -> ad.Screen:
   `panel=ad.type.Panel()` a ground behind; `size`, `y`, `chars`, `lines`.
 - The SubRip file, once: `ad.type.captions(*SPOKEN).srt("out/film.srt")`.
 
-Text that turns or lies in perspective is painted on a `Cel` with its
-drawing: `ad.type` sets words flat, on the frame or (`hud=False`) on the
-stage.
+Words on the music, a word at a time, with gestures, footage inside the
+letters, bends, a knockout card, a line on a curve: [kinetic.md](kinetic.md).
+A sign that turns with a drawing is painted on a `Cel` with that drawing.

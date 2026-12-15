@@ -92,3 +92,11 @@ for (int i = 0; i < balls_n; i++) o = over(fill(tones[i].rgb, sdCircle(p - balls
 return o;"""
 ad.Shader(BODY, defs=ad.SHAPES, balls=[(300, 540, 70), (600, 500, 90)], tones=["#e4572e", "#29335c"])
 ```
+
+## The package computes in Go
+
+Filters, loudness, the hall, WAVs (`aubadream.audio`: `synth.filt`,
+`measure`, `fx`, `bed`, `play.save_wav`), rigs and bodies, resizes, blurs
+and masks (`aubadream.image`, `paint`, `comp`) run in the package's Go
+engine. A film calls them; it does not rebuild them with scipy, cv2 or numpy
+loops of its own.

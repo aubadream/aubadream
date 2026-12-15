@@ -60,6 +60,17 @@ which is why `fps` comes from the clock.
   SRT. From `timing.json`, one `ad.type.line(text, start, end)` a line, or
   `ad.type.Speech(tuple(ad.type.Word(w, a, b) for w, a, b in words))` for
   word times; from a take in hand, `ad.type.said(take, at, text=...)`.
+- A take of another voice (Qwen3, a recording): `cues = ad.align(take,
+  script, at=film_second, spelling="american")` hears it (Parakeet through
+  audio.cpp, once, kept as `<take>.heard.json` while the WAV is the same)
+  and gives every word AS WRITTEN its start and end on the film's clock,
+  numbers heard as figures matched to the words ("fifty-two" ~ `52`).
+  `cues.frame("needle")` (nth=2: the second) is the film frame to cut or
+  hit on; `cues.frames(origin=shot_start)` feeds `ad.type.words()`,
+  `cues.speech()` feeds `ad.type.captions`. Print `cues.report()` first:
+  an `interpolated` word was not heard and is placed between its
+  neighbours, an `ambiguous` one matched out of order; never cut on one
+  of them without listening.
 - `mark` on an item names a point; its time is in `take.marks`.
 - `phonemes` give the sounds: land a hit on a stressed vowel (`stress` 1,
   in the CLI's JSON take; `ad`'s phonemes carry no stress) or on a

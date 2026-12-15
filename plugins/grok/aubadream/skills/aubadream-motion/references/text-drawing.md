@@ -15,8 +15,11 @@ return self.title.draw(im, f)
 
 ## Text inside a drawing
 
-A sign that turns, a label on an object, a page in perspective: paint it
-with the drawing, with cairo on a `Cel`, in `setup()`.
+A sign that turns, a label on an object, a page in the scene: paint it
+with the drawing, with cairo on a `Cel`, in `setup()`. Words on the frame
+that bend, lean in perspective, follow a curve or hold footage are
+`ad.type` (`warp=`, `along()`, `fill=`: aubadream-creator,
+`references/kinetic.md`).
 
 ```python
 cel = Cel((x, y, w, h))

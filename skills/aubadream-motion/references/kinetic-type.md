@@ -50,7 +50,35 @@ for i, item in enumerate(self.items):
     item.draw(im, f, k=1.0 if f < (i + 1) * ad.BEAT or i == 2 else 0.4)
 ```
 
-A word up for one beat only is refused: it is rhythm, not reading.
+A title up for one beat only is refused: it is rhythm, not reading. Rhythm
+words are their own kind: below.
+
+## A word a beat, over footage
+
+The filmed promos' grammar: a question built a word per subdivision over
+cuts it outlives, each word moving by what it means, the last landing
+hard; letters that converge into the answer; a word swelling with the
+score; a word that flies at the eye to end the phrase. `ad.type.words`
+(aubadream-creator, `references/kinetic.md`):
+
+```python
+self.q = ad.type.words("Can we skip the needle?", 150, ad.type.beats(0, 1, 1.5, 3, 3.5), end=60,
+                       fx={"skip": ad.type.bounce(), "needle?": ad.type.stretch()}, out=ad.type.fly())
+```
+
+| The word says | Effect |
+|---|---|
+| a hit, a shout | `slam()` + `shake()` |
+| skipping, jumping over | `bounce()` |
+| thin, sharp, a needle | `stretch()` |
+| found, assembled, understood | `converge()` (letters gather) |
+| more, bigger, discover | `grow()` across the hold |
+| speed, a dive | `out=fly()`, or a `knockout` card diving through a letter |
+| life, a picture | `fill=` the footage inside the letters |
+
+One gesture a word, a different one each phrase: a whole film on one text
+effect reads as a template. A text is held across several cuts; the cuts
+can be 0.2 s, the words are not.
 
 ## Letters spread into place
 

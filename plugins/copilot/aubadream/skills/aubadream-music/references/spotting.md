@@ -14,8 +14,8 @@ python -m aubadream render --audio out/mix.wav -o out/film.mp4
 
 ```python
 import numpy as np
-from scipy.io import wavfile
 from aubadream.audio import bed, beds, foley, master, sfx, spot, timing
+from aubadream.audio.play import save_wav               # the engine writes the WAV
 from aubadream.audio.synth import SR, edges, place
 
 SOUNDS: spot.Table = {
@@ -41,7 +41,7 @@ talk = bed.talking(voice)
 music = bed.dip(bed.under(music, voice), track.punch(), 5)
 air = bed.dip(beds.lay(PLACES, picture), talk, 8)
 mix = master.master(music + voice + air + track.mix(talk))
-wavfile.write("out/mix.wav", SR, (np.clip(mix, -1, 1) * 32767).astype(np.int16))
+save_wav("out/mix.wav", mix)
 ```
 
 The cue under it (`out/cue.wav`) is `studio.produce` **without** `hits=`: the

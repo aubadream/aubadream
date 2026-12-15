@@ -41,7 +41,16 @@ bars and events. Names, parameters and your own GLSL: `aubadream-motion`,
 keep the whole film in `film.py`, or the transition is lost.
 
 Footage cut on the music, its cuts free of the bars and its whips, spins,
-zooms and matched cuts declared: `ad.edit`, [edit.md](edit.md).
+zooms and matched cuts declared: `ad.edit`, [edit.md](edit.md). A
+`shots/<name>.py` holding only `EDIT = ad.edit(...)` is that edit as a shot
+(no class to copy `n`, `EVENTS`, `tall` into); `Shot = EDIT.shot(over=...,
+finish=...)` adds a fixed layer and a finish.
+
+What stays put across a transition (a badge, a logo, a caption bar) is the
+shot's `over(self, f)`, never a mask: it draws on a new `ad.Screen`, laid
+after the finish and after the transition's mix. Under a transition the
+incoming shot's `over` is laid (the outgoing one's while the incoming has
+none).
 
 ## A library animation
 
@@ -61,6 +70,7 @@ named `dream` (`import dream`). In a film, its dream is one of
 | `view` | no | the film's 2D camera: an `ad.View` or `view(self, f)` ([view.md](view.md)) |
 | `tall` | no | the still 9:16 window: an `ad.View`, or `{0: View, frame: View}` with its cuts ([view.md](view.md)) |
 | `finish` | no | `dict(bloom=.3, vig=.2)`: `bloom`, `vig`, `grain`, `threshold`, `gamma`, `saturation`, `aberration`, `bars`, `fade`, `shake`, applied after `frame(f)`. For paper, grade, impact or flash, call `ad.finish(im, f, ...)` at the end of `frame(f)` instead (once: a second call raises) |
+| `over(self, f) -> ad.Screen` | no | the fixed layer: laid over the finished picture and any transition, untouched by the finish (a badge, a logo) |
 | `draw(self, f, cel)` | no | the frame drawn on the CPU, its cost printed; `frame(f)` is then optional ([engine.md](engine.md)) |
 | `shutter`, `samples` | no | motion blur: `f` then falls between frames ([engine.md](engine.md)) |
 | `holds`, `keep` | no | for `check`: `[(first, end)]` where stillness is meant; boxes `{name: (x, y, w, h)}` (or `keep(self, f)`) that stay in the safe zone ([look-render.md](look-render.md)) |

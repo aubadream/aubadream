@@ -34,6 +34,12 @@ class Shot:
         return EDIT.frame(f)   # or: im = ad.Screen(); over(im, *EDIT.layers(f)); then grade, words
 ```
 
+When the edit is the whole shot, write no class: a `shots/<name>.py` with
+only `EDIT = ...` is that shot, and `Shot = EDIT.shot(over=badge,
+finish=dict(vig=.2))` adds a fixed layer (a Screen laid over the finish and
+the transitions, film.md) and a finish. The engine compiles the edit
+(`engine/lib/edit`): `info` shows its cuts and clips.
+
 ## Time
 
 - A clip lasts `beats=` (any fraction: 0.5, 0.75, 1/3) or `frames=`. Each cut
@@ -75,6 +81,13 @@ class Shot:
 - `ad.track(source, (x, y), at=, frames=, speed=)`: the point alone,
   `.at(k)` in source fractions. A point lost is held and said on stderr:
   pick another, or cut before it.
+- `region=(x, y, w, h[, degrees])`: a box of skin, a label, a screen in the
+  first frame, followed as a surface that moves, turns and changes size.
+  `EDIT.region(f, "name")` gives it on the stage at f: `centre`, `corners`,
+  `size` (pixels), `rotation` (degrees clockwise) and `scale` against the
+  first frame, `confidence` (under 0.3: lost, the pose held and said on
+  stderr with the frames). Draw a patch or a label at `centre`, sized by
+  `size`, turned by `rotation`; None when the clip is not on screen.
 
 ## Grade
 
@@ -86,7 +99,7 @@ class Shot:
 ## 9:16
 
 `tall = EDIT.tall` gives one window per clip, held from its cut (never moving
-inside one), centred on the clip's `tall=(x, y)` source point, else its track,
+inside one), centred on the clip's `tall=(x, y)` source point, else its region's centre, its track,
 mark or anchor, kept inside the stage; a clip entered by a dissolve keeps the
 window it dissolves from. Each clip is decoded sharp for the window's zoom.
 Set `tall=` where the subject is off the anchor; size values per format

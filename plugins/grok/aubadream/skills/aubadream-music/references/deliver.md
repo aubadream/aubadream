@@ -30,6 +30,22 @@ last command: lossy encoding moves peaks; if it reads above -1 dBTP, mix
 with a lower ceiling. Without FFmpeg, say the MP4's level was not
 measured.
 
+The mix declared instead of written: `aubadream.audio.mix`.
+
+```python
+from aubadream.audio import mix
+final = mix.mix(mix.stem("voice", voice, priority=2),
+                mix.stem("hits", track.mix(talk), priority=1, duck=4),   # gives way to the voice
+                mix.stem("music", music, gain=-3, duck=9),               # to both
+                target=-14, peak=-2.0)                                     # LUFS, dBTP ceiling
+final.report()      # each stem's level and dip; NOT HELD when the ceiling was missed
+```
+
+A stem gives way by `duck` dB to every higher priority while it sounds; the
+engine sums and masters to the target with the true peak at or under the
+`peak` asked (AAC adds some: ask -2 for a film). `master.master(x,
+peak=-2.0)` alone does the last step with the same ceiling.
+
 ## Other files
 
 | Wanted | Make it |

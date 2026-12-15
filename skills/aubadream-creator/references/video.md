@@ -77,3 +77,12 @@ Moving it that way is unwatchable on a phone.
 - Action that crosses the picture: widen the one still window until it holds
   it, or stack still pieces one above the other. Losing the edges is fine.
 - The film's own camera moves stay as they are.
+
+A cut shorter than the film (a Short under 3 minutes): `ad.variant(frames,
+target=179 * fps, squeeze=[ad.squeeze(a, b, most=2, name=...)],
+keep=[ad.keep(a, b, "the answer"), ad.keep(cues.frame("needle"))])`. The
+engine shares the frames to lose among the squeezes (1x at both ends,
+fastest in the middle), never touches what is kept, and refuses an
+impossible target saying where. In the shot: `frame(f)` draws
+`V.src(f)`, `n = V.frames`, `EVENTS = V.events(FILM_EVENTS)`; the 16:9
+master keeps its own frames.

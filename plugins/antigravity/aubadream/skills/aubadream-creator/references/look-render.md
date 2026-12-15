@@ -15,9 +15,9 @@ a `sleep` or a `tail` to wait. One `render` or `master` at a time.
 
 | Command | Writes |
 |---|---|
-| `python -m aubadream info` | JSON: `clock` (fps, bpm, beat, bar, frames, seconds), `video` (width, height, density, quality, frame) and `shots` (name, start, n, bars). Run it first: it loads and checks every shot |
+| `python -m aubadream info` | JSON: `clock`, `video` and `shots` (name, start, n, bars, `plan`: an edit's cuts, a fixed layer, events). Run it first: it loads and checks every shot |
 | `python -m aubadream still <shot> <f> [--scale .5] [--window CX,CY,W] [--no-hud] [--zones] [--draft] [-o file.png]` | one finished frame: `.aubadream/still/<shot>-<ffff>.png` (`-tall` upright) |
-| `python -m aubadream look [<spec>...] [--columns 4] [--width 480] [--zones] [--full] [-o file.png]` | a contact sheet, each frame labelled with the shot, its frame and the film's frame, drawn at half definition (a quarter of the GPU; `--full`): `.aubadream/look/look-<stamp>.png` |
+| `python -m aubadream look [<spec>...] [--columns 4] [--width 480] [--zones] [--full] [-o file.png]` | a contact sheet, each frame labelled with the shot, its frame and the film's frame, drawn at half definition (a quarter of the GPU; `--full`): `.aubadream/look/look-<stamp>-<pid>-<n>.png` (two agents never share one) |
 
 Specs: `g3` (8 frames spread over the shot, first and last included),
 `g3:0,20,40` (those frames), `g3:0-80:10` (a range with a step, its end

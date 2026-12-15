@@ -48,9 +48,9 @@ on its frame, and stops on a name it does not know.
 
 ```python
 import numpy as np
-from scipy.io import wavfile
 import aubadream as ad
 from aubadream.audio import bed, foley, master, spot, studio, timing
+from aubadream.audio.play import save_wav               # the engine writes the WAV
 from aubadream.audio.synth import SR, edges, place
 
 picture = timing.read()                                  # events.json
@@ -71,7 +71,7 @@ place(voice, edges(line * (0.5 / np.abs(line).max())), picture.sample(at))
 
 music = bed.dip(bed.under(music, voice), track.punch(), 5)    # ducked line by line
 final = master.master(music + voice + track.mix(bed.talking(voice)))
-wavfile.write("mix.wav", SR, (np.clip(final, -1, 1) * 32767).astype(np.int16))
+save_wav("mix.wav", final)
 ```
 
 Then `python -m aubadream.audio verify mix.wav` (is every event heard?),
