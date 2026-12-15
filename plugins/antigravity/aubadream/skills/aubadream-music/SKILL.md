@@ -4,13 +4,13 @@ description: Use this skill when the user wants music or sound effects written n
 license: Proprietary. Free to use with Aubadream, see LICENSE at github.com/Aubadream/Aubadream
 compatibility: Python 3.12+ with the aubadream package (its aubadream.audio synthesizer and meters) and the aubadream CLI for MIDI (AUBADREAM_CLI). A GPU only to render a film. FFmpeg optional, to cross-check loudness and the MP4.
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Aubadream music and sound
 
-No generative audio model or service is called: you write every note as
-a score, and a deterministic synthesizer turns the notes into sound. You cannot hear. You can still work well: write the music as **data**,
+No generative audio model is called: you write every note as a score, a
+deterministic synthesizer sounds it. You cannot hear. You can still work well: write the music as **data**,
 turn it into sound with `aubadream.audio`, **measure** it, **look**
 at it, and let the user listen. Numbers show faults; only the user judges
 the music. Never say it sounds good.
@@ -22,8 +22,8 @@ pictures): 48 kHz stereo, a WAV, laid under the render with
 
 ## This file is only the door
 
-SKILL.md names the concepts; the craft itself is in `references/`, and
-reading it is **mandatory**, never optional. Before writing any code,
+SKILL.md names the concepts; the craft is in `references/`, and
+reading it is **mandatory**. Before writing any code,
 read every file marked **always** below, then every other file
 whose case your task has. Never write from memory what a reference
 teaches. In your plan, list the files you read, each with one rule you
@@ -45,7 +45,7 @@ Copy and tick:
 - [ ] 10. Report the figures, what you could not check, and ask the user to listen
 
 Start from the worked 10 s cue ([example-score.md](references/example-score.md),
-then [example-mix.md](references/example-mix.md)): copy its shape, write your own notes.
+[example-mix.md](references/example-mix.md)): copy its shape, not its notes.
 
 ## Defaults (change them only for a reason)
 
@@ -73,19 +73,20 @@ then [example-mix.md](references/example-mix.md)): copy its shape, write your ow
 | [references/arrangement.md](references/arrangement.md) | choosing instruments, registers, layers |
 | [references/synth.md](references/synth.md) | **always.** first code: the package's modules, the score as data, a voice of your own |
 | [references/instruments.md](references/instruments.md) | a pitched sound: keys, piano, harp, choir, orchestra, pad, bass, lead |
-| [references/midi-play.md](references/midi-play.md) | playing a `.mid` file: `read_midi`, `play_midi`, casting, the film's clock |
+| [references/defined-instruments.md](references/defined-instruments.md) | **first** for a real instrument: the catalogue, articulations, your own |
+| [references/midi-play.md](references/midi-play.md) | a `.mid` file: `read_midi`, `play_midi`, casting, the clock |
 | [references/drums.md](references/drums.md) | percussion sounds |
-| [references/effects.md](references/effects.md) | reverb, delay, ducking, limiter, the chain's order |
+| [references/effects.md](references/effects.md) | reverb, delay, ducking, limiter, chain order |
 | [references/spotting.md](references/spotting.md) | **always** for a film: its events given sounds, the mix, the listening board, `verify` |
-| [references/sfx.md](references/sfx.md) | the motion-design marks: whoosh, riser, impact, click, pop |
-| [references/mixing.md](references/mixing.md) | balance, panning, EQ, a part you cannot "see", music under a voice |
+| [references/sfx.md](references/sfx.md) | motion-design marks: whoosh, riser, impact, click, pop |
+| [references/mixing.md](references/mixing.md) | balance, panning, EQ, a hidden part, music under a voice |
 | [references/loudness.md](references/loudness.md) | delivery targets and the master |
 | [references/verify.md](references/verify.md) | **always.** measuring levels, peaks, stems, masking |
-| [references/pictures.md](references/pictures.md) | the piano roll and spectrogram PNGs |
+| [references/pictures.md](references/pictures.md) | piano roll and spectrogram PNGs |
 | [references/score-checks.md](references/score-checks.md) | checking the notes before synthesis |
-| [references/example-score.md](references/example-score.md) | the worked cue: plan and score |
-| [references/example-mix.md](references/example-mix.md) | the worked cue: render, master, checks and their output |
-| [references/deliver.md](references/deliver.md) | events from a film, muxing, MP4 check, loops, other files |
+| [references/example-score.md](references/example-score.md) | the worked cue: plan, score |
+| [references/example-mix.md](references/example-mix.md) | the worked cue: render, master, checks |
+| [references/deliver.md](references/deliver.md) | a film's events, muxing, MP4 check, loops, files |
 | [references/failures.md](references/failures.md) | **always.** before you hand anything over |
 | [references/traps.md](references/traps.md) | **always.** the traps that break a first run |
 

@@ -24,7 +24,11 @@ final = master.master(mix)          # play_midi's mix is not mastered
 to follow the file's own tempo. `transpose=` and `override=` fix a track's
 range or instrument; `render_midi` stops before the hall. All of it, and its
 limits (harp glissandi read as piano, no pitch bend or pan): the
-`aubadream-music` skill, `references/midi-play.md`.
+`aubadream-music` skill, `references/midi-play.md`. `catalogue=True` (or
+`instruments={track: "acoustic.violin"}`) plays tracks through the defined
+instruments of `aubadream.instrument` instead: real articulations, velocity
+as timbre, the pedal and legato kept by the instrument; the
+`aubadream-music` skill, `references/defined-instruments.md`.
 
 ## In Python
 

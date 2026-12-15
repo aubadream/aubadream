@@ -20,6 +20,9 @@ shot or to end: the user reads them as the cheap way
 film. A film whose brief asks for one says so in the shot that receives it:
 `meant = [(first, end)]` covering its frames.
 
+On footage the whip, zoom, spin, punch and match cut are declared between
+clips and blur by their own motion: aubadream-creator `references/edit.md`.
+
 Durations: aubadream-creator `references/timing.md`. A transition made as
 an animation of its own is one bar: never two.
 

@@ -40,6 +40,9 @@ bars and events. Names, parameters and your own GLSL: `aubadream-motion`,
 `references/transitions.md`. A build that renders one shot at a time must
 keep the whole film in `film.py`, or the transition is lost.
 
+Footage cut on the music, its cuts free of the bars and its whips, spins,
+zooms and matched cuts declared: `ad.edit`, [edit.md](edit.md).
+
 ## A library animation
 
 An animation's `code` is a shot written against its dream as a module
@@ -51,7 +54,7 @@ named `dream` (`import dream`). In a film, its dream is one of
 
 | Member | Required | What |
 |---|---|---|
-| `n` | yes | frames, whole bars: `2 * ad.BAR` (80) is two bars |
+| `n` | yes | frames, whole bars: `2 * ad.BAR` (80) is two bars (whole beats or any frames on `ad.Score(grid="beat")`, for cut footage: [edit.md](edit.md)) |
 | `frame(self, f: int) -> ad.Screen` | yes | frame `f` (0 to n - 1) on the GPU; may also return a `Plate` shown alone |
 | `setup(self) -> None` | yes (may `pass`) | runs once per process before any frame: paint plates with numpy and `ad.cache` them |
 | `EVENTS` | yes (may be `[]`) | `[(frame, "name", {params}), ...]` dated in the shot's frames, for the sound |
