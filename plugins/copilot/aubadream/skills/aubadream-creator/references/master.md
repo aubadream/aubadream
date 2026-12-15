@@ -25,6 +25,12 @@ H.264 high, BT.709, CRF 14 (vertical: CRF 17, 12M at most), AAC 384k, the
 - `--ending end.py`: a script of the film that adds a closing sequence. It
   gets a lossless host, then `-o OUT --crf N --audio-bitrate R` (and
   `--maxrate M` when vertical) and what follows `--`; it writes OUT.
+- `--variant short`: a shorter cut of the whole film declared in `film.py`
+  (`ad.film(..., variants={"short": lambda n: ad.variant(n, ...)})`,
+  [video.md](video.md)), written to `out/<film folder>-short-final.mp4`. The
+  shots are the film's own parts (shared with its master); the cut picks the
+  film frame each of its frames shows. `--audio` is the cut's own mix, made
+  with `FILM.variant("short").events(...)`: the long mix does not fit.
 - `--jobs 2` cores' worth of shots at once, each once `--room 5` GB of
   memory are free: a shot asleep on the GPU (a ray march) counts for the CPU
   it really uses, so another paints beside it, up to the GPU's places more. A

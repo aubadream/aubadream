@@ -83,6 +83,10 @@ target=179 * fps, squeeze=[ad.squeeze(a, b, most=2, name=...)],
 keep=[ad.keep(a, b, "the answer"), ad.keep(cues.frame("needle"))])`. The
 engine shares the frames to lose among the squeezes (1x at both ends,
 fastest in the middle), never touches what is kept, and refuses an
-impossible target saying where. In the shot: `frame(f)` draws
-`V.src(f)`, `n = V.frames`, `EVENTS = V.events(FILM_EVENTS)`; the 16:9
-master keeps its own frames.
+impossible target saying where. In a shot: `frame(f)` draws
+`V.src(f)`, `n = V.frames`, `EVENTS = V.events(FILM_EVENTS)`. For the whole
+film, declare it in `film.py` instead, the shots untouched:
+`ad.film(..., variants={"short": lambda n: ad.variant(n, target=..., ...)})`
+(`n`: the film's frames), then `python -m aubadream master --variant short
+--audio short.wav`, the mix made from `FILM.variant("short").events(...)`
+([master.md](master.md)); the film's own master keeps its frames.

@@ -60,11 +60,23 @@ by you: `scale=ad.kf(f, [(5, 1.6), (10, 1.0)], ad.ease_in)` is a slam.
   (`read="glance"`, `words()`) needs a glance's time instead ([kinetic.md](kinetic.md));
 - names a font this machine does not have. A font FILE needs none
   installed: `family="fonts/yuji.ttf"` (or a `Path`; from the film's
-  folder) draws its outlines through the engine. TrueType `.ttf` and WOFF
-  `.woff`; WOFF2, `.otf` (CFF) and `.ttc` are refused. The file decides the
+  folder) draws its outlines through the engine: `.ttf`, `.otf` (CFF),
+  `.woff` and `.woff2`; a `.ttc` collection is refused. The file decides the
   weight (`bold`, `italic` do nothing), its kern table is applied (no
   ligatures, no shaping), and a character the file lacks is refused rather
   than drawn as a box.
+
+Words written by hand, stroke after stroke in their order and direction:
+`ad.type.brush("律速", 300, family="fonts/YujiBoku-Regular.ttf", on=(12, None))`
+in `setup()`, `.draw(im, f)` in `frame(f)`. It needs a font file (the ink is
+its outlines). Kanji and kana take KanjiVG's order (fetched once per
+character into this machine's cache; offline: `AUBADREAM_KANJIVG`, a folder
+of its `kanji/` files); any other character is swept left to right, and
+`.ordered` says whether all came from KanjiVG. `.strokes` lists
+(character, start, end) frames: lay a brush sound on each. `pace` (ems a
+second), `pause` and `gap` (frames between strokes and characters), `soft`
+and `tip` shape the ink. A film that shows KanjiVG's order credits it
+(CC BY-SA 3.0, Ulrich Apel and the KanjiVG contributors).
 
 Words timed on a voice take come from `ad.align(take, script, at=...)`
 (aubadream-voice, `references/film-timing.md`): `cues.frames(origin)` for

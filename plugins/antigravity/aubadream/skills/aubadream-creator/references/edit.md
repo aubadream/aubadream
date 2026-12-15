@@ -88,6 +88,12 @@ the transitions, film.md) and a finish. The engine compiles the edit
   first frame, `confidence` (under 0.3: lost, the pose held and said on
   stderr with the frames). Draw a patch or a label at `centre`, sized by
   `size`, turned by `rotation`; None when the clip is not on screen.
+- `hold=` (0..1) lets the region drive the clip's framing: the picture moves
+  so the region stays where it first is on the stage (1: nailed; 0.5: half
+  its travel). `steady=True` also undoes its turn and scale. The picture
+  then slides past its edges, folded back by `edge="mirror"`: give the clip
+  `scale=` enough to cover the region's travel times `hold`, and look at the
+  ends. Not with a `track` that the clip follows (`follow=0` keeps it measured).
 
 ## Grade
 
